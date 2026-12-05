@@ -9,8 +9,7 @@ variant: "default"
 theme: "inherit"
 order: 80
 enabled: true
-eyebrow: "Recently delivered"
-heading: "Happy keys, happy families"
+heading: "Recently delivered"
 buttonLabel: "See all deliveries"
 buttonHref: "/sold"
 limit: 8

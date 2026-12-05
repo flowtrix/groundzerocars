@@ -13,7 +13,7 @@ mfgYear: 2021
 regYear: 2021
 regMonth: ""
 price: 845000
-originalPrice: 0
+originalPrice: 915000
 priceConfirmed: false
 km: 34000
 fuel: "petrol"

@@ -74,6 +74,10 @@ const { render = true, panelLabel = "Price and enquiry" } = Astro.props;
     /* The panel's full height, inside which its own box sticks (see
        CarDetailSummary), so a tall panel never hides its actions. */
     .car-detail_sticky {
+      display: grid;
+      gap: var(--space-4);
+      align-content: start;
+
       @media (width >= 62rem) {
         height: 100%;
       }

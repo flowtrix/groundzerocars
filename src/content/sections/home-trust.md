@@ -8,5 +8,5 @@ component: "trust-strip"
 variant: "compact"
 theme: "inherit"
 order: 15
-enabled: true
+enabled: false
 ---

@@ -69,6 +69,7 @@
     --sold-text: var(--white);
     --overlay-background: color-mix(in lab, var(--black) 65%, transparent);
     --shadow-color: color-mix(in lab, var(--black) 60%, transparent);
+    --logo-lighten: 62%;
     --_invert-dark: ;
     --_invert-light: initial;
   }
@@ -94,7 +95,7 @@
   --button-background: var(--_invert-dark, var(--brand-300)) var(--_invert-light, var(--black));
   --button-border: var(--button-background);
   --button-text: var(--_invert-dark, var(--black)) var(--_invert-light, var(--white));
-  --button-background-hover: var(--_invert-dark, var(--white)) var(--_invert-light, var(--brand-700));
+  --button-background-hover: var(--_invert-dark, var(--white)) var(--_invert-light, var(--neutral-800));
   --button-border-hover: var(--button-background-hover);
   --button-text-hover: var(--_invert-dark, var(--black)) var(--_invert-light, var(--white));
   --button-2-background: var(--_invert-dark, transparent) var(--_invert-light, var(--surface));
@@ -125,4 +126,5 @@
   --sold-text: var(--white);
   --overlay-background: var(--_invert-dark, color-mix(in lab, var(--black) 65%, transparent)) var(--_invert-light, color-mix(in lab, var(--black) 55%, transparent));
   --shadow-color: var(--_invert-dark, color-mix(in lab, var(--black) 60%, transparent)) var(--_invert-light, color-mix(in lab, var(--black) 14%, transparent));
+  --logo-lighten: var(--_invert-dark, 62%) var(--_invert-light, 0%);
 }

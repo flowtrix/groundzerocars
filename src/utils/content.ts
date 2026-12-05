@@ -6,7 +6,7 @@
  * above. See cms/README.md.
  */
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
-import { budgetBandOf, emi, emiBandOf, kmBandOf, EMI_DEFAULTS } from "@/utils/inr.ts";
+import { budgetBandOf, emi, emiBandOf, kmBandOf } from "@/utils/inr.ts";
 
 export type Car = CollectionEntry<"cars">;
 export type Settings = CollectionEntry<"settings">["data"];
@@ -29,15 +29,9 @@ export async function getSettings(): Promise<Settings> {
   return entry.data;
 }
 
-/** EMI with the owner's live settings. */
+/** Indicative EMI at the default plan. Kept only while carFacts' consumers still read it. */
 export async function emiFor(price: number) {
-  const s = await getSettings();
-  return emi({
-    price,
-    rate: s.emiRate ?? EMI_DEFAULTS.rate,
-    months: s.emiTenureMonths ?? EMI_DEFAULTS.months,
-    downPaymentPct: s.emiDownPaymentPct ?? EMI_DEFAULTS.downPaymentPct,
-  });
+  return emi({ price });
 }
 
 /* ---------------- contact links ---------------- */

@@ -1,9 +1,9 @@
 ---
-title: "Can I buy on EMI?"
+title: "Do you offer EMI or car loans?"
 published: "2026-12-05T00:00:00.000Z"
 updated: "2026-12-05T00:00:00.000Z"
 cmsId: "car-loan"
-category: "finance"
-order: 1
+category: "buying"
+order: 6
 ---
-<p>Yes — more than half of our buyers do. We work with banks and NBFCs for used-car loans of up to 5 years. The EMI on each car page is indicative; the final rate depends on the lender.</p>
+<p>No. We don't offer EMI or arrange car loans; you pay the price to us directly. If you want a loan, you can take one from your own bank, and we complete the sale once the full amount reaches us.</p>

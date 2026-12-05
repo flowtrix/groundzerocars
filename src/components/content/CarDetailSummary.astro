@@ -2,8 +2,8 @@
 /**
  * The top of a car's page and its panel from 62rem: a head with the name
  * (the page's h1), status, stock ID and key facts, then a box with the price
- * in Lakh, the full figure and any honest price drop, the EMI linked to the
- * calculator, what's included, and the actions. From 62rem only the box
+ * in Lakh (the old price struck through beside it when it has come down), the
+ * full figure, what's included, and the actions. From 62rem only the box
  * stays in view while the details scroll, so it fits a laptop screen. WhatsApp is the one filled button, everything else is
  * outlined: available cars chat, booked cars offer the waitlist, sold cars
  * ask us to find a similar one.
@@ -15,7 +15,6 @@ import { carName, getSettings, telHref, displayPhone, whatsappHref, type Car } f
 import {
   formatLakh,
   formatINR,
-  formatNumber,
   formatKm,
   formatMonthYear,
   ownerLabel,
@@ -28,22 +27,19 @@ interface Props {
   render?: boolean;
   /** The car. */
   car: Car;
-  /** Its EMI at the default plan, in rupees a month. */
-  monthly: number;
-  /** How far the price has come down, in rupees (0 for none). */
-  priceDrop: number;
   /** The prefilled WhatsApp enquiry. */
   message: string;
   /** The car page's full URL. */
   url: string;
 }
 
-const { render = true, car, monthly, priceDrop, message, url } = Astro.props;
+const { render = true, car, message, url } = Astro.props;
 const d = car.data;
 const settings = await getSettings();
 const status = d.status;
 const statusLabel = { available: "Available", booked: "Booked", sold: "Sold" }[status];
 const price = formatLakh(d.price);
+const priceDrop = d.originalPrice && d.originalPrice > d.price ? d.originalPrice - d.price : 0;
 const facts = [formatKm(d.km), FUEL_LABEL[d.fuel], TRANSMISSION_LABEL[d.transmission], ownerLabel(d.owners)];
 const place = [d.rto, d.rtoCity].filter(Boolean).join(" ");
 
@@ -102,32 +98,27 @@ const shareText = `Have a look at this ${d.title} — ${price}, ${formatKm(d.km)
       ) : (
         <div class="car-summary_price">
           <p class="car-summary_amount">
-            <span class="car-summary_lakh">{price}</span>
             {priceDrop > 0 && d.originalPrice && (
               <s class="car-summary_strike">
-                <span class="sr-only">was </span>
+                <span class="sr-only">Was </span>
                 {formatLakh(d.originalPrice)}
               </s>
             )}
+            <span class="car-summary_lakh">
+              {priceDrop > 0 && <span class="sr-only">now </span>}
+              {price}
+            </span>
           </p>
           <p class="car-summary_full">
-            {formatINR(d.price)}
+            <span>{formatINR(d.price)}</span>
             <span aria-hidden="true">·</span>
-            <span>Fixed best price</span>
+            <span>Includes RC transfer &amp; paperwork</span>
           </p>
           {priceDrop > 0 && (
             <p class="car-summary_drop">
               <Icon name="arrow-down" weight="bold" /> Price dropped {formatINR(priceDrop)}
             </p>
           )}
-          <a class="car-summary_emi" href="#emi">
-            <span>
-              EMI from <strong>₹{formatNumber(monthly)}/month</strong>
-            </span>
-            <span class="car-summary_emi-link">
-              Calculate <Icon name="arrow-right" weight="bold" />
-            </span>
-          </a>
         </div>
       )}
 
@@ -390,11 +381,13 @@ const shareText = `Have a look at this ${d.title} — ${price}, ${formatKm(d.km)
     .car-summary_strike {
       font-size: var(--text-large);
       color: var(--text-2);
+      font-variant-numeric: tabular-nums;
     }
 
     .car-summary_full {
       display: flex;
-      gap: 0.4rem;
+      flex-wrap: wrap;
+      gap: 0 0.4rem;
       margin: 0;
       font-size: var(--text-small);
       color: var(--text-2);
@@ -413,45 +406,6 @@ const shareText = `Have a look at this ${d.title} — ${price}, ${formatKm(d.km)
       color: var(--accent-text);
       font-size: var(--text-xsmall);
       font-weight: var(--primary-semibold);
-    }
-
-    .car-summary_emi {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
-      margin-top: var(--space-2);
-      padding: var(--space-3) var(--space-4);
-      border-radius: var(--radius-small);
-      background-color: var(--accent-soft-background);
-      color: var(--accent-soft-text);
-      font-size: var(--text-small);
-      text-decoration: none;
-      transition: background-color var(--hover-duration) var(--hover-ease);
-
-      & strong {
-        color: var(--text);
-        font-weight: var(--primary-bold);
-        font-variant-numeric: tabular-nums;
-      }
-
-      @media (hover: hover) {
-        &:hover .car-summary_emi-link {
-          text-decoration-color: currentcolor;
-        }
-      }
-    }
-
-    .car-summary_emi-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25em;
-      font-weight: var(--primary-semibold);
-      white-space: nowrap;
-      text-decoration: underline;
-      text-decoration-color: transparent;
-      text-underline-offset: 0.2em;
-      transition: text-decoration-color var(--hover-duration) var(--hover-ease);
     }
 
     .car-summary_included {

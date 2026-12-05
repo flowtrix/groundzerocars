@@ -9,7 +9,7 @@ export const SITE_NAME = "Ground Zero Cars";
 
 /** What a page says about itself when it gives no description of its own. */
 export const SITE_DESCRIPTION =
-  "Checked, honestly priced pre-owned cars in Golaghat, Assam. Flood-free checks, RC transfer handled, easy EMI and exclusive new-car offers for Ground Zero members.";
+  "Checked, honestly priced pre-owned cars in Golaghat, Assam. Flood-free checks, RC transfer handled, fixed fair prices and exclusive new-car offers for Ground Zero members.";
 
 /**
  * Replace before launch: every absolute URL the build writes starts from this

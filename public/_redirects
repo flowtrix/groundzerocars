@@ -5,3 +5,6 @@
 #
 # /about-us   /about   301
 # /blog/*     /news/:splat   301
+
+# Ground Zero does not offer finance; the old calculator page sends buyers to the stock.
+/finance   /cars   301

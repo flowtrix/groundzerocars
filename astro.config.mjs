@@ -11,47 +11,7 @@ import { generate } from "./scripts/tokens.ts";
 // this order. Astro types unicodeRange as a non-empty tuple, which a plain
 // array literal isn't, so each list says so.
 /** @type {[string, ...string[]]} */
-const latin = [
-  "U+0000-00FF",
-  "U+0131",
-  "U+0152-0153",
-  "U+02BB-02BC",
-  "U+02C6",
-  "U+02DA",
-  "U+02DC",
-  "U+0304",
-  "U+0308",
-  "U+0329",
-  "U+2000-206F",
-  "U+20AC",
-  "U+2122",
-  "U+2191",
-  "U+2193",
-  "U+2212",
-  "U+2215",
-  "U+FEFF",
-  "U+FFFD",
-];
 /** @type {[string, ...string[]]} */
-const latinExt = [
-  "U+0100-02BA",
-  "U+02BD-02C5",
-  "U+02C7-02CC",
-  "U+02CE-02D7",
-  "U+02DD-02FF",
-  "U+0304",
-  "U+0308",
-  "U+0329",
-  "U+1D00-1DBF",
-  "U+1E00-1E9F",
-  "U+1EF2-1EFF",
-  "U+2020",
-  "U+20A0-20AB",
-  "U+20AD-20C0",
-  "U+2113",
-  "U+2C60-2C7F",
-  "U+A720-A7FF",
-];
 
 // Keeps the files computed from tokens.css and themes.css current: once as
 // any command starts, and again whenever either is saved under `astro dev`.
@@ -112,87 +72,14 @@ export default defineConfig({
   ],
   fonts: [
     {
-      name: "Inter",
-      cssVariable: "--font-inter",
-      provider: fontProviders.local(),
+      // General Sans (Indian Type Foundry, via Fontshare; ITF Free Font
+      // License, commercial use allowed). One family for text and headings.
+      name: "General Sans",
+      cssVariable: "--font-general-sans",
+      provider: fontProviders.fontshare(),
+      weights: [400, 500, 600, 700],
+      styles: ["normal", "italic"],
       fallbacks: ["Arial", "sans-serif"],
-      options: {
-        // BaseHead preloads the first upright latin file, so it leads.
-        variants: [
-          {
-            weight: "100 900",
-            style: "normal",
-            unicodeRange: latin,
-            src: ["./src/assets/fonts/inter/inter-latin-standard-normal.woff2"],
-          },
-          {
-            weight: "100 900",
-            style: "italic",
-            unicodeRange: latin,
-            src: ["./src/assets/fonts/inter/inter-latin-standard-italic.woff2"],
-          },
-          {
-            weight: "100 900",
-            style: "normal",
-            unicodeRange: latinExt,
-            src: [
-              "./src/assets/fonts/inter/inter-latin-ext-standard-normal.woff2",
-            ],
-          },
-          {
-            weight: "100 900",
-            style: "italic",
-            unicodeRange: latinExt,
-            src: [
-              "./src/assets/fonts/inter/inter-latin-ext-standard-italic.woff2",
-            ],
-          },
-        ],
-      },
-    },
-    {
-      // Display face: headings, prices and the brand's italic accents. The
-      // variable width axis (62–125%) gives the logo's wide, sporty italic.
-      name: "Archivo",
-      cssVariable: "--font-archivo",
-      provider: fontProviders.local(),
-      fallbacks: ["Arial", "sans-serif"],
-      options: {
-        variants: [
-          {
-            weight: "100 900",
-            style: "normal",
-            stretch: "62% 125%",
-            unicodeRange: latin,
-            src: ["./src/assets/fonts/archivo/archivo-latin-wdth-normal.woff2"],
-          },
-          {
-            weight: "100 900",
-            style: "italic",
-            stretch: "62% 125%",
-            unicodeRange: latin,
-            src: ["./src/assets/fonts/archivo/archivo-latin-wdth-italic.woff2"],
-          },
-          {
-            weight: "100 900",
-            style: "normal",
-            stretch: "62% 125%",
-            unicodeRange: latinExt,
-            src: [
-              "./src/assets/fonts/archivo/archivo-latin-ext-wdth-normal.woff2",
-            ],
-          },
-          {
-            weight: "100 900",
-            style: "italic",
-            stretch: "62% 125%",
-            unicodeRange: latinExt,
-            src: [
-              "./src/assets/fonts/archivo/archivo-latin-ext-wdth-italic.woff2",
-            ],
-          },
-        ],
-      },
     },
   ],
   // Off until CSP in src/consts.ts is true. Then the policy admits the site's

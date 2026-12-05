@@ -48,6 +48,13 @@
       },
       "$description": "2em — scales with the component's font size"
     },
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
     "gap": {
       "$type": "dimension",
       "$value": {
@@ -63,6 +70,13 @@
     "font-weight": {
       "$type": "number",
       "$value": 600
+    },
+    "icon-radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
     }
   },
   "field": {
@@ -101,7 +115,16 @@
     "radius": {
       "$type": "dimension",
       "$value": {
-        "value": 24,
+        "value": 16,
+        "unit": "px"
+      }
+    }
+  },
+  "tag": {
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
         "unit": "px"
       }
     }

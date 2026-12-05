@@ -68,7 +68,6 @@ const nearest =
     : [];
 
 const askMessage = "Hi Ground Zero Cars, I'm looking for a used car. Can you help me find one?";
-const emiNote = `Indicative EMI with ${settings.emiDownPaymentPct ?? 20}% down, ${settings.emiRate ?? 12.5}% for ${settings.emiTenureMonths ?? 60} months.`;
 const promoAfter = 6;
 
 const sortId = uid("listing-sort");
@@ -79,8 +78,7 @@ const sortControl = JSON.stringify({ kind: "sort", key: "sort", label: "Sort by"
 const pills = [
   { group: "brand", label: "Brand + Model" },
   { group: "price", label: "Budget" },
-  { group: "year", label: "Year" },
-  { group: "km", label: "Kms" },
+  { group: "age", label: "Year & kms" },
   { group: "fuel", label: "Fuel" },
   { group: "body", label: "Body type" },
   { group: "transmission", label: "Transmission" },
@@ -121,7 +119,7 @@ const itemList = {
           class="car-listing_filter"
         >
           <Fragment slot="controls">
-            <ListingFilters id={sheetId} facets={facets} emiNote={emiNote} />
+            <ListingFilters id={sheetId} facets={facets} />
 
             <div class="car-listing_pills" role="group" aria-label="Filter and sort">
               <button type="button" class="car-listing_pill is-main" data-lf-open="price" aria-haspopup="dialog" aria-controls={sheetId}>
@@ -385,10 +383,20 @@ const itemList = {
         fire(box);
       });
 
+    // Popular / All brands.
+    const brandBox = panel.querySelector<HTMLElement>("[data-lf-brand]");
+    for (const b of all<HTMLButtonElement>("[data-lf-view]", panel))
+      on(b, "click", () => {
+        if (brandBox) brandBox.dataset.view = b.dataset.lfView ?? "all";
+        for (const x of all<HTMLButtonElement>("[data-lf-view]", panel))
+          x.setAttribute("aria-pressed", String(x === b));
+      });
+
     const find = panel.querySelector<HTMLInputElement>("[data-lf-find]");
     on(find, "input", (e) => {
       e.stopPropagation();
       const q = (find?.value ?? "").trim().toLowerCase();
+      brandBox?.toggleAttribute("data-searching", !!q);
       let any = false;
       for (const make of all("[data-lf-make]", panel)) {
         const name = (make.dataset.lfMake ?? "").toLowerCase();
@@ -504,10 +512,7 @@ const itemList = {
       for (const input of all<HTMLInputElement>("input[type=checkbox]:checked, input[type=radio]:checked", panel)) {
         if (!input.name || !input.value) continue;
         const group = input.closest<HTMLElement>("[data-lf-group]")?.dataset.lfGroup ?? "";
-        const label =
-          input.name === "brand"
-            ? input.value
-            : (input.closest("label")?.querySelector(".lf_text")?.textContent ?? input.value).trim();
+        const label = (input.closest<HTMLElement>("label")?.dataset.lfLabel ?? input.value).trim();
         list.push({
           group,
           label,
@@ -522,6 +527,20 @@ const itemList = {
               input.checked = false;
               fire(input);
             }
+          },
+        });
+      }
+      // Min / max dropdowns (year, km): each chosen end is a chip.
+      for (const select of all<HTMLSelectElement>("select[data-lf-chip]", panel)) {
+        if (!select.value) continue;
+        const group = select.closest<HTMLElement>("[data-lf-group]")?.dataset.lfGroup ?? "";
+        const shown = /km/.test(select.name) ? Number(select.value).toLocaleString("en-IN") : select.value;
+        list.push({
+          group,
+          label: (select.dataset.lfChip ?? "{v}").replace("{v}", shown),
+          remove: () => {
+            select.value = "";
+            select.dispatchEvent(new Event("input", { bubbles: true }));
           },
         });
       }
@@ -792,9 +811,8 @@ const itemList = {
       }
 
       &.is-on {
-        border-color: var(--brand-600);
-        background-color: var(--accent-soft-background);
-        color: var(--accent-soft-text);
+        border-color: var(--text);
+        background-color: var(--background-3);
       }
     }
 
@@ -805,8 +823,8 @@ const itemList = {
       height: 1.25rem;
       padding-inline: 0.3rem;
       border-radius: var(--radius-round);
-      background-color: var(--brand-600);
-      color: var(--white);
+      background-color: var(--text);
+      color: var(--background);
       font-size: var(--text-xsmall);
       font-weight: var(--primary-bold);
       line-height: 1;
@@ -952,10 +970,10 @@ const itemList = {
       gap: 0.4rem;
       min-height: 2.1rem;
       padding: 0 0.6rem 0 0.85rem;
-      border: var(--border-width) solid var(--brand-600);
-      border-radius: var(--radius-round);
-      background-color: var(--accent-soft-background);
-      color: var(--accent-soft-text);
+      border: var(--border-width) solid var(--border-strong);
+      border-radius: var(--radius-xsmall);
+      background-color: var(--surface);
+      color: var(--text);
       font: inherit;
       font-size: var(--text-small);
       font-weight: var(--primary-semibold);

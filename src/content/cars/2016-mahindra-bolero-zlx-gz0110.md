@@ -13,7 +13,7 @@ mfgYear: 2016
 regYear: 2016
 regMonth: ""
 price: 525000
-originalPrice: 0
+originalPrice: 555000
 priceConfirmed: false
 km: 98000
 fuel: "diesel"

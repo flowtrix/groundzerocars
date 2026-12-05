@@ -3,8 +3,9 @@
  * Why Ground Zero: the section's reasons. Variant `cards` lays four of them
  * out as a bento — the first, larger tile carries a real inspection report
  * (a car in stock, its score, the five parts scored and the honest note),
- * and a reason with the rupee icon shows a worked EMI. `default` is an
- * even grid.
+ * `default` is an
+ * even grid. `checklist` is the marketplace form: the sample report on one
+ * side, the reasons as a tight list of facts on the other.
  */
 import type { ComponentProps } from "astro/types";
 import Section from "@/components/wrapper/Section.astro";
@@ -13,13 +14,11 @@ import CarVisual from "@/components/content/CarVisual.astro";
 import SectionIntro from "@/components/content/SectionIntro.astro";
 import {
   getStock,
-  carFacts,
   carName,
   carUrl,
   type Section as SectionEntry,
   type SectionItem,
 } from "@/utils/content.ts";
-import { formatLakh, formatNumber } from "@/utils/inr.ts";
 
 type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
   /** The section entry. */
@@ -56,18 +55,74 @@ const parts = sample
   : [];
 const note = sample?.data.inspectionNotes?.split(/(?<=\.)\s/)[0];
 
-// A worked EMI for the rupee tile: the cheapest car in stock with a photo.
-const emiCar = [...stock].filter((c) => c.data.cover).sort((a, b) => a.data.price - b.data.price)[0];
-const emiFacts = emiCar ? await carFacts(emiCar) : undefined;
 ---
 
 <Section render={render && items.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6" id={d.anchor} animate>
-  <SectionIntro eyebrow={d.eyebrow} heading={d.heading} subheading={d.subheading} buttonLabel={d.buttonLabel} buttonHref={d.buttonHref} variant="split" />
+  <SectionIntro eyebrow={d.eyebrow} heading={d.heading} subheading={d.subheading} buttonLabel={d.buttonLabel} buttonHref={d.buttonHref} variant="split" size={variant === "checklist" ? "h3" : "h2"} />
+  {variant === "checklist" ? (
+    <div class="why-us_check">
+      {sample && (
+        <a class="why-us_report is-panel" href={carUrl(sample)}>
+          <span class="why-us_report-head">
+            <span class="why-us_report-photo">
+              <CarVisual
+                image={sample.data.cover ? { src: sample.data.cover.src, alt: "" } : undefined}
+                bodyType={sample.data.bodyType}
+                ratio="1-1"
+                sizes="6rem"
+              />
+            </span>
+            <span class="why-us_report-car">
+              <span class="why-us_report-kicker">Inspection report · real car in stock</span>
+              <span class="why-us_report-name">
+                {sample.data.mfgYear} {carName(sample)}
+              </span>
+            </span>
+            <span class="why-us_report-score" style={`--_score: ${(sample.data.inspectionScore ?? 0) * 10}`}>
+              <span class="why-us_report-value">{sample.data.inspectionScore?.toFixed(1)}</span>
+              <span class="why-us_report-max">/10</span>
+            </span>
+          </span>
+          <span class="why-us_bars">
+            {parts.map(([label, value]) => (
+              <span class="why-us_bar" style={`--_v: ${value}`}>
+                <span class="why-us_bar-label">{label}</span>
+                <span class="why-us_bar-track" aria-hidden="true">
+                  <span class="why-us_bar-fill" />
+                </span>
+                <span class="why-us_bar-value">{value}</span>
+              </span>
+            ))}
+          </span>
+          {note && (
+            <span class="why-us_note">
+              <Icon name="note-pencil" weight="bold" />
+              <span>{note}</span>
+            </span>
+          )}
+        </a>
+      )}
+      <ul class="why-us_list" role="list">
+        {items.map((item) => (
+          <li class="why-us_row">
+            {item.data.icon && (
+              <span class="why-us_icon">
+                <Icon name={item.data.icon} weight="bold" />
+              </span>
+            )}
+            <div>
+              <h3 class="why-us_title">{item.data.title}</h3>
+              {item.data.text && <p class="why-us_text">{item.data.text}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ) : (
   <ul class:list={["why-us_wrap", bento && "bento"]}>
     {
       items.map((item, i) => {
         const feature = bento && i === 0 && sample;
-        const emiTile = item.data.icon === "currency-inr" && emiCar && emiFacts;
         return (
           <li class:list={["why-us_tile", feature && "feature", bento && i === 3 && "wide"]}>
             <div class="why-us_copy">
@@ -122,26 +177,79 @@ const emiFacts = emiCar ? await carFacts(emiCar) : undefined;
               </a>
             )}
 
-            {emiTile && (
-              <a class="why-us_emi" href={carUrl(emiCar)}>
-                <span class="why-us_emi-car">
-                  {emiCar.data.mfgYear} {carName(emiCar)} · {formatLakh(emiCar.data.price)}
-                </span>
-                <span class="why-us_emi-value">
-                  ₹{formatNumber(emiFacts.monthly)}
-                  <span>/month</span>
-                </span>
-              </a>
-            )}
           </li>
         );
       })
     }
   </ul>
+  )}
 </Section>
 
 <style is:global>
   @layer components {
+    .why-us_check {
+      display: grid;
+      width: 100%;
+      gap: var(--space-4);
+
+      @media (width >= 62rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-6);
+        align-items: start;
+      }
+    }
+
+    .why-us_report.is-panel {
+      padding: var(--space-5);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-large);
+      background-color: var(--surface);
+    }
+
+    .why-us_list {
+      display: grid;
+      margin: 0;
+      padding: 0;
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-large);
+      background-color: var(--surface);
+    }
+
+    .why-us_row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-3);
+      align-items: start;
+      padding: var(--space-4) var(--space-5);
+
+      & + & {
+        border-top: var(--border-width) solid var(--border);
+      }
+
+      & .why-us_icon {
+        width: 2.25rem;
+        height: 2.25rem;
+        margin: 0;
+        border-radius: var(--radius-small);
+        background-color: var(--accent-soft-background);
+        color: var(--accent-soft-text);
+        font-size: 1.1rem;
+      }
+
+      & .why-us_title {
+        margin: 0;
+        font-family: var(--primary-family);
+        font-size: var(--text-main);
+        font-weight: var(--primary-bold);
+        letter-spacing: 0;
+      }
+
+      & .why-us_text {
+        margin: var(--space-2) 0 0;
+        font-size: var(--text-small);
+      }
+    }
+
     .why-us_wrap {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -207,9 +315,6 @@ const emiFacts = emiCar ? await carFacts(emiCar) : undefined;
           align-items: stretch;
           justify-content: space-between;
 
-          & .why-us_emi {
-            align-self: end;
-          }
         }
       }
     }
@@ -403,43 +508,5 @@ const emiFacts = emiCar ? await carFacts(emiCar) : undefined;
       }
     }
 
-    .why-us_emi {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      flex-shrink: 0;
-      padding: var(--space-3) var(--space-4);
-      border-radius: var(--radius-main);
-      background-color: var(--background-3);
-      color: var(--text);
-      text-decoration: none;
-
-      &:focus-visible {
-        outline: var(--focus-width) solid var(--text);
-        outline-offset: var(--focus-offset);
-      }
-    }
-
-    .why-us_emi-car {
-      font-size: var(--text-xsmall);
-      color: var(--text-2);
-    }
-
-    .why-us_emi-value {
-      font-family: var(--secondary-family);
-      font-weight: var(--secondary-black);
-      font-size: var(--h3);
-      line-height: 1;
-      letter-spacing: var(--letter-spacing-tight);
-      font-variant-numeric: tabular-nums;
-
-      & span {
-        font-family: var(--primary-family);
-        font-size: var(--text-small);
-        font-weight: var(--primary-medium);
-        color: var(--text-2);
-        letter-spacing: 0;
-      }
-    }
   }
 </style>

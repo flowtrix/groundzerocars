@@ -1,0 +1,354 @@
+---
+/**
+ * "Do you deliver to me?" — a six-digit pincode box. Every pincode in the
+ * Northeast (Assam, Arunachal Pradesh, Meghalaya, Manipur, Mizoram,
+ * Nagaland, Tripura, Sikkim) is served; any other gets a plain "not yet"
+ * and a one-tap way to register interest on WhatsApp. The pincode is kept
+ * in the browser, so every checker on the site shows the same answer.
+ */
+import Icon from "@/components/media/Icon.astro";
+import { getSettings, whatsappHref } from "@/utils/content.ts";
+import { uid } from "@/utils/unique-id.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** `compact` for the filter sidebar, `card` for the car page. */
+  variant?: "compact" | "card";
+  /** The heading above the box. */
+  heading?: string;
+  /** The car the visitor is looking at, named in the interest message. */
+  carName?: string;
+}
+
+const { render = true, variant = "compact", heading = "Delivery location", carName } = Astro.props;
+const settings = await getSettings();
+const id = uid("pincode");
+const wa = whatsappHref(settings.whatsapp);
+---
+
+{
+  render && (
+    <div class:list={["pincode_wrap", variant]} data-pincode data-wa={wa} data-car={carName}>
+      <p class:list={["pincode_heading", variant === "compact" && "sr-only"]} id={`${id}-label`}>
+        <Icon name="map-pin" weight="bold" />
+        {heading}
+      </p>
+      <div class="pincode_form" role="group" aria-labelledby={`${id}-label`} data-pincode-form>
+        <label class="sr-only" for={id}>
+          Your 6-digit pincode
+        </label>
+        <input
+          id={id}
+          class="pincode_input"
+          type="text"
+          inputmode="numeric"
+          autocomplete="postal-code"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          placeholder="Enter pincode"
+          aria-describedby={`${id}-result`}
+          data-pincode-input
+        />
+        <button type="button" class="pincode_button" data-pincode-check>
+          Check
+        </button>
+      </div>
+      <div class="pincode_result" id={`${id}-result`} role="status" aria-live="polite" data-pincode-result>
+        <p class="pincode_hint">We deliver across the Northeast. Enter your pincode to check.</p>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import { mount } from "@/utils/mount.ts";
+
+  const KEY = "gz-pincode";
+  const EVENT = "gz-pincode";
+  // First three digits → state. India Post: 78x Assam (781–788),
+  // 790–792 Arunachal, 793–794 Meghalaya, 795 Manipur, 796 Mizoram,
+  // 797–798 Nagaland, 799 Tripura, 737 Sikkim.
+  const STATES: [RegExp, string][] = [
+    [/^78[1-8]/, "Assam"],
+    [/^79[0-2]/, "Arunachal Pradesh"],
+    [/^79[34]/, "Meghalaya"],
+    [/^795/, "Manipur"],
+    [/^796/, "Mizoram"],
+    [/^79[78]/, "Nagaland"],
+    [/^799/, "Tripura"],
+    [/^737/, "Sikkim"],
+  ];
+  const stateOf = (pin: string) => STATES.find(([re]) => re.test(pin))?.[1];
+
+  const el = (tag: string, cls: string, text?: string) => {
+    const e = document.createElement(tag);
+    e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  };
+
+  mount("[data-pincode]", (wrap: HTMLElement, signal) => {
+    const form = wrap.querySelector<HTMLElement>("[data-pincode-form]");
+    const check = wrap.querySelector<HTMLButtonElement>("[data-pincode-check]");
+    const input = wrap.querySelector<HTMLInputElement>("[data-pincode-input]");
+    const result = wrap.querySelector<HTMLElement>("[data-pincode-result]");
+    if (!form || !input || !result || !check) return;
+    const hint = result.innerHTML;
+
+    const show = (pin: string, announce = true) => {
+      wrap.classList.remove("is-yes", "is-no", "is-error");
+      if (!pin) {
+        result.innerHTML = hint;
+        return;
+      }
+      if (!/^\d{6}$/.test(pin) || pin.startsWith("0")) {
+        wrap.classList.add("is-error");
+        result.replaceChildren(el("p", "pincode_message", "Enter a valid 6-digit pincode."));
+        return;
+      }
+      const state = stateOf(pin);
+      if (state) {
+        wrap.classList.add("is-yes");
+        const msg = el("p", "pincode_message");
+        msg.append(el("strong", "", `Available in ${state} (${pin}).`), " We deliver here, with the RC transfer and paperwork handled.");
+        result.replaceChildren(msg);
+      } else {
+        wrap.classList.add("is-no");
+        const msg = el("p", "pincode_message");
+        msg.append(
+          el("strong", "", `Not available at ${pin} yet.`),
+          " We only serve the Northeast for now: Assam, Arunachal Pradesh, Meghalaya, Manipur, Mizoram, Nagaland, Tripura and Sikkim.",
+        );
+        const car = wrap.dataset.car ? ` the ${wrap.dataset.car}` : " a car";
+        const url = new URL(wrap.dataset.wa ?? "https://wa.me/");
+        url.searchParams.set(
+          "text",
+          `Hi Ground Zero Cars, I'm interested in${car} but I'm outside the Northeast (pincode ${pin}). Please let me know when you deliver to my area.`,
+        );
+        const link = el("a", "pincode_register", "Register interest on WhatsApp") as HTMLAnchorElement;
+        link.href = url.href;
+        link.target = "_blank";
+        link.rel = "noopener";
+        result.replaceChildren(msg, link);
+      }
+      if (!announce) result.setAttribute("aria-live", "off");
+      else result.setAttribute("aria-live", "polite");
+    };
+
+    // Not a form: it may sit inside the listing's filter form. Its typing
+    // stays here, so the filters never hear it.
+    input.addEventListener(
+      "input",
+      (event) => {
+        event.stopPropagation();
+        input.value = input.value.replace(/\D/g, "").slice(0, 6);
+        if (input.value.length === 6) check.click();
+      },
+      { signal },
+    );
+    input.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        check.click();
+      },
+      { signal },
+    );
+    check.addEventListener(
+      "click",
+      () => {
+        const pin = input.value.trim();
+        show(pin);
+        if (/^\d{6}$/.test(pin)) {
+          localStorage.setItem(KEY, pin);
+          window.dispatchEvent(new CustomEvent(EVENT, { detail: { pin, from: wrap } }));
+        }
+      },
+      { signal },
+    );
+    // Another checker on the page, or another tab, answered first.
+    window.addEventListener(
+      EVENT,
+      (event) => {
+        const { pin, from } = (event as CustomEvent).detail ?? {};
+        if (from === wrap) return;
+        input.value = pin;
+        show(pin, false);
+      },
+      { signal },
+    );
+    window.addEventListener(
+      "storage",
+      (event) => {
+        if (event.key !== KEY) return;
+        input.value = event.newValue ?? "";
+        show(input.value, false);
+      },
+      { signal },
+    );
+
+    const saved = localStorage.getItem(KEY);
+    if (saved) {
+      input.value = saved;
+      show(saved, false);
+    }
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    .pincode_wrap {
+      display: grid;
+      gap: var(--space-2);
+
+      &.card {
+        padding: var(--space-4);
+        border: var(--border-width) solid var(--border);
+        border-radius: var(--radius-main);
+        background-color: var(--surface);
+      }
+    }
+
+    .pincode_heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0;
+      font-size: var(--text-small);
+      font-weight: var(--primary-bold);
+
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+
+    .pincode_form {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .pincode_input {
+      flex: 1 1 0;
+      width: 100%;
+      min-width: 0;
+      height: 2.75rem;
+      padding: 0 var(--space-3);
+      border: var(--border-width) solid var(--border-strong);
+      border-radius: var(--radius-small);
+      background-color: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: var(--text-small);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+
+      &::placeholder {
+        letter-spacing: 0;
+      }
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0;
+      }
+
+      .is-yes & {
+        border-color: var(--positive-text);
+      }
+
+      .is-no &,
+      .is-error & {
+        border-color: var(--danger-text);
+      }
+    }
+
+    .pincode_button {
+      flex: none;
+      height: 2.75rem;
+      padding: 0 var(--space-4);
+      border: var(--border-width) solid var(--text);
+      border-radius: var(--radius-small);
+      background-color: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+      cursor: pointer;
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--text);
+          color: var(--background);
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0.15rem;
+      }
+    }
+
+    .pincode_result {
+      display: grid;
+      gap: var(--space-2);
+      font-size: var(--text-xsmall);
+      line-height: 1.45;
+
+      & p {
+        margin: 0;
+
+        &::before,
+        &::after {
+          content: none;
+        }
+      }
+    }
+
+    .pincode_hint {
+      color: var(--text-2);
+    }
+
+    .pincode_message {
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-small);
+
+      .is-yes & {
+        background-color: var(--accent-soft-background);
+        color: var(--accent-soft-text);
+      }
+
+      .is-no &,
+      .is-error & {
+        background-color: var(--danger-background);
+        color: var(--danger-text);
+      }
+    }
+
+    .pincode_register {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.5rem;
+      padding: 0 var(--space-4);
+      border-radius: var(--button-radius);
+      background-color: var(--whatsapp-background);
+      color: var(--whatsapp-text);
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+      text-decoration: none;
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--whatsapp-background-hover);
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0.15rem;
+      }
+    }
+  }
+</style>

@@ -16,12 +16,12 @@
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.9685,
-        0.9725,
-        0.9569
+        0.9607,
+        0.9686,
+        0.9765
       ],
       "alpha": 0.1,
-      "hex": "#f7f8f4"
+      "hex": "#f5f7f9"
     },
     "$description": "color-mix(in lab, currentcolor 10%, transparent)"
   },
@@ -42,12 +42,12 @@
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.9685,
-        0.9725,
-        0.9569
+        0.9607,
+        0.9686,
+        0.9765
       ],
       "alpha": 0.72,
-      "hex": "#f7f8f4"
+      "hex": "#f5f7f9"
     },
     "$description": "color-mix(in lab, currentcolor 72%, transparent)"
   },
@@ -56,12 +56,12 @@
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.9685,
-        0.9725,
-        0.9569
+        0.9607,
+        0.9686,
+        0.9765
       ],
       "alpha": 0.14,
-      "hex": "#f7f8f4"
+      "hex": "#f5f7f9"
     },
     "$description": "color-mix(in lab, var(--text) 14%, transparent)"
   },
@@ -70,12 +70,12 @@
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.9685,
-        0.9725,
-        0.9569
+        0.9607,
+        0.9686,
+        0.9765
       ],
       "alpha": 0.28,
-      "hex": "#f7f8f4"
+      "hex": "#f5f7f9"
     },
     "$description": "color-mix(in lab, var(--text) 28%, transparent)"
   },
@@ -210,54 +210,84 @@
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.1824,
-        0.1574,
-        0.1077
+        0.1843,
+        0.1597,
+        0.1278
       ],
       "alpha": 1,
-      "hex": "#2f281b"
+      "hex": "#2f2921"
     },
     "$description": "color-mix(in lab, var(--amber-300) 16%, var(--neutral-950))"
   },
   "notice-text": {
     "$type": "color",
-    "$value": "{color.amber.300}"
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        0.7804,
+        0.4157
+      ],
+      "alpha": 1,
+      "hex": "#ffc76a"
+    },
+    "$description": "var(--amber-300)"
   },
   "danger-background": {
     "$type": "color",
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.2087,
-        0.0996,
-        0.0656
+        0.2243,
+        0.1055,
+        0.0881
       ],
       "alpha": 1,
-      "hex": "#351911"
+      "hex": "#391b16"
     },
     "$description": "color-mix(in lab, var(--red-700) 25%, var(--neutral-950))"
   },
   "danger-text": {
     "$type": "color",
-    "$value": "{color.red.100}"
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9922,
+        0.9255,
+        0.9176
+      ],
+      "alpha": 1,
+      "hex": "#fdecea"
+    },
+    "$description": "var(--red-100)"
   },
   "info-background": {
     "$type": "color",
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.1029,
-        0.1313,
-        0.2048
+        0.0977,
+        0.1336,
+        0.2225
       ],
       "alpha": 1,
-      "hex": "#1a2134"
+      "hex": "#192239"
     },
     "$description": "color-mix(in lab, var(--blue-700) 25%, var(--neutral-950))"
   },
   "info-text": {
     "$type": "color",
-    "$value": "{color.blue.100}"
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9098,
+        0.9412,
+        0.9882
+      ],
+      "alpha": 1,
+      "hex": "#e8f0fc"
+    },
+    "$description": "var(--blue-100)"
   },
   "sold-background": {
     "$type": "color",
@@ -272,12 +302,12 @@
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.0667,
-        0.0706,
-        0.0627
+        0.0588,
+        0.0784,
+        0.098
       ],
       "alpha": 0.65,
-      "hex": "#111210"
+      "hex": "#0f1419"
     },
     "$description": "color-mix(in lab, var(--black) 65%, transparent)"
   },
@@ -286,12 +316,12 @@
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.0667,
-        0.0706,
-        0.0627
+        0.0588,
+        0.0784,
+        0.098
       ],
       "alpha": 0.6,
-      "hex": "#111210"
+      "hex": "#0f1419"
     },
     "$description": "color-mix(in lab, var(--black) 60%, transparent)"
   }

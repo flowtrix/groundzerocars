@@ -13,7 +13,7 @@ mfgYear: 2020
 regYear: 2020
 regMonth: ""
 price: 545000
-originalPrice: 0
+originalPrice: 585000
 priceConfirmed: false
 km: 36000
 fuel: "petrol"

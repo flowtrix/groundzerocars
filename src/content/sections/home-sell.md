@@ -9,8 +9,7 @@ variant: "dark"
 theme: "dark"
 order: 110
 enabled: true
-eyebrow: "Selling?"
-heading: "Get a fair offer for your car — usually the same day."
+heading: "Selling your car? Get a price today."
 subheading: "Send a few photos on WhatsApp. We pay instantly and handle the RC transfer."
 buttonLabel: "Get my offer"
 buttonHref: "/sell-your-car"

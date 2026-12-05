@@ -20,13 +20,13 @@ const count = formatNumber(stock.length);
 
 <Layout
   title={`Used cars in ${city} · ${count} checked cars`}
-  description={`Browse ${count} checked, flood-free used cars in ${city}, Assam. Price in Lakh and EMI on every car, RC transfer handled. Filter by budget, EMI, make and fuel.`}
+  description={`Browse ${count} checked, flood-free used cars in ${city}, Assam. Fixed prices in Lakh, RC transfer handled. Filter by budget, make, fuel and body type.`}
   actionBar={false}
 >
   <Section paddingTop="xsmall" paddingBottom="large">
     <CarListing
       heading="Used cars for sale"
-      intro={`${count} checked cars in ${city}, ready to drive home — every price in Lakh with its EMI, and the RC transfer done for you.`}
+      intro={`${count} checked cars in ${city}, ready to drive home — every price fixed and shown in Lakh, and the RC transfer done for you.`}
       breadcrumbs={[{ label: "Home", href: "/" }, { label: "Used cars" }]}
     />
   </Section>

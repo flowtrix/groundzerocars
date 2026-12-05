@@ -21,9 +21,9 @@ import { localBusiness, faqPage } from "@/utils/schema.ts";
 
 const s = await getSettings();
 
-// A few answers from each topic, taken in turn, so the snippet covers buying,
-// paperwork and finance rather than five questions about one of them.
-const topics = ["buying", "paperwork", "finance"];
+// A few answers from each topic, taken in turn, so the snippet covers buying
+// and paperwork rather than five questions about one of them.
+const topics = ["buying", "paperwork"];
 const pool = await getFaqs(topics);
 const picked = [0, 1]
   .flatMap((i) => topics.map((t) => pool.filter((f) => f.data.category === t)[i]))

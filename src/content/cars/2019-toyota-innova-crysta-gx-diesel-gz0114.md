@@ -13,7 +13,7 @@ mfgYear: 2019
 regYear: 2019
 regMonth: ""
 price: 1590000
-originalPrice: 0
+originalPrice: 1640000
 priceConfirmed: false
 km: 105000
 fuel: "diesel"

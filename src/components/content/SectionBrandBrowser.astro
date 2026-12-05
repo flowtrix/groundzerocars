@@ -1,0 +1,145 @@
+---
+/**
+ * Browse by brand: a tile per make in stock, its logo (BrandLogo), name and
+ * how many cars, each a link into /cars?brand=…. Most-stocked first.
+ * Variants: `default` (grid) and `compact` (one swipeable row on phones).
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import SectionIntro from "@/components/content/SectionIntro.astro";
+import BrandLogo from "@/components/media/BrandLogo.astro";
+import { getStock, type Section as SectionEntry } from "@/utils/content.ts";
+import { carCount } from "@/utils/sections.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry. */
+  section: SectionEntry;
+  /** How the brands are laid out. */
+  variant?: string;
+  /** Colour theme of the section. */
+  theme?: ComponentProps<typeof Section>["theme"];
+};
+
+const { render = true, section, variant = "default", theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const d = section.data;
+const stock = await getStock();
+const byMake = new Map<string, number>();
+for (const c of stock) byMake.set(c.data.make, (byMake.get(c.data.make) ?? 0) + 1);
+const brands = [...byMake.entries()]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .slice(0, d.limit ?? 12)
+  .map(([make, n]) => ({ make, n, href: `/cars?brand=${encodeURIComponent(make)}` }));
+---
+
+<Section render={render && brands.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="5" id={d.anchor}>
+  <SectionIntro
+    heading={d.heading}
+    subheading={d.subheading}
+    buttonLabel={d.buttonLabel}
+    buttonHref={d.buttonHref}
+    variant="split"
+    size="h3"
+  />
+  <ul class:list={["brand-browse_list", variant === "compact" && "compact"]} role="list" aria-label={d.heading ?? "Brands"}>
+    {brands.map((b) => (
+      <li>
+        <a class="brand-browse_tile" href={b.href}>
+          <BrandLogo make={b.make} class="brand-browse_logo" />
+          <span class="brand-browse_name">{b.make}</span>
+          <span class="brand-browse_count">{carCount(b.n)}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style is:global>
+  @layer components {
+    .brand-browse_list {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 4.75rem), 1fr));
+      gap: var(--space-2);
+      margin: 0;
+      padding: 0;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+        gap: var(--space-3);
+
+        & .brand-browse_tile {
+          padding: var(--space-4) var(--space-2) var(--space-3);
+        }
+      }
+
+      &.compact {
+        @media (width < 48rem) {
+          display: flex;
+          overflow-x: auto;
+          scrollbar-width: none;
+
+          margin-inline: calc(var(--site-margin) * -1);
+          padding-inline: var(--site-margin);
+          width: auto;
+
+          & li {
+            flex: 0 0 6.5rem;
+          }
+        }
+      }
+    }
+
+    .brand-browse_tile {
+      display: grid;
+      justify-items: center;
+      gap: 0.3rem;
+      height: 100%;
+      padding: var(--space-3) 0.25rem;
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-main);
+      background-color: var(--surface);
+      color: var(--text);
+      text-align: center;
+      text-decoration: none;
+      transition:
+        border-color var(--hover-duration) var(--hover-ease),
+        box-shadow var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--border-strong);
+          box-shadow: 0 0.75rem 1.5rem -1rem var(--shadow-color);
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0.15rem;
+      }
+    }
+
+    .brand-browse_logo {
+      --_size: 2rem;
+      margin-bottom: 0.25rem;
+
+      @media (width >= 48rem) {
+        --_size: 2.5rem;
+      }
+    }
+
+    .brand-browse_name {
+      font-size: var(--text-xsmall);
+
+      @media (width >= 48rem) {
+        font-size: var(--text-small);
+      }
+      font-weight: var(--primary-semibold);
+      line-height: 1.2;
+    }
+
+    .brand-browse_count {
+      color: var(--text-2);
+      font-size: var(--text-xsmall);
+    }
+  }
+</style>

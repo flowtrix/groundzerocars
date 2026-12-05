@@ -28,9 +28,18 @@ interface Props {
   status?: "available" | "booked" | "sold";
   /** The Ground Zero Checked score out of 10, shown on the photo and linked to `#inspection`. */
   score?: number;
+  /** Credits for photos we did not take, one per line: "Author, licence — source URL". Marks the photos as representative. */
+  credit?: string;
 }
 
-const { render = true, photos, name, bodyType, status = "available", score } = Astro.props;
+const { render = true, photos, name, bodyType, status = "available", score, credit } = Astro.props;
+const credits = (credit ?? "")
+  .split("\n")
+  .map((line) => {
+    const [who, source] = line.split(" — ");
+    return { who: who?.trim(), source: source?.trim() };
+  })
+  .filter((c) => c.who);
 const count = photos.length;
 const groups = photoGroups(photos);
 const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undefined;
@@ -113,6 +122,26 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
             </li>
           ))}
         </ul>
+      )}
+
+      {credits.length > 0 && (
+        <p class="car-gallery_credit">
+          Representative photos of this model, not the car for sale — ask us on WhatsApp for photos of this exact car.
+          Photo:{" "}
+          {credits.map((c, i) => (
+            <>
+              {i > 0 && "; "}
+              {c.source ? (
+                <a href={c.source} target="_blank" rel="noopener">
+                  {c.who}
+                </a>
+              ) : (
+                c.who
+              )}
+            </>
+          ))}{" "}
+          (Wikimedia Commons).
+        </p>
       )}
 
       {count > 0 && (
@@ -221,6 +250,22 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
 
 <style is:global>
   @layer components {
+    .car-gallery_credit {
+      margin: var(--space-3) 0 0;
+      color: var(--text-2);
+      font-size: var(--text-xsmall);
+      line-height: 1.45;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+
+      & a {
+        color: inherit;
+      }
+    }
+
     .car-gallery_wrap {
       display: flex;
       flex-direction: column;

@@ -6,4 +6,4 @@ cmsId: "documents-needed"
 category: "paperwork"
 order: 2
 ---
-<p>Aadhaar, PAN and two passport-size photos. For a loan, the bank will also ask for income proof (salary slips or ITR) and 6 months of bank statements.</p>
+<p>Aadhaar, PAN and two passport-size photos. We fill in the transfer forms for you.</p>

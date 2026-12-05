@@ -1,17 +1,15 @@
 ---
 /**
  * Shop by budget: a card per price band with the live stock count and the
- * EMI it starts from, and — behind the "Monthly EMI" switch — a card per
- * EMI band with the car prices it works out to. Bands with no stock are
- * left out. Variants: `default` (cards) and `compact` (chips).
+ * lowest price in it, each a link into /cars by price range. Bands with no
+ * stock are left out. Variants: `default` (cards) and `compact` (chips).
  */
 import type { ComponentProps } from "astro/types";
 import Section from "@/components/wrapper/Section.astro";
 import Icon from "@/components/media/Icon.astro";
 import SectionIntro from "@/components/content/SectionIntro.astro";
-import SectionModeSwitch from "@/components/content/SectionModeSwitch.astro";
 import { getStock, type Section as SectionEntry } from "@/utils/content.ts";
-import { budgetBands, emiBands, emiTerms, carCount, type Band } from "@/utils/sections.ts";
+import { budgetBands, carCount, type Band } from "@/utils/sections.ts";
 
 type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
   /** The section entry. */
@@ -26,57 +24,33 @@ const { render = true, section, variant = "default", theme = "inherit", paddingT
 const d = section.data;
 
 const stock = await getStock();
-const [allPrices, allEmis, terms] = await Promise.all([budgetBands(stock), emiBands(stock), emiTerms()]);
+const allPrices = await budgetBands(stock);
 const prices = allPrices.filter((b) => b.count > 0);
-const emis = allEmis.filter((b) => b.count > 0);
 const most = (list: Band[]) => Math.max(...list.map((b) => b.count));
 const priceMost = most(prices);
-const emiMost = most(emis);
 const compact = variant === "compact";
 ---
 
-<Section render={render && prices.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6" id={d.anchor} animate>
+<Section render={render && prices.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="5" id={d.anchor} animate>
   <SectionIntro eyebrow={d.eyebrow} heading={d.heading} subheading={d.subheading} />
-  <SectionModeSwitch>
-    <ul class:list={["budget-browse_list", compact && "compact"]} aria-label="Budget by total price">
-      {
-        prices.map((b) => (
-          <li>
-            <a class="budget-browse_card" href={b.href} style={`--_share: ${b.count / priceMost}`}>
-              <span class="budget-browse_top">
-                <span class="budget-browse_count">{carCount(b.count)}</span>
-                {b.count === priceMost && !compact && <span class="budget-browse_tag">Most choice</span>}
-              </span>
-              <span class="budget-browse_label">{compact ? b.short : b.label}</span>
-              {b.note && !compact && <span class="budget-browse_note">{b.note}</span>}
-              <span class="budget-browse_meter" aria-hidden="true" />
-              <Icon name="arrow-right" weight="bold" class="budget-browse_arrow" />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <div slot="emi" class="budget-browse_emi">
-      <ul class:list={["budget-browse_list", "emi", compact && "compact"]} aria-label="Budget by monthly EMI">
-        {
-          emis.map((b) => (
-            <li>
-              <a class="budget-browse_card" href={b.href} style={`--_share: ${b.count / emiMost}`}>
-                <span class="budget-browse_top">
-                  <span class="budget-browse_count">{carCount(b.count)}</span>
-                </span>
-                <span class="budget-browse_label">{b.short}</span>
-                {b.note && !compact && <span class="budget-browse_note">{b.note}</span>}
-                <span class="budget-browse_meter" aria-hidden="true" />
-                <Icon name="arrow-right" weight="bold" class="budget-browse_arrow" />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="budget-browse_terms">{terms}</p>
-    </div>
-  </SectionModeSwitch>
+  <ul class:list={["budget-browse_list", compact && "compact"]} aria-label="Budget by total price">
+    {
+      prices.map((b) => (
+        <li>
+          <a class="budget-browse_card" href={b.href} style={`--_share: ${b.count / priceMost}`}>
+            <span class="budget-browse_top">
+              <span class="budget-browse_count">{carCount(b.count)}</span>
+              {b.count === priceMost && !compact && <span class="budget-browse_tag">Most choice</span>}
+            </span>
+            <span class="budget-browse_label">{compact ? b.short : b.label}</span>
+            {b.note && !compact && <span class="budget-browse_note">{b.note}</span>}
+            <span class="budget-browse_meter" aria-hidden="true" />
+            <Icon name="arrow-right" weight="bold" class="budget-browse_arrow" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </Section>
 
 <style is:global>
@@ -95,9 +69,7 @@ const compact = variant === "compact";
       }
 
       @media (width >= 62rem) {
-        &.emi {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
+        grid-template-columns: repeat(6, minmax(0, 1fr));
       }
 
       &.compact .budget-browse_card {
@@ -112,10 +84,14 @@ const compact = variant === "compact";
       flex-direction: column;
       gap: 0.35rem;
       height: 100%;
-      min-height: 8.5rem;
-      padding: var(--space-4);
+      min-height: 0;
+
+      @media (width >= 48rem) {
+        min-height: 6.5rem;
+      }
+      padding: var(--space-3) var(--space-4) var(--space-4);
       overflow: hidden;
-      border-radius: var(--radius-large);
+      border-radius: var(--radius-main);
       background-color: var(--background-2);
       border: var(--border-width) solid var(--border);
       color: var(--text);
@@ -175,8 +151,8 @@ const compact = variant === "compact";
 
     .budget-browse_label {
       font-family: var(--secondary-family);
-      font-size: var(--h4);
-      font-weight: var(--secondary-black);
+      font-size: var(--h5);
+      font-weight: var(--secondary-bold);
       line-height: 1.1;
       letter-spacing: var(--letter-spacing-tight);
       font-variant-numeric: tabular-nums;
@@ -210,12 +186,6 @@ const compact = variant === "compact";
       transition:
         background-color var(--hover-duration) var(--hover-ease),
         color var(--hover-duration) var(--hover-ease);
-    }
-
-    .budget-browse_emi {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
     }
 
     .budget-browse_terms {

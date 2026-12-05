@@ -5,11 +5,10 @@ updated: "2026-12-05T00:00:00.000Z"
 cmsId: "home-why"
 page: "home"
 component: "why-us"
-variant: "cards"
+variant: "checklist"
 theme: "inherit"
 order: 50
 enabled: true
-eyebrow: "Why Ground Zero"
-heading: "Big-platform checks. Small-town care."
-subheading: "We only sell cars we'd give to our own family — and we show you everything."
+heading: "Ground Zero Checked"
+subheading: "Every car is inspected and scored before it is listed. The report, flaws included, is on the car's page."
 ---

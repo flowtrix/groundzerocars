@@ -1,0 +1,102 @@
+---
+/**
+ * One filter's options for the listing panel, in Filter's language (a
+ * `data-filter-control` around named inputs): rows with a box, the label,
+ * the live count and, on the right, the option's logo, icon, swatch or
+ * drawing (the TrueCar pattern), or a wrap of chips.
+ */
+import BrandLogo from "@/components/media/BrandLogo.astro";
+
+export type ListOption = {
+  value: string;
+  label: string;
+  /** Kept for callers; not drawn (rows stay text-only). */
+  icon?: string;
+  /** A car make whose logo shows at the right. */
+  logo?: string;
+  /** A paint colour shown as a dot at the right. */
+  swatch?: string;
+  body?: string;
+  seats?: number;
+  tone?: string;
+  image?: ImageMetadata;
+  stars?: number;
+};
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The URL key, and the input name. */
+  name: string;
+  /** What the applied chip calls this filter. */
+  label: string;
+  /** The options. */
+  options: ListOption[];
+  /** Tick several (`checkbox`) or one (`radio`). */
+  kind?: "checkbox" | "radio";
+  /** How a car's field is compared with the option. */
+  op?: "equal" | "greater-equal" | "less-equal";
+  /** The car field compared, when it differs from `name`. */
+  field?: string;
+  /** For radios: the first option, which filters nothing. */
+  anyLabel?: string;
+  /** Rows, or a wrap of chips. */
+  look?: "rows" | "chips";
+}
+
+const {
+  render = true,
+  name,
+  label,
+  options,
+  kind = "checkbox",
+  op = "equal",
+  field = name,
+  anyLabel,
+  look = "rows",
+} = Astro.props;
+
+const control = JSON.stringify({
+  kind,
+  key: name,
+  label,
+  fields: [field],
+  op,
+  match: "any",
+  counts: true,
+  empty: "disable",
+});
+---
+
+{
+  render && options.length > 0 && (
+    <ul class:list={[look === "chips" ? "lf_chips" : "lf_list"]} role="list" data-filter-control={control}>
+      {kind === "radio" && anyLabel && (
+        <li>
+          <label class:list={[look === "chips" ? "lf_chip" : "lf_opt is-radio"]}>
+            <input type="radio" name={name} value="" checked />
+            {look === "rows" && <span class="lf_box" aria-hidden="true" />}
+            <span class="lf_text">{anyLabel}</span>
+          </label>
+        </li>
+      )}
+      {options.map((o) => (
+        <li data-lf-option={o.label.toLowerCase()}>
+          <label
+            class:list={[look === "chips" ? "lf_chip" : ["lf_opt", kind === "radio" ? "is-radio" : "is-check"]]}
+            data-lf-label={o.label}
+          >
+            <input type={kind} name={name} value={o.value} />
+            {look !== "chips" && <span class="lf_box" aria-hidden="true" />}
+            <span class="lf_text">
+              {o.label}
+              <span class="lf_count" data-filter-count />
+            </span>
+            {o.logo && <BrandLogo make={o.logo} class="lf_end-logo" />}
+            {o.swatch && <span class="lf_end-swatch" style={`--_swatch: ${o.swatch}`} aria-hidden="true" />}
+          </label>
+        </li>
+      ))}
+    </ul>
+  )
+}

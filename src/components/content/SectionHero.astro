@@ -1,35 +1,23 @@
 ---
 /**
- * The home hero: headline with the brand-italic accent, a search straight
- * into /cars, budget chips that flip between total price and monthly EMI,
- * the two main actions and the proof (rating, stock, deliveries); beside it
- * the section's photo with a floating card for the car in it.
- * Variants: `split` (copy beside the photo) and `centered` (photo below).
+ * The home hero, marketplace style: a plain headline with the stock count,
+ * one big search for a brand or model (it opens /cars filtered to it), quick
+ * budget pills, popular models and the proof line; beside it, two designed
+ * promo banners — the new-car member offer and "sell your car".
+ * Variants: `split` (banners beside, from 62rem) and `centered` (banners below).
  */
 import type { ComponentProps } from "astro/types";
 import Section from "@/components/wrapper/Section.astro";
-import Row from "@/components/wrapper/Row.astro";
-import Col from "@/components/wrapper/Col.astro";
-import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
-import Eyebrow from "@/components/typography/Eyebrow.astro";
-import Button from "@/components/Button.astro";
 import Icon from "@/components/media/Icon.astro";
-import Img from "@/components/media/Img.astro";
-import SectionModeSwitch from "@/components/content/SectionModeSwitch.astro";
-import {
-  getSettings,
-  getStock,
-  getFeaturedCars,
-  carFacts,
-  carUrl,
-  type Section as SectionEntry,
-} from "@/utils/content.ts";
-import { formatLakh, formatNumber } from "@/utils/inr.ts";
-import { accentHtml, budgetBands, emiBands } from "@/utils/sections.ts";
+import BrandLogo from "@/components/media/BrandLogo.astro";
+import SectionBodyIcon from "@/components/content/SectionBodyIcon.astro";
+import { getSettings, getStock, getPartner, type Section as SectionEntry } from "@/utils/content.ts";
+import { formatINR } from "@/utils/inr.ts";
+import { budgetBands, plainHeading } from "@/utils/sections.ts";
 import { uid } from "@/utils/unique-id.ts";
 
 type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
-  /** The section entry: its text, image and buttons. */
+  /** The section entry: its text and buttons. */
   section: SectionEntry;
   /** How the hero is laid out. */
   variant?: string;
@@ -39,18 +27,33 @@ type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "pad
 
 const { render = true, section, variant = "split", theme = "inherit", paddingTop = "xsmall", paddingBottom = "small" } = Astro.props;
 const d = section.data;
-const centered = variant === "centered";
 
-const [settings, stock] = await Promise.all([getSettings(), getStock()]);
-const [prices, emis] = await Promise.all([budgetBands(stock), emiBands(stock)]);
-const priceChips = prices.filter((b) => b.count > 0);
-const emiChips = emis.filter((b) => b.count > 0);
+const [settings, stock, partner] = await Promise.all([getSettings(), getStock(), getPartner("maruti-suzuki")]);
+const prices = (await budgetBands(stock)).filter((b) => b.count > 0);
 
-// The car in the photo, when the photo is a listing's cover; else the first featured car.
-const pictured =
-  (d.image && stock.find((c) => c.data.cover?.src.src === d.image!.src.src)) ?? (await getFeaturedCars(1))[0];
-const facts = pictured ? await carFacts(pictured) : undefined;
+// What the search can open: every make and every make + model in stock.
+const counts = new Map<string, { make: string; label: string; n: number }>();
+for (const c of stock) {
+  for (const [key, label] of [
+    [c.data.make, c.data.make],
+    [`${c.data.make} ${c.data.model}`, `${c.data.make} ${c.data.model}`],
+  ]) {
+    const hit = counts.get(key) ?? { make: c.data.make, label, n: 0 };
+    hit.n++;
+    counts.set(key, hit);
+  }
+}
+const options = [...counts.entries()].sort((a, b) => b[1].n - a[1].n).map(([value]) => value);
+const popular = [...counts.entries()]
+  .filter(([key, v]) => key !== v.make)
+  .sort((a, b) => b[1].n - a[1].n)
+  .slice(0, 6)
+  .map(([key, v]) => ({ key, make: v.make, model: key.slice(v.make.length + 1) }));
+
 const searchId = uid("hero-search");
+const listId = uid("hero-options");
+const p = partner?.data;
+const city = settings.city ?? "Golaghat";
 ---
 
 <Section
@@ -59,256 +62,263 @@ const searchId = uid("hero-search");
   paddingTop={paddingTop}
   paddingBottom={paddingBottom}
   id={d.anchor}
-  class="overflow-clip"
 >
-  <div class:list={["hero-home_wrap", centered && "centered"]}>
-  <Row align="center" rowGap="8">
-    <Col medium={12} large={centered ? 12 : 6}>
-      <div class="hero-home_copy">
-        {d.eyebrow && <Eyebrow>{d.eyebrow}</Eyebrow>}
-        <h1 class="hero-home_title text-style-h1" set:html={accentHtml(d.heading, true)} />
-        {d.subheading && <p class="hero-home_lede">{d.subheading}</p>}
+  <div class:list={["hero-home_wrap", variant === "centered" && "centered"]}>
+    <div class="hero-home_main">
+      <h1 class="hero-home_title">{plainHeading(d.heading) || `Used cars in ${city}`}</h1>
+      <p class="hero-home_lede">
+        <strong>{stock.length} cars in stock</strong>
+        {d.subheading && <> · {d.subheading}</>}
+      </p>
 
-        <form class="hero-home_search" action="/cars" method="get" role="search">
-          <label class="sr-only" for={searchId}>Search cars by make or model</label>
-          <Icon name="magnifying-glass" weight="bold" class="hero-home_search-icon" />
-          <input
-            class="hero-home_input"
-            id={searchId}
-            type="search"
-            name="search"
-            placeholder="Search Swift, Creta, Bolero…"
-            autocomplete="off"
-            enterkeyhint="search"
-          />
-          <button class="hero-home_submit" type="submit" aria-label="Search">
-            <span class="hero-home_submit-text">Search</span>
-            <Icon name="arrow-right" weight="bold" class="hero-home_submit-icon" />
-          </button>
-        </form>
+      <form class="hero-home_search" action="/cars" method="get" role="search" data-hero-search>
+        <label class="sr-only" for={searchId}>Search by brand or model</label>
+        <Icon name="magnifying-glass" weight="bold" class="hero-home_search-icon" />
+        <input
+          class="hero-home_input"
+          id={searchId}
+          type="search"
+          name="brand"
+          list={listId}
+          placeholder="Search by brand or model"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <datalist id={listId}>
+          {options.map((o) => (
+            <option value={o} />
+          ))}
+        </datalist>
+        <button class="hero-home_submit" type="submit">
+          <span>Search</span>
+        </button>
+      </form>
 
-        <SectionModeSwitch size="small">
-          <ul class="hero-home_chips" aria-label="Shop by price">
-            {priceChips.map((b) => (
-              <li>
-                <a class="hero-home_chip" href={b.href}>{b.short}</a>
-              </li>
-            ))}
-          </ul>
-          <ul slot="emi" class="hero-home_chips" aria-label="Shop by monthly EMI">
-            {emiChips.map((b) => (
-              <li>
-                <a class="hero-home_chip" href={b.href}>{b.short}</a>
-              </li>
-            ))}
-          </ul>
-        </SectionModeSwitch>
-
-        {(d.buttonLabel || d.button2Label) && (
-          <ButtonWrapper marginTop="0">
-            {d.buttonLabel && d.buttonHref && (
-              <Button element="link" href={d.buttonHref}>
-                {d.buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
-              </Button>
-            )}
-            {d.button2Label && d.button2Href && (
-              <Button element="link" href={d.button2Href} emphasis="secondary">
-                {d.button2Label}
-              </Button>
-            )}
-          </ButtonWrapper>
-        )}
-
-        <ul class="hero-home_proof">
-          {settings.ratingValue && (
-            <li class="hero-home_proof-item">
-              <span class="hero-home_stars" aria-hidden="true">
-                {[1, 2, 3, 4, 5].map(() => <Icon name="star" weight="fill" />)}
-              </span>
-              <span>
-                <strong>{settings.ratingValue.toFixed(1)}</strong>
-                {settings.ratingCount && <> from {settings.ratingCount} reviews</>}
-              </span>
+      <div class="hero-home_group">
+        <p class="hero-home_label">Budget</p>
+        <ul class="hero-home_pills" role="list">
+          {prices.map((b) => (
+            <li>
+              <a class="hero-home_pill" href={b.href}>
+                {b.short}
+              </a>
             </li>
-          )}
-          <li class="hero-home_proof-item">
-            <span class="hero-home_live" aria-hidden="true" />
-            <span>
-              <strong>{stock.length}</strong> cars in stock
-            </span>
-          </li>
-          {settings.deliveriesCount && (
-            <li class="hero-home_proof-item">
-              <span>
-                <strong>{settings.deliveriesCount}+</strong> delivered
-              </span>
-            </li>
-          )}
+          ))}
         </ul>
       </div>
-    </Col>
 
-    {d.image && (
-      <Col medium={12} large={centered ? 12 : 6}>
-        <div class="hero-home_visual">
-          <div class="hero-home_photo">
-            <Img
-              src={d.image.src}
-              alt={d.image.alt}
-              variant="constrained"
-              sizes="(min-width: 62rem) 45vw, 100vw"
-              fetchPriority="high"
-              class="hero-home_img"
-            />
-            {pictured?.data.floodFree && (
-              <span class="hero-home_tag">
-                <Icon name="drop-slash" weight="bold" /> Flood-free
-              </span>
-            )}
-          </div>
-          {pictured && facts && (
-            <a class="hero-home_card" href={carUrl(pictured)}>
-              <span class="hero-home_card-top">
-                {pictured.data.inspectionScore && (
-                  <span class="hero-home_score">
-                    <Icon name="seal-check" weight="fill" /> Checked {pictured.data.inspectionScore.toFixed(1)}
-                  </span>
-                )}
-                <span class="hero-home_card-year">
-                  {pictured.data.mfgYear} · {pictured.data.make}
-                </span>
-              </span>
-              <span class="hero-home_card-name">
-                {[pictured.data.model, pictured.data.variant?.split(" ").slice(0, 2).join(" ")].filter(Boolean).join(" ")}
-              </span>
-              <span class="hero-home_card-price">
-                <span class="hero-home_card-amount">{formatLakh(pictured.data.price)}</span>
-                <span class="hero-home_card-emi">EMI ₹{formatNumber(facts.monthly)}/mo</span>
-              </span>
-              <Icon name="arrow-up-right" weight="bold" class="hero-home_card-arrow" />
-            </a>
-          )}
+      {popular.length > 0 && (
+        <div class="hero-home_group">
+          <p class="hero-home_label">Popular</p>
+          <ul class="hero-home_pills" role="list">
+            {popular.map((m) => (
+              <li>
+                <a class="hero-home_pill has-logo" href={`/cars?brand=${encodeURIComponent(m.key)}`}>
+                  <BrandLogo make={m.make} class="hero-home_pill-logo" />
+                  {m.model}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </Col>
-    )}
-  </Row>
+      )}
+
+      <ul class="hero-home_proof" role="list">
+        {settings.ratingValue && (
+          <li>
+            <Icon name="star" weight="fill" class="hero-home_star" />
+            <strong>{settings.ratingValue.toFixed(1)}</strong>
+            {settings.ratingCount && <span>({settings.ratingCount} Google reviews)</span>}
+          </li>
+        )}
+        {settings.deliveriesCount && (
+          <li>
+            <Icon name="key" weight="bold" />
+            <strong>{settings.deliveriesCount}+</strong> <span>cars delivered</span>
+          </li>
+        )}
+        <li>
+          <Icon name="drop-slash" weight="bold" />
+          <span>Flood-free checked</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero-home_banners">
+      {p && p.active !== false && (
+        <a class="hero-home_banner is-offer" href={d.buttonHref ?? "/new-cars"}>
+          <span class="hero-home_banner-kicker">
+            <Icon name="seal-percent" weight="fill" /> New {p.brand} · Member offer
+          </span>
+          <span class="hero-home_banner-title">
+            {p.benefitUpTo ? <>Extra {formatINR(p.benefitUpTo)} off</> : <>Extra member discount</>}
+            <span> on a new {p.brand.replace(" Suzuki", "")}</span>
+          </span>
+          <span class="hero-home_banner-text">On top of the showroom's own offers, at our partner Arena showroom in {city}.</span>
+          <span class="hero-home_banner-cta">
+            {d.buttonLabel ?? "See member prices"} <Icon name="arrow-right" weight="bold" />
+          </span>
+          <span class="hero-home_banner-art" aria-hidden="true">
+            <SectionBodyIcon type="compact-suv" />
+          </span>
+        </a>
+      )}
+      {d.button2Label && d.button2Href && (
+        <a class="hero-home_banner is-sell" href={d.button2Href}>
+          <span class="hero-home_banner-icon" aria-hidden="true">
+            <Icon name="hand-coins" weight="duotone" />
+          </span>
+          <span class="hero-home_banner-body">
+            <span class="hero-home_banner-title small">{d.button2Label}</span>
+            <span class="hero-home_banner-text">Instant offer on WhatsApp · paid the same day · RC transfer by us</span>
+          </span>
+          <Icon name="caret-right" weight="bold" class="hero-home_banner-go" />
+        </a>
+      )}
+    </div>
   </div>
 </Section>
 
+<script>
+  import { mount } from "@/utils/mount.ts";
+
+  // The search opens /cars filtered to the brand or model typed. A partial
+  // word ("swift") picks the best match in stock; nothing found opens all.
+  mount("[data-hero-search]", (form: HTMLFormElement, signal) => {
+    const input = form.querySelector<HTMLInputElement>("input");
+    const options = [...form.querySelectorAll<HTMLOptionElement>("datalist option")].map((o) => o.value);
+    form.addEventListener(
+      "submit",
+      (event) => {
+        event.preventDefault();
+        const q = (input?.value ?? "").trim().toLowerCase();
+        const words = q.split(/\s+/).filter(Boolean);
+        const exact = options.find((o) => o.toLowerCase() === q);
+        const near = options
+          .filter((o) => words.length && words.every((w) => o.toLowerCase().includes(w)))
+          .sort((a, b) => a.length - b.length)[0];
+        const hit = exact ?? near;
+        const url = new URL(form.action);
+        url.search = hit ? `?brand=${encodeURIComponent(hit)}` : "";
+        location.assign(url.href);
+      },
+      { signal },
+    );
+  });
+</script>
+
 <style is:global>
   @layer components {
-    .hero-home_copy {
+    .hero-home_wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
       width: 100%;
-      display: flex;
-      flex-direction: column;
+      gap: var(--space-6);
       align-items: start;
-      gap: var(--space-4);
-      min-width: 0;
 
       @media (width >= 62rem) {
-        gap: var(--space-5);
+        &:not(.centered) {
+          grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+          gap: var(--space-8);
+          align-items: center;
+        }
       }
     }
 
-    .hero-home_wrap.centered .hero-home_copy {
-      align-items: center;
-      text-align: center;
-      max-width: 48rem;
-      margin-inline: auto;
+    .hero-home_main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+      min-width: 0;
     }
 
     .hero-home_title {
       margin: 0;
-      max-width: 14ch;
+      font-family: var(--secondary-family);
+      font-size: var(--h2);
+      font-weight: var(--secondary-bold);
+      line-height: 1.1;
+      letter-spacing: var(--letter-spacing-tight);
+      text-wrap: balance;
 
-      & em {
-        display: inline-block;
-        font-style: italic;
-        color: var(--heading-accent);
-        padding-right: 0.06em;
+      &::before,
+      &::after {
+        content: none;
       }
     }
 
     .hero-home_lede {
       margin: 0;
-      max-width: 46ch;
-      font-size: var(--text-large);
-      line-height: var(--line-height-huge);
       color: var(--text-2);
-      text-wrap: pretty;
+      font-size: var(--text-main);
+      line-height: 1.5;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+
+      & strong {
+        color: var(--positive-text);
+        font-weight: var(--primary-semibold);
+      }
     }
 
+    /* The search: one big field, the button inside it. */
     .hero-home_search {
       position: relative;
       display: flex;
       align-items: center;
+      gap: var(--space-2);
       width: 100%;
-      max-width: 34rem;
-      margin-top: var(--space-1);
-      border-radius: var(--radius-round);
-      background-color: var(--background-2);
+      max-width: 38rem;
+      padding: 0.35rem;
       border: var(--border-width) solid var(--border-strong);
-      box-shadow: 0 1rem 2rem -1.25rem var(--shadow-color);
-      transition: border-color var(--hover-duration) var(--hover-ease);
+      border-radius: var(--radius-main);
+      background-color: var(--surface);
+      box-shadow: 0 0.75rem 2rem -1.25rem var(--shadow-color);
 
       &:focus-within {
         border-color: var(--text);
-        outline: var(--focus-width) solid var(--text);
-        outline-offset: var(--focus-offset);
       }
     }
 
     .hero-home_search-icon {
-      position: absolute;
-      left: 1.15rem;
+      flex: none;
+      margin-inline-start: 0.6rem;
       color: var(--text-2);
-      pointer-events: none;
+      font-size: 1.2rem;
     }
 
     .hero-home_input {
       flex: 1;
       min-width: 0;
-      height: 3.5rem;
-      padding: 0 0.5rem 0 3rem;
+      height: 3rem;
       border: 0;
-      background: transparent;
+      background: none;
       color: var(--text);
       font: inherit;
       font-size: var(--text-main);
+      outline: none;
 
-      &::placeholder {
-        color: var(--text-2);
-      }
-
-      &:focus {
-        outline: none;
-      }
-
-      &::-webkit-search-cancel-button {
-        display: none;
+      &::-webkit-search-cancel-button,
+      &::-webkit-calendar-picker-indicator {
+        display: none !important;
       }
     }
 
     .hero-home_submit {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      flex-shrink: 0;
-      height: 2.75rem;
-      min-width: 2.75rem;
-      margin-right: 0.375rem;
-      padding: 0 0.85rem;
+      flex: none;
+      height: 3rem;
+      padding: 0 1.25rem;
       border: 0;
-      border-radius: var(--radius-round);
+      border-radius: calc(var(--radius-main) - 0.35rem);
       background-color: var(--button-background);
       color: var(--button-text);
       font: inherit;
       font-weight: var(--primary-semibold);
       cursor: pointer;
-      transition:
-        background-color var(--hover-duration) var(--hover-ease),
-        color var(--hover-duration) var(--hover-ease);
+      transition: background-color var(--hover-duration) var(--hover-ease);
 
       @media (hover: hover) {
         &:hover {
@@ -319,28 +329,39 @@ const searchId = uid("hero-search");
 
       &:focus-visible {
         outline: var(--focus-width) solid var(--text);
-        outline-offset: var(--focus-offset);
+        outline-offset: 0.15rem;
       }
     }
 
-    .hero-home_submit-text {
-      display: none;
+    .hero-home_group {
+      display: grid;
+      grid-template-columns: 4.25rem minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-2);
+    }
 
-      @media (width >= 30rem) {
-        display: inline;
-        padding-left: 0.5rem;
+    .hero-home_label {
+      margin: 0;
+      padding-top: 0.6rem;
+      color: var(--text-2);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+
+      &::before,
+      &::after {
+        content: none;
       }
     }
 
-    .hero-home_chips {
-      contain: inline-size;
+    .hero-home_pills {
       display: flex;
-      gap: var(--space-1);
-      margin: 0 calc(var(--site-margin) * -1);
-      padding: 0.125rem var(--site-margin);
-      list-style: none;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
       overflow-x: auto;
       scrollbar-width: none;
+      margin-inline-end: calc(var(--site-margin) * -1);
+      padding-inline-end: var(--site-margin);
 
       &::-webkit-scrollbar {
         display: none;
@@ -348,33 +369,32 @@ const searchId = uid("hero-search");
 
       @media (width >= 48rem) {
         flex-wrap: wrap;
-        margin: 0;
-        padding: 0.125rem 0;
         overflow: visible;
+        margin-inline-end: 0;
+        padding-inline-end: 0;
       }
     }
 
-    .hero-home_wrap.centered .hero-home_chips {
-      justify-content: center;
-    }
-
-    .hero-home_chip {
+    .hero-home_pill {
       display: inline-flex;
+      flex: none;
       align-items: center;
-      min-height: 2.75rem;
-      padding: 0 1rem;
-      border-radius: var(--radius-round);
-      background-color: var(--background-2);
+      gap: 0.35rem;
+      min-height: 2.25rem;
+      padding: 0 0.8rem;
       border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-round);
+      background-color: var(--surface);
       color: var(--text);
       font-size: var(--text-small);
-      font-weight: var(--primary-semibold);
+      font-weight: var(--primary-medium);
       text-decoration: none;
       white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-      transition:
-        border-color var(--hover-duration) var(--hover-ease),
-        background-color var(--hover-duration) var(--hover-ease);
+      transition: border-color var(--hover-duration) var(--hover-ease);
+
+      &.has-logo {
+        padding-inline-start: 0.45rem;
+      }
 
       @media (hover: hover) {
         &:hover {
@@ -384,241 +404,202 @@ const searchId = uid("hero-search");
 
       &:focus-visible {
         outline: var(--focus-width) solid var(--text);
-        outline-offset: var(--focus-offset);
+        outline-offset: 0.15rem;
       }
     }
 
-    .hero-home_wrap {
-      width: 100%;
+    .hero-home_pill-logo {
+      --_size: 1.15rem;
     }
 
     .hero-home_proof {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: var(--space-2) var(--space-5);
-      margin: 0;
-      padding: var(--space-2) 0 0;
-      list-style: none;
-      font-size: var(--text-small);
+      margin: var(--space-1) 0 0;
+      padding: 0;
       color: var(--text-2);
+      font-size: var(--text-small);
+
+      & li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
 
       & strong {
         color: var(--text);
-        font-weight: var(--primary-bold);
-        font-variant-numeric: tabular-nums;
+        font-weight: var(--primary-semibold);
+      }
+
+      & .icon {
+        color: var(--positive-text);
       }
     }
 
-    .hero-home_proof-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .hero-home_stars {
-      display: inline-flex;
-      gap: 0.05rem;
+    .hero-home_star.icon {
       color: var(--notice-text);
-      font-size: 0.95em;
     }
 
-    .hero-home_live {
-      position: relative;
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: var(--radius-round);
-      background-color: var(--whatsapp-background);
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background-color: inherit;
-        opacity: 0.5;
-      }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-home_live::after {
-        animation: hero-home-pulse 2s var(--reveal-ease) infinite;
-      }
-    }
-
-    @keyframes hero-home-pulse {
-      from {
-        transform: scale(1);
-        opacity: 0.6;
-      }
-
-      to {
-        transform: scale(2.6);
-        opacity: 0;
-      }
-    }
-
-    .hero-home_visual {
-      position: relative;
-      width: 100%;
-      padding-bottom: var(--space-6);
-
-      @media (width >= 62rem) {
-        padding: 0 0 var(--space-6) var(--space-6);
-      }
-    }
-
-    .hero-home_photo {
-      position: relative;
-      overflow: hidden;
-      aspect-ratio: 16 / 11;
-      border-radius: var(--radius-xlarge);
-      background-color: var(--background-3);
-      box-shadow: 0 2rem 4rem -2.5rem var(--shadow-color);
-
-      @media (width >= 62rem) {
-        aspect-ratio: 5 / 4;
-      }
-    }
-
-    .hero-home_wrap.centered .hero-home_photo {
-      aspect-ratio: 16 / 9;
-    }
-
-    .hero-home_photo img,
-    .hero-home_img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 62% 50%;
-    }
-
-    .hero-home_tag {
-      position: absolute;
-      top: var(--space-3);
-      right: var(--space-3);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35em;
-      padding: 0.45em 0.85em;
-      border-radius: var(--radius-round);
-      background-color: color-mix(in lab, var(--black) 55%, transparent);
-      color: var(--white);
-      font-size: var(--text-xsmall);
-      font-weight: var(--primary-semibold);
-      backdrop-filter: blur(0.75rem);
-    }
-
-    .hero-home_card {
-      position: absolute;
-      left: var(--space-3);
-      bottom: 0;
+    /* ---------- Promo banners ---------- */
+    .hero-home_banners {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0.35rem var(--space-3);
-      width: min(20rem, calc(100% - var(--space-3) * 2));
-      padding: var(--space-3) var(--space-4);
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .hero-home_banner {
+      position: relative;
+      display: grid;
+      gap: var(--space-2);
+      overflow: hidden;
       border-radius: var(--radius-large);
-      background-color: var(--background-2);
-      border: var(--border-width) solid var(--border);
       color: var(--text);
       text-decoration: none;
-      box-shadow: 0 1.5rem 3rem -1.5rem var(--shadow-color);
       transition: box-shadow var(--hover-duration) var(--hover-ease);
-
-      @media (width >= 62rem) {
-        left: 0;
-        width: 21rem;
-      }
 
       @media (hover: hover) {
         &:hover {
-          box-shadow: 0 2rem 3.5rem -1.5rem var(--shadow-color);
-        }
-
-        &:hover .hero-home_card-arrow {
-          background-color: var(--text);
-          color: var(--background);
+          box-shadow: 0 1rem 2rem -1.25rem var(--shadow-color);
         }
       }
 
       &:focus-visible {
         outline: var(--focus-width) solid var(--text);
-        outline-offset: var(--focus-offset);
+        outline-offset: 0.2rem;
+      }
+
+      &.is-offer {
+        align-content: start;
+        min-height: 15rem;
+        padding: var(--space-5) var(--space-5) var(--space-6);
+        border: var(--border-width) solid var(--border);
+        background-color: var(--neutral-950, var(--black));
+        color: var(--white);
+
+        @media (width >= 62rem) {
+          min-height: 19rem;
+          padding: var(--space-6);
+        }
+      }
+
+      &.is-sell {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--space-3);
+        padding: var(--space-4);
+        border: var(--border-width) solid var(--border);
+        background-color: var(--surface);
       }
     }
 
-    .hero-home_card-top {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-    }
-
-    .hero-home_score {
+    .hero-home_banner-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 0.3em;
-      padding: 0.3em 0.65em;
-      border-radius: var(--radius-round);
-      background-color: var(--accent-background);
-      color: var(--accent-text);
-      font-size: var(--text-xsmall);
-      font-weight: var(--primary-bold);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.2;
-    }
-
-    .hero-home_card-year {
+      gap: 0.4rem;
+      color: var(--brand-300);
       font-size: var(--text-xsmall);
       font-weight: var(--primary-semibold);
-      color: var(--text-2);
+      letter-spacing: 0.02em;
     }
 
-    .hero-home_card-name {
-      grid-column: 1 / -1;
+    .hero-home_banner-title {
+      position: relative;
+      z-index: 1;
+      max-width: 14ch;
       font-family: var(--secondary-family);
+      font-size: var(--h3);
       font-weight: var(--secondary-bold);
-      font-size: var(--h6);
-      line-height: 1.2;
+      line-height: 1.08;
       letter-spacing: var(--letter-spacing-tight);
+
+      & span {
+        display: block;
+        color: var(--brand-300);
+      }
+
+      &.small {
+        max-width: none;
+        font-family: var(--primary-family);
+        font-size: var(--text-main);
+        font-weight: var(--primary-bold);
+        letter-spacing: 0;
+      }
     }
 
-    .hero-home_card-price {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0 0.6rem;
+    .hero-home_banner-text {
+      position: relative;
+      z-index: 1;
+      max-width: 30ch;
+      color: color-mix(in lab, currentColor 72%, transparent);
+      font-size: var(--text-small);
+      line-height: 1.45;
+
+      .is-sell & {
+        max-width: none;
+        color: var(--text-2);
+        font-size: var(--text-xsmall);
+      }
     }
 
-    .hero-home_card-amount {
-      font-family: var(--secondary-family);
-      font-weight: var(--secondary-black);
-      font-size: var(--h4);
-      letter-spacing: var(--letter-spacing-tight);
-      font-variant-numeric: tabular-nums;
+    .hero-home_banner-cta {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      justify-self: start;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: var(--space-2);
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-round);
+      background-color: var(--brand-300);
+      color: var(--black);
+      font-size: var(--text-small);
+      font-weight: var(--primary-bold);
     }
 
-    .hero-home_card-emi {
-      font-size: var(--text-xsmall);
-      color: var(--text-2);
-      font-variant-numeric: tabular-nums;
+    .hero-home_banner-art {
+      position: absolute;
+      right: -8%;
+      bottom: -4%;
+      width: 44%;
+      color: var(--brand-300);
+      opacity: 0.9;
+      pointer-events: none;
+
+      @media (width < 30rem) {
+        width: 50%;
+        right: -16%;
+      }
+
+      & .body-icon_tyre {
+        fill: var(--brand-300);
+      }
+
+      & .body-icon_rim {
+        fill: var(--neutral-950, var(--black));
+      }
     }
 
-    .hero-home_card-arrow {
-      align-self: end;
+    .hero-home_banner-icon {
       display: grid;
       place-items: center;
-      width: 2.5rem;
-      height: 2.5rem;
-      padding: 0.6rem;
-      border-radius: var(--radius-round);
-      background-color: var(--background-3);
-      transition:
-        background-color var(--hover-duration) var(--hover-ease),
-        color var(--hover-duration) var(--hover-ease);
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: var(--radius-small);
+      background-color: var(--accent-soft-background);
+      color: var(--accent-soft-text);
+      font-size: 1.5rem;
+    }
+
+    .hero-home_banner-body {
+      display: grid;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .hero-home_banner-go {
+      color: var(--text-2);
     }
   }
 </style>

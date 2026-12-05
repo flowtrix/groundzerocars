@@ -52,27 +52,6 @@ export interface Band {
   note?: string;
 }
 
-/** EMI per rupee of price with the owner's settings (EMI is linear in price). */
-async function emiPerRupee() {
-  const s = await getSettings();
-  const per = emi({
-    price: 10_00_000,
-    rate: s.emiRate ?? EMI_DEFAULTS.rate,
-    months: s.emiTenureMonths ?? EMI_DEFAULTS.months,
-    downPaymentPct: s.emiDownPaymentPct ?? EMI_DEFAULTS.downPaymentPct,
-  });
-  return per / 10_00_000;
-}
-
-/** The terms the indicative EMI assumes, for a footnote. */
-export async function emiTerms() {
-  const s = await getSettings();
-  const down = s.emiDownPaymentPct ?? EMI_DEFAULTS.downPaymentPct;
-  const months = s.emiTenureMonths ?? EMI_DEFAULTS.months;
-  const rate = s.emiRate ?? EMI_DEFAULTS.rate;
-  return `Indicative EMI: ${down}% down, ${months} months at ${rate}% a year. Final EMI depends on the lender.`;
-}
-
 const thousands = (n: number) => `${Math.round(n / 1000)}k`;
 
 /** "Under ₹8k/mo", "₹8–12k/mo", "₹18k+/mo". */
@@ -88,7 +67,7 @@ export async function budgetBands(stock?: Car[]): Promise<Band[]> {
   const facts = await Promise.all(cars.map(async (c) => ({ car: c, ...(await carFacts(c)) })));
   return BUDGET_BANDS.map((band) => {
     const inBand = facts.filter((f) => f.budgetBand === band.id);
-    const from = inBand.length ? Math.min(...inBand.map((f) => f.monthly)) : undefined;
+    const from = inBand.length ? Math.min(...inBand.map((f) => f.car.data.price)) : undefined;
     return {
       id: band.id,
       label: band.label,
@@ -96,37 +75,10 @@ export async function budgetBands(stock?: Car[]): Promise<Band[]> {
       href: `/cars?${[band.min > 0 && `price-from=${band.min}`, Number.isFinite(band.max) && `price-to=${band.max}`].filter(Boolean).join("&")}`,
       count: inBand.length,
       from,
-      note: from ? `EMI from ₹${formatNumber(from)}/mo` : undefined,
+      note: from ? `From ${formatLakh(from)}` : undefined,
     };
   });
 }
-
-/** Each EMI band with its stock count and the car price it works out to. */
-export async function emiBands(stock?: Car[]): Promise<Band[]> {
-  const cars = stock ?? (await getStock());
-  const facts = await Promise.all(cars.map(async (c) => ({ car: c, ...(await carFacts(c)) })));
-  const per = await emiPerRupee();
-  return EMI_BANDS.map((band) => {
-    const inBand = facts.filter((f) => f.emiBand === band.id);
-    const note =
-      band.min === 0
-        ? `Cars up to ${formatLakh(roundPrice(band.max / per))}`
-        : Number.isFinite(band.max)
-          ? `Cars ${formatLakhShort(roundPrice(band.min / per))} – ${formatLakhShort(roundPrice(band.max / per))}`
-          : `Cars above ${formatLakh(roundPrice(band.min / per))}`;
-    return {
-      id: band.id,
-      label: band.label,
-      short: emiShort(band),
-      href: `/cars?emi=${band.id}`,
-      count: inBand.length,
-      note,
-    };
-  });
-}
-
-/** To the nearest ₹10,000, so the lakh figure reads cleanly. */
-const roundPrice = (n: number) => Math.round(n / 10_000) * 10_000;
 
 export const BODY_ORDER = ["hatchback", "sedan", "compact-suv", "suv", "muv"] as const;
 

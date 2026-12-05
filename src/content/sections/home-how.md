@@ -9,6 +9,5 @@ variant: "steps"
 theme: "inherit"
 order: 70
 enabled: true
-eyebrow: "How it works"
-heading: "From WhatsApp to your driveway in four steps"
+heading: "How buying works"
 ---

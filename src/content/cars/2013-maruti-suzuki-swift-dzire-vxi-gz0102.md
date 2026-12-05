@@ -13,7 +13,7 @@ mfgYear: 2013
 regYear: 2013
 regMonth: "March"
 price: 315000
-originalPrice: 0
+originalPrice: 325000
 priceConfirmed: false
 km: 78000
 fuel: "petrol"
@@ -69,6 +69,7 @@ features: ["manual-ac","power-windows","music-system","central-locking","electri
 highlights: "Reliable sedan\nBig 316-litre boot\nAfter-market touchscreen stereo"
 founderNote: "A family sedan that has been looked after. Comfortable on the highway to Jorhat and cheap to maintain."
 cover: {"src":"../../assets/cms/cars/swift-dzire-2013-vxi-blue-front.jpg","alt":"Blue 2013 Maruti Suzuki Swift Dzire VXi, front view in a lane"}
+cutout: {"src":"../../assets/cms/cars/swift-dzire-2013-vxi-blue-front.png","alt":"Blue 2013 Maruti Suzuki Swift Dzire VXi, front view in a lane"}
 photos: [{"src":"../../assets/cms/cars/swift-dzire-2013-vxi-blue-rear.jpg","alt":"Rear view of the blue Swift Dzire with VXi badge"},{"src":"../../assets/cms/cars/swift-dzire-2013-vxi-dashboard.jpg","alt":"Beige interior and dashboard of the Swift Dzire"}]
 videoUrl: ""
 featured: true

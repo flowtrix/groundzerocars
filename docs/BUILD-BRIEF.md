@@ -128,24 +128,24 @@ an independent referral partner".
 
 ## /cars URL contract (shared by the listing, home page, SEO pages and links)
 
+Updated 2026-12-06: no EMI; `brand` replaces `make`/`model`; price, year and km are ranges. Also `tag` (popular filters), `ncap` (crash-test stars).
+
 The listing page's `Filter` has **no `id`**, so each field's URL key is its
 field name. Every link into the listing uses exactly these keys and values:
 
 | Key | Values | Example |
 | --- | --- | --- |
 | `search` | free text (make, model, variant) | `/cars?search=swift` |
-| `budget` | `BUDGET_BANDS[].id`: `under-2`, `2-3`, `3-4`, `4-5`, `5-7`, `7-10`, `10-plus` (repeatable) | `/cars?budget=3-4&budget=4-5` |
-| `emi` | `EMI_BANDS[].id`: `emi-under-8k`, `emi-8-12k`, `emi-12-18k`, `emi-18k-plus` | `/cars?emi=emi-8-12k` |
-| `make` | the make as written: `Maruti Suzuki`, `Hyundai`, `Tata`, `Mahindra`, `Honda`, `Toyota`, `MG` | `/cars?make=Hyundai` |
+| `price-from`, `price-to` | price in rupees (either end optional) | `/cars?price-from=300000&price-to=500000` |
+| `brand` | a make (`Hyundai`) or make + model (`Maruti Suzuki Swift`), repeatable, any of them | `/cars?brand=Hyundai&brand=Maruti+Suzuki+Swift` |
 | `body` | `hatchback`, `sedan`, `compact-suv`, `suv`, `muv` | `/cars?body=suv` |
 | `fuel` | `petrol`, `diesel`, `cng`, `electric` | `/cars?fuel=diesel` |
 | `transmission` | `manual`, `amt`, `automatic` | |
 | `owners` | `1`, `2`, `3` (3 = 3rd or more) | `/cars?owners=1` |
-| `km` | `KM_BANDS[].id`: `km-under-30k`, `km-30-60k`, `km-60-90k`, `km-90k-plus` | |
+| `km-to` | most km driven (number) | `/cars?km-to=50000` |
 | `seats` | `5`, `6`, `7` | `/cars?seats=7` |
 | `year-from`, `year-to` | manufacturing year | `/cars?year-from=2019` |
 | `sort` | `listed-desc` (default), `price-asc`, `price-desc`, `km-asc`, `year-desc` | |
-| `model` | the model as written in the CMS (`Swift`, `Creta`, `Hector Plus`) (repeatable) | `/cars?make=Maruti+Suzuki&model=Swift` |
 | `colour` | `colourFamily`: `white`, `silver`, `grey`, `black`, `red`, `blue`, `brown`, `yellow`, `green`, `orange`, `other` | `/cars?colour=white` |
 | `feature` | feature ids, a car must have **all** chosen: `sunroof`, `rear-camera`, `rear-parking-sensors`, `touchscreen`, `android-auto`, `alloy-wheels`, `climate-control`, `cruise-control`, `keyless-entry`, `push-start`, `six-airbags`, `captain-seats`, `leather-seats`, `connected-car`, `led-lamps`, `isofix` | `/cars?feature=sunroof&feature=rear-camera` |
 | `airbags` | `2`, `4`, `6` (6 = 6 or more) | `/cars?airbags=6` |

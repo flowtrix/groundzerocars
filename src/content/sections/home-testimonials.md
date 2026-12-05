@@ -9,7 +9,6 @@ variant: "default"
 theme: "inherit"
 order: 90
 enabled: true
-eyebrow: "Reviews"
-heading: "What our buyers say"
+heading: "Buyer reviews"
 limit: 3
 ---

@@ -3,7 +3,7 @@ title: "Site settings"
 published: "2026-12-05T00:00:00.000Z"
 updated: "2026-12-05T00:00:00.000Z"
 cmsId: "site"
-seo: {"title":"Checked Used Cars in Golaghat, Assam","description":"Buy checked, flood-free second-hand cars in Golaghat with RC transfer handled and easy EMI. Swift, Dzire, Creta, Hector Plus and more — WhatsApp 86387 73037."}
+seo: {"title":"Checked Used Cars in Golaghat, Assam","description":"Buy checked, flood-free second-hand cars in Golaghat with RC transfer handled and fixed, fair prices. Swift, Dzire, Creta, Hector Plus and more — WhatsApp 86387 73037."}
 businessName: "Ground Zero Cars"
 tagline: "The car you wish, the car you get."
 phone: "8638773037"
@@ -24,9 +24,6 @@ announcementActive: true
 announcementText: "Ground Zero × Maruti Suzuki, Golaghat — extra member-only discount on new cars"
 announcementShort: "Extra member discount on new Maruti Suzuki cars"
 announcementHref: "/new-cars/maruti-suzuki"
-emiRate: 12.5
-emiTenureMonths: 60
-emiDownPaymentPct: 20
 tokenAmount: 5000
 homeTestDriveArea: "Golaghat, Dergaon, Bokakhat and Numaligarh"
 founderName: ""

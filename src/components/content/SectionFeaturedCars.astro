@@ -11,7 +11,7 @@ import Icon from "@/components/media/Icon.astro";
 import CarCard from "@/components/content/CarCard.astro";
 import SectionIntro from "@/components/content/SectionIntro.astro";
 import SectionRail from "@/components/content/SectionRail.astro";
-import { getFeaturedCars, type Car, type Section as SectionEntry } from "@/utils/content.ts";
+import { getFeaturedCars, getStock, type Car, type Section as SectionEntry } from "@/utils/content.ts";
 
 type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
   /** The section entry; `limit` caps the cars shown. */
@@ -26,16 +26,20 @@ const { render = true, section, theme = "inherit", paddingTop, paddingBottom } =
 const d = section.data;
 const cars = await getFeaturedCars(d.limit ?? 6);
 const hasAction = Boolean(d.buttonLabel && d.buttonHref);
+// "View all cars" reads "View all 52 cars": the count is the stock today.
+const total = (await getStock()).length;
+const label = d.buttonLabel?.replace(/\bcars\b/, `${total} cars`);
 ---
 
-<Section render={render && cars.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6" id={d.anchor} animate>
+<Section render={render && cars.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="5" id={d.anchor} animate>
   <SectionIntro
     eyebrow={d.eyebrow}
     heading={d.heading}
     subheading={d.subheading}
-    buttonLabel={d.buttonLabel}
+    buttonLabel={label}
     buttonHref={d.buttonHref}
     variant="split"
+    size="h3"
     mobileAction={false}
   />
   <SectionRail items={cars} label={d.heading} medium={2} large={3}>
@@ -45,7 +49,7 @@ const hasAction = Boolean(d.buttonLabel && d.buttonHref);
     hasAction && (
       <div class="featured-cars_more">
         <Button element="link" href={d.buttonHref} emphasis="secondary" block>
-          {d.buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
+          {label}{" "}<Icon name="arrow-right" weight="bold" />
         </Button>
       </div>
     )

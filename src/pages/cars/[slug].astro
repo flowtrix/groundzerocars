@@ -16,6 +16,7 @@ import CarCard from "@/components/content/CarCard.astro";
 import CarDetailLayout from "@/components/content/CarDetailLayout.astro";
 import CarDetailGallery from "@/components/content/CarDetailGallery.astro";
 import CarDetailSummary from "@/components/content/CarDetailSummary.astro";
+import PincodeCheck from "@/components/content/PincodeCheck.astro";
 import CarDetailBlock from "@/components/content/CarDetailBlock.astro";
 import CarDetailKeySpecs from "@/components/content/CarDetailKeySpecs.astro";
 import CarDetailInspection from "@/components/content/CarDetailInspection.astro";
@@ -23,19 +24,17 @@ import CarDetailFounder from "@/components/content/CarDetailFounder.astro";
 import CarDetailTable from "@/components/content/CarDetailTable.astro";
 import CarDetailFeatures from "@/components/content/CarDetailFeatures.astro";
 import CarDetailEnquiry from "@/components/content/CarDetailEnquiry.astro";
-import EmiCalculator from "@/components/content/EmiCalculator.astro";
 import {
   getCars,
   getFaqs,
   getFeatures,
   getSettings,
-  carFacts,
   carName,
   carUrl,
   carEnquiry,
   type Car,
 } from "@/utils/content.ts";
-import { formatLakh, formatKm, formatNumber, formatMonthYear, ownerLabel, FUEL_LABEL, TRANSMISSION_LABEL } from "@/utils/inr.ts";
+import { formatLakh, formatKm, formatMonthYear, ownerLabel, FUEL_LABEL, TRANSMISSION_LABEL } from "@/utils/inr.ts";
 import { carPhotos, getSimilarCars, specGroups } from "@/utils/car-detail.ts";
 import { product } from "@/utils/schema.ts";
 import { SITE_URL } from "@/consts.ts";
@@ -48,7 +47,6 @@ export async function getStaticPaths() {
 const { car } = Astro.props as { car: Car };
 const d = car.data;
 const settings = await getSettings();
-const facts = await carFacts(car);
 const status = d.status;
 const sold = status === "sold";
 const url = new URL(carUrl(car), SITE_URL).href;
@@ -68,10 +66,10 @@ const documents = [
   { label: "RC (registration certificate)", value: "In hand", state: "yes", note: "Transfer to your name handled by us" },
   { label: "Form 29 / 30", value: "Ready to sign", state: "yes", note: "Transfer of ownership forms" },
   d.hypothecationCleared === undefined
-    ? { label: "Loan cleared (Form 35 / bank NOC)", value: "Being confirmed", state: "info" }
+    ? { label: "Hypothecation cleared (Form 35 / bank NOC)", value: "Being confirmed", state: "info" }
     : d.hypothecationCleared
-      ? { label: "Loan cleared (Form 35 / bank NOC)", value: "Cleared", state: "yes", note: "No hypothecation on the RC" }
-      : { label: "Loan cleared (Form 35 / bank NOC)", value: "Being closed", state: "info", note: "Bank NOC before delivery" },
+      ? { label: "Hypothecation cleared (Form 35 / bank NOC)", value: "Cleared", state: "yes", note: "No hypothecation on the RC" }
+      : { label: "Hypothecation cleared (Form 35 / bank NOC)", value: "Being closed", state: "info", note: "Bank NOC before delivery" },
   d.registrationState === "assam"
     ? { label: "NOC (Form 28)", value: "Not needed", state: "yes", note: "Registered in Assam" }
     : { label: "NOC (Form 28)", value: "Arranged by us", state: "info", note: `Registered outside Assam (${d.rto ?? "other state"})` },
@@ -121,15 +119,15 @@ const title = sold
 // Descriptions read best between 70 and 160 characters: the facts first,
 // then the inspection score while it fits.
 const specLine = `${formatKm(d.km)}, ${FUEL_LABEL[d.fuel]} ${TRANSMISSION_LABEL[d.transmission].toLowerCase()}, ${ownerLabel(d.owners)}`;
-const emiLine = `${price}, EMI from ₹${formatNumber(facts.monthly)}/month.`;
+const priceLine = `${price}, RC transfer included.`;
 const checked = d.inspectionScore ? ` Ground Zero Checked ${d.inspectionScore.toFixed(1)}/10.` : "";
 const description = sold
   ? `${d.title} delivered to a family in ${soldIn}. See similar checked used cars for sale at Ground Zero Cars, Golaghat.`
   : fit(
       160,
-      `Used ${d.title} in Golaghat: ${specLine}. ${emiLine}${checked}`,
-      `Used ${d.title} in Golaghat: ${specLine}. ${emiLine}`,
-      `${d.title}: ${specLine}. ${emiLine}`,
+      `Used ${d.title} in Golaghat: ${specLine}. ${priceLine}${checked}`,
+      `Used ${d.title} in Golaghat: ${specLine}. ${priceLine}`,
+      `${d.title}: ${specLine}. ${priceLine}`,
     );
 
 const base = product({
@@ -175,7 +173,7 @@ const actionBar = sold
     }
   : {
       title: price,
-      caption: `EMI ₹${formatNumber(facts.monthly)}/month`,
+      caption: "RC transfer included",
       message,
       whatsappLabel: status === "booked" ? "Waitlist" : "WhatsApp",
     };
@@ -194,8 +192,9 @@ const actionBar = sold
       ]}
     />
     <CarDetailLayout panelLabel={sold ? "About this sale" : "Price and enquiry"}>
-      <CarDetailGallery slot="gallery" photos={photos} name={d.title} bodyType={d.bodyType} status={status} score={d.inspectionScore} />
-      <CarDetailSummary slot="panel" car={car} monthly={facts.monthly} priceDrop={facts.priceDrop} message={message} url={url} />
+      <CarDetailGallery slot="gallery" photos={photos} name={d.title} bodyType={d.bodyType} status={status} score={d.inspectionScore} credit={d.photoCredit} />
+      <CarDetailSummary slot="panel" car={car} message={message} url={url} />
+      {!sold && <PincodeCheck slot="panel" variant="card" heading="Check delivery to your pincode" carName={d.title} />}
 
       <CarDetailBlock id="overview" heading="Car overview">
         <CarDetailKeySpecs car={car} />
@@ -237,18 +236,6 @@ const actionBar = sold
             intro="Paperwork is where used-car deals go wrong. Here is where this car stands; we handle the RC transfer for you."
           >
             <CarDetailTable caption={`Documents for the ${d.title}`} columns={["Document", "Status"]} rows={documents} />
-          </CarDetailBlock>
-        )
-      }
-
-      {
-        !sold && (
-          <CarDetailBlock
-            id="emi"
-            heading="EMI calculator"
-            intro="Most of our buyers finance their car. Move the sliders to see a monthly figure that suits you."
-          >
-            <EmiCalculator price={d.price} carLabel={`${d.title} (${d.stockId})`} url={url} variant="column" />
           </CarDetailBlock>
         )
       }

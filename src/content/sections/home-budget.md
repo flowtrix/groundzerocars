@@ -9,7 +9,6 @@ variant: "default"
 theme: "inherit"
 order: 20
 enabled: true
-eyebrow: "Shop by budget"
-heading: "What's your budget?"
-subheading: "Pick a price or a monthly EMI — we'll show what fits."
+heading: "Cars by budget"
+subheading: "Pick the price range you have in mind."
 ---

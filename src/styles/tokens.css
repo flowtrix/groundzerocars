@@ -13,20 +13,23 @@
   headed "Text style — name" followed by its twelve settings.
 */
 :root {
-  /* Color — palette (Ground Zero Cars: logo greens #277A08 → #4DAA08 → #81ED3D, ink #111210) */
+  /* Color — palette (Ground Zero Cars: logo greens #277A08 → #4DAA08 → #81ED3D on cool slate
+     neutrals and a deep ink. Ink drives primary actions, green says "positive" and
+     brand, lime is a small accent, WhatsApp green is only for chat, red only for
+     price drops and errors, amber for on hold.) */
   --white: #ffffff;
-  --black: #111210;
-  --neutral-50: #f7f8f4;
-  --neutral-100: #f0f2ec;
-  --neutral-200: #e2e5dc;
-  --neutral-300: #c9cec1;
-  --neutral-400: #9ba293;
-  --neutral-500: #737a6b;
-  --neutral-600: #575d50;
-  --neutral-700: #3f443b;
-  --neutral-800: #262a22;
-  --neutral-900: #171a15;
-  --neutral-950: #0c0e0b;
+  --black: #0f1419;
+  --neutral-50: #f5f7f9;
+  --neutral-100: #eef1f4;
+  --neutral-200: #e2e6eb;
+  --neutral-300: #c9cfd8;
+  --neutral-400: #99a1ae;
+  --neutral-500: #6b7381;
+  --neutral-600: #4f5663;
+  --neutral-700: #394049;
+  --neutral-800: #242931;
+  --neutral-900: #161a20;
+  --neutral-950: #0c0f13;
   --brand-50: #f3fbec;
   --brand-100: #e4f6d3;
   --brand-200: #c9eda7;
@@ -42,32 +45,57 @@
   --whatsapp-500: #16a050;
   --whatsapp-600: #0e7c42;
   --whatsapp-700: #0a6635;
+  /* Fuel colours, for the fuel icons in the filters. */
+  --fuel-petrol: #1f9d55;
+  --fuel-diesel: #2563eb;
+  --fuel-cng: #0d9488;
+  --fuel-electric: #0284c7;
+  --fuel-hybrid: #65a30d;
+  --star: #f5b301;
+  /* Car makers' own logo colours (BrandLogo). */
+  --make-maruti-suzuki: #e30613;
+  --make-hyundai: #002c5f;
+  --make-tata: #486aae;
+  --make-mahindra: #e31837;
+  --make-toyota: #eb0a1e;
+  --make-honda: #cc0000;
+  --make-kia: #05141f;
+  --make-mg: #a5232e;
+  --make-renault: #1a1a1a;
+  --make-nissan: #c3002f;
+  --make-skoda: #4ba82e;
+  --make-volkswagen: #001e50;
+  --make-ford: #003478;
+  --make-jeep: #1a1a1a;
+  --make-bmw: #0066b1;
+  --make-audi: #1a1a1a;
+  --make-mercedes-benz: #1a1a1a;
+  --make-citroen: #da291c;
   --amber-100: #fff1d6;
   --amber-700: #8a4b00;
   --amber-300: #ffc76a;
   --red-100: #fdecea;
-  --red-700: #b42318;
+  --red-700: #c4261b;
   --blue-100: #e8f0fc;
   --blue-700: #1d5fbf;
 
   /* Typography — families */
-  --primary-family: var(--font-inter, Arial, sans-serif);
-  --secondary-family: var(--font-archivo, Arial, sans-serif);
+  --primary-family: var(--font-general-sans, Arial, sans-serif);
+  --secondary-family: var(--primary-family);
 
   /* Typography — weights */
-  --primary-light: 300;
   --primary-regular: 400;
   --primary-medium: 500;
   --primary-semibold: 600;
   --primary-bold: 700;
-  --secondary-bold: 760;
-  --secondary-black: 850;
+  --secondary-bold: 600;
+  --secondary-black: 700;
 
   /* Typography — leading trim (cap height to baseline, per font) */
-  --primary-trim-top: 0.364em;
-  --primary-trim-bottom: 0.364em;
-  --secondary-trim-top: 0.352em;
-  --secondary-trim-bottom: 0.334em;
+  --primary-trim-top: 0.333em;
+  --primary-trim-bottom: 0.385em;
+  --secondary-trim-top: 0.333em;
+  --secondary-trim-bottom: 0.385em;
 
   /* Typography — line height */
   --line-height-small: 1;
@@ -77,15 +105,15 @@
   --line-height-huge: 1.5;
 
   /* Typography — letter spacing */
-  --letter-spacing-tighter: -0.035em;
-  --letter-spacing-tight: -0.02em;
+  --letter-spacing-tighter: -0.025em;
+  --letter-spacing-tight: -0.012em;
   --letter-spacing-normal: 0em;
   --letter-spacing-wide: 0.05em;
   --letter-spacing-wider: 0.1em;
 
   /* Text style — display */
-  --display-min: 44;
-  --display-max: 92;
+  --display-min: 38;
+  --display-max: 72;
   --display-font-family: var(--secondary-family);
   --display-font-weight: var(--secondary-black);
   --display-line-height: var(--line-height-small);
@@ -98,8 +126,8 @@
   --display-trim-bottom: var(--secondary-trim-bottom);
 
   /* Text style — h1 */
-  --h1-min: 36;
-  --h1-max: 68;
+  --h1-min: 32;
+  --h1-max: 56;
   --h1-font-family: var(--secondary-family);
   --h1-font-weight: var(--secondary-black);
   --h1-line-height: var(--line-height-medium);
@@ -112,8 +140,8 @@
   --h1-trim-bottom: var(--secondary-trim-bottom);
 
   /* Text style — h2 */
-  --h2-min: 30;
-  --h2-max: 50;
+  --h2-min: 26;
+  --h2-max: 40;
   --h2-font-family: var(--secondary-family);
   --h2-font-weight: var(--secondary-bold);
   --h2-line-height: var(--line-height-medium);
@@ -127,7 +155,7 @@
 
   /* Text style — h3 */
   --h3-min: 24;
-  --h3-max: 34;
+  --h3-max: 30;
   --h3-font-family: var(--secondary-family);
   --h3-font-weight: var(--secondary-bold);
   --h3-line-height: var(--line-height-medium);
@@ -356,7 +384,7 @@
   --button-small-padding-inline: 1em;
   --button-large-padding-block: 1em;
   --button-large-padding-inline: 2em;
-  --button-radius: var(--radius-round);
+  --button-radius: var(--radius-small);
   --button-gap: 0.5em;
   --button-line-height: 1.2;
   --button-font-weight: 600;
@@ -364,7 +392,7 @@
   --button-label-size: inherit;
   --button-label-letter-spacing: inherit;
   --button-label-text-transform: inherit;
-  --button-icon-radius: var(--radius-round);
+  --button-icon-radius: var(--radius-small);
 
   /* Components — field */
   --field-padding-block: 0.75em;
@@ -373,8 +401,8 @@
   --field-min-height: 3rem;
 
   /* Components — card */
-  --card-radius: var(--radius-large);
+  --card-radius: var(--radius-main);
 
   /* Components — tag */
-  --tag-radius: var(--radius-round);
+  --tag-radius: var(--radius-xsmall);
 }

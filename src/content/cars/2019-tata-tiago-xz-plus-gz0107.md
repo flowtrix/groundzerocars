@@ -13,7 +13,7 @@ mfgYear: 2019
 regYear: 2019
 regMonth: ""
 price: 435000
-originalPrice: 0
+originalPrice: 470000
 priceConfirmed: false
 km: 47000
 fuel: "petrol"

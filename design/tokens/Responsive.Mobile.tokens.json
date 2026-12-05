@@ -3,21 +3,21 @@
     "display": {
       "$type": "dimension",
       "$value": {
-        "value": 44,
+        "value": 38,
         "unit": "px"
       }
     },
     "h1": {
       "$type": "dimension",
       "$value": {
-        "value": 36,
+        "value": 32,
         "unit": "px"
       }
     },
     "h2": {
       "$type": "dimension",
       "$value": {
-        "value": 30,
+        "value": 26,
         "unit": "px"
       }
     },

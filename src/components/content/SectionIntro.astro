@@ -5,7 +5,6 @@
  * right from 48rem; `centered` centres everything.
  */
 import Eyebrow from "@/components/typography/Eyebrow.astro";
-import Button from "@/components/Button.astro";
 import Icon from "@/components/media/Icon.astro";
 import { accentHtml } from "@/utils/sections.ts";
 
@@ -41,7 +40,7 @@ const {
   buttonHref,
   variant = "stack",
   headingTag: H = "h2",
-  size = "h2",
+  size = "h3",
   mobileAction = true,
 } = Astro.props;
 
@@ -58,9 +57,10 @@ const hasAction = Boolean(buttonLabel && buttonHref);
       </div>
       {hasAction && (
         <div class:list={["section-intro_action", !mobileAction && "desktop-only"]}>
-          <Button element="link" href={buttonHref} emphasis="secondary">
-            {buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
-          </Button>
+          <a class="section-intro_link" href={buttonHref}>
+            {buttonLabel}
+            <Icon name="arrow-right" weight="bold" />
+          </a>
         </div>
       )}
     </div>
@@ -72,15 +72,15 @@ const hasAction = Boolean(buttonLabel && buttonHref);
     .section-intro_wrap {
       display: flex;
       flex-direction: column;
-      gap: var(--space-5);
+      gap: var(--space-3);
       width: 100%;
 
       &.split {
-        @media (width >= 48rem) {
-          flex-direction: row;
-          align-items: end;
-          justify-content: space-between;
-        }
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        column-gap: var(--space-5);
       }
 
       &.centered {
@@ -97,13 +97,14 @@ const hasAction = Boolean(buttonLabel && buttonHref);
       display: flex;
       flex-direction: column;
       align-items: start;
-      gap: var(--space-3);
+      gap: var(--space-2);
       max-width: 44rem;
     }
 
     .section-intro_title {
       margin: 0;
-      max-width: 22ch;
+      max-width: 28ch;
+      text-wrap: balance;
 
       & em {
         font-style: italic;
@@ -114,11 +115,34 @@ const hasAction = Boolean(buttonLabel && buttonHref);
 
     .section-intro_lede {
       margin: 0;
-      max-width: 52ch;
-      font-size: var(--text-large);
-      line-height: var(--line-height-large);
+      max-width: 60ch;
+      font-size: var(--text-main);
+      line-height: 1.5;
       color: var(--text-2);
       text-wrap: pretty;
+    }
+
+    .section-intro_link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--positive-text);
+      font-size: var(--text-small);
+      font-weight: var(--primary-bold);
+      text-decoration: none;
+      white-space: nowrap;
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0.2rem;
+      }
     }
 
     .section-intro_action {

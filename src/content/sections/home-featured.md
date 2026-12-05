@@ -9,10 +9,8 @@ variant: "cards"
 theme: "inherit"
 order: 30
 enabled: true
-eyebrow: "In stock now"
 heading: "Fresh arrivals"
-subheading: "Checked, photographed honestly and ready to drive home."
-buttonLabel: "See all cars"
+buttonLabel: "View all cars"
 buttonHref: "/cars"
 limit: 6
 ---

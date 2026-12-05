@@ -1,6 +1,6 @@
 /**
- * Queries and derived values for a car's own page (`/cars/[slug]`) and the
- * EMI calculator. Reads content only through `@/utils/content.ts`.
+ * Queries and derived values for a car's own page (`/cars/[slug]`). Reads
+ * content only through `@/utils/content.ts`.
  */
 import type { ImageMetadata } from "astro";
 import { getStock, type Car } from "@/utils/content.ts";
@@ -75,19 +75,6 @@ export async function getSimilarCars(car: Car, limit = 4): Promise<Car[]> {
 
 /** A WhatsApp share link with no recipient: the visitor picks the chat. */
 export const whatsappShareHref = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;
-
-/**
- * Car prices offered in the finance calculator's dropdown, in rupees:
- * ₹25,000 steps up to ₹5 Lakh, ₹50,000 steps to ₹10 Lakh, then ₹1 Lakh
- * steps to ₹25 Lakh (PLAN.md §6.3).
- */
-export function priceSteps(): number[] {
-  const steps: number[] = [];
-  for (let p = 1_00_000; p <= 5_00_000; p += 25_000) steps.push(p);
-  for (let p = 5_50_000; p <= 10_00_000; p += 50_000) steps.push(p);
-  for (let p = 11_00_000; p <= 25_00_000; p += 1_00_000) steps.push(p);
-  return steps;
-}
 
 /* ---------------- specifications ---------------- */
 

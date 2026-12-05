@@ -9,10 +9,9 @@ variant: "split"
 theme: "inherit"
 order: 120
 enabled: true
-eyebrow: "Questions"
-heading: "Buying a used car, answered"
+heading: "Questions about buying"
 buttonLabel: "Ask us on WhatsApp"
 buttonHref: "/contact"
 limit: 6
-filter: "buying,paperwork,finance"
+filter: "buying,paperwork"
 ---

@@ -13,7 +13,7 @@ mfgYear: 2019
 regYear: 2019
 regMonth: "August"
 price: 425000
-originalPrice: 0
+originalPrice: 460000
 priceConfirmed: false
 km: 109000
 fuel: "petrol"
@@ -70,6 +70,7 @@ features: ["dual-airbags","abs-ebd","manual-ac","power-windows","music-system","
 highlights: "Ice-cold AC\nGood tyres and brakes\nMusic system (AUX/USB)\nPower windows and mirrors"
 founderNote: "Honest, easy-to-run Swift. The 1.2 K-series petrol is one of the most reliable small engines in India, and spares are available in every town."
 cover: {"src":"../../assets/cms/cars/swift-2019-lxi-white-front-three-quarter.jpg","alt":"White 2019 Maruti Suzuki Swift LXI, front three-quarter view on a tree-lined road"}
+cutout: {"src":"../../assets/cms/cars/swift-2019-lxi-white-front-three-quarter.png","alt":"White 2019 Maruti Suzuki Swift LXI, front three-quarter view on a tree-lined road"}
 photos: [{"src":"../../assets/cms/cars/swift-2019-lxi-white-front.jpg","alt":"Front view of the white Swift with the Ground Zero Cars number plate frame"},{"src":"../../assets/cms/cars/swift-2019-lxi-white-rear-three-quarter.jpg","alt":"Rear three-quarter view of the white Swift"},{"src":"../../assets/cms/cars/swift-2019-lxi-white-rear.jpg","alt":"Rear view of the white Swift"},{"src":"../../assets/cms/cars/swift-2019-lxi-dashboard.jpg","alt":"Dashboard and steering wheel of the Swift LXI, manual gearbox"}]
 videoUrl: ""
 featured: true

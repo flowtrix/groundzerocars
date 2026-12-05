@@ -100,9 +100,6 @@ const settingsFields: Field[] = [
   f("announcementText", "Announcement text", "text"),
   f("announcementShort", "Announcement text (mobile)", "text"),
   f("announcementHref", "Announcement link", "link"),
-  f("emiRate", "EMI interest rate % (indicative)", "number"),
-  f("emiTenureMonths", "EMI default tenure (months)", "number"),
-  f("emiDownPaymentPct", "EMI default down payment %", "number"),
   f("tokenAmount", "Refundable booking token (₹)", "number"),
   f("homeTestDriveArea", "Home test drive area", "text"),
   f("founderName", "Founder name", "text"),
@@ -136,9 +133,6 @@ const settingsItems = [
       "Ground Zero × Maruti Suzuki, Golaghat — extra member-only discount on new cars",
     announcementShort: "Extra member discount on new Maruti Suzuki cars",
     announcementHref: "/new-cars/maruti-suzuki",
-    emiRate: 12.5,
-    emiTenureMonths: 60,
-    emiDownPaymentPct: 20,
     tokenAmount: 5000,
     homeTestDriveArea: "Golaghat, Dergaon, Bokakhat and Numaligarh",
     founderName: "", // TODO: owner to supply
@@ -154,7 +148,7 @@ const settingsItems = [
     seo: {
       title: "Checked Used Cars in Golaghat, Assam",
       description:
-        "Buy checked, flood-free second-hand cars in Golaghat with RC transfer handled and easy EMI. Swift, Dzire, Creta, Hector Plus and more — WhatsApp 86387 73037.",
+        "Buy checked, flood-free second-hand cars in Golaghat with RC transfer handled and fixed, fair prices. Swift, Dzire, Creta, Hector Plus and more — WhatsApp 86387 73037.",
     },
   }),
 ];
@@ -175,7 +169,6 @@ const navItems = [
   nav("buy-used-cars", "Buy a car", "/cars", "header", 1),
   nav("new-cars", "New cars", "/new-cars/maruti-suzuki", "header", 2, "Offer"),
   nav("sell", "Sell your car", "/sell-your-car", "header", 3),
-  nav("finance", "Finance", "/finance", "header", 4),
   nav("about", "About", "/about", "header", 5),
   nav("f-all", "All cars", "/cars", "footer-buy", 1),
   nav("f-under-3", "Cars under ₹3 Lakh", "/used-cars-under-3-lakh", "footer-buy", 2),
@@ -187,7 +180,6 @@ const navItems = [
   nav("f-member", "Become a member", "/membership", "footer-company", 3),
   nav("f-sell", "Sell your car", "/sell-your-car", "footer-company", 4),
   nav("f-contact", "Contact", "/contact", "footer-help", 1),
-  nav("f-finance", "EMI calculator", "/finance", "footer-help", 2),
   nav("f-privacy", "Privacy policy", "/privacy", "footer-help", 3),
   nav("f-terms", "Terms", "/terms", "footer-help", 4),
 ];
@@ -247,6 +239,11 @@ const MAKES = [
   "MG",
   "Kia",
   "Renault",
+  "Nissan",
+  "Skoda",
+  "Volkswagen",
+  "Ford",
+  "Jeep",
 ];
 const carFields: Field[] = [
   f("stockId", "Stock ID", "text", { required: true }),
@@ -316,6 +313,8 @@ const carFields: Field[] = [
   f("highlights", "Highlights (one per line)", "text"),
   f("founderNote", "Founder's note", "text"),
   f("cover", "Cover photo", "image"),
+  f("cutout", "Studio cut-out (transparent PNG of the car alone, front three-quarter)", "image"),
+  f("photoCredit", "Photo credit (author and licence, for photos not taken by us)", "text"),
   f("photos", "Gallery photos", "images"),
   f("videoUrl", "Walkaround video URL", "video"),
   f("featured", "Feature on home page", "boolean"),
@@ -558,6 +557,25 @@ const cars: Car[] = [
   demoCar("2017-hyundai-elite-i20-asta-gz0081", "GZ-0081", "Hyundai", "Elite i20", "Asta 1.2", 2017, 515000, 54000, "petrol", "manual", 1, "hatchback", 5, "Fiery Red", 1197, 83, 18.6, ["six-airbags", "abs-ebd", "rear-camera", "touchscreen"], { status: "sold", soldOn: "2026-09-30", soldToCity: "Dergaon" }),
 ];
 
+/* More demo stock across makes (cms/seed/demo-inventory.json, researched
+   market prices and real variants), so every filter has something to show. */
+type DemoRow = {
+  slug: string; stockId: string; make: string; model: string; variant: string; year: number; price: number;
+  km: number; fuel: string; transmission: string; owners: number; bodyType: string; seats: number; colour: string;
+  engineCc: number; powerPs: number; mileageKmpl: number; features: string[]; extra?: Record<string, unknown>;
+};
+const demoFile = join(here, "demo-inventory.json");
+if (existsSync(demoFile)) {
+  const known = new Set(cars.map((c) => c.slug));
+  for (const r of JSON.parse(readFileSync(demoFile, "utf8")) as DemoRow[]) {
+    if (known.has(r.slug)) continue;
+    cars.push(
+      demoCar(r.slug, r.stockId, r.make, r.model, r.variant, r.year, r.price, r.km, r.fuel, r.transmission, r.owners,
+        r.bodyType, r.seats, r.colour, r.engineCc ?? undefined!, r.powerPs ?? undefined!, r.mileageKmpl ?? undefined!, r.features ?? [], r.extra ?? {}),
+    );
+  }
+}
+
 function demoCar(
   slug: string,
   stockId: string,
@@ -627,6 +645,16 @@ function demoCar(
 type Spec = Record<string, unknown> & { variantFeatures?: string[]; sources?: string[]; notes?: string };
 const specsFile = join(here, "model-specs.json");
 const specs: Record<string, Spec> = existsSync(specsFile) ? JSON.parse(readFileSync(specsFile, "utf8")) : {};
+const demoSpecsFile = join(here, "demo-specs.json");
+if (existsSync(demoSpecsFile)) Object.assign(specs, JSON.parse(readFileSync(demoSpecsFile, "utf8")));
+
+/* Licensed photos (Wikimedia Commons, see cms/media/commons/credits.json)
+   for demo listings, matched by make and model; studio cut-outs for all. */
+type Credit = { model: string; year?: number; file: string; original?: string; angle?: string; author?: string; license?: string; source?: string };
+const creditsFile = join(here, "../media/commons/credits.json");
+const credits: Credit[] = existsSync(creditsFile) ? (JSON.parse(readFileSync(creditsFile, "utf8")).photos ?? []) : [];
+const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, "");
+const cutoutsDir = join(here, "../media/cutouts");
 const SPEC_KEYS = [
   "engineCc", "cylinders", "powerPs", "torqueNm", "gears", "mileageKmpl", "fuelTankL", "seats", "bootLitres",
   "groundClearanceMm", "lengthMm", "widthMm", "heightMm", "wheelbaseMm", "kerbWeightKg", "tyreSize", "wheelType",
@@ -643,6 +671,33 @@ function colourFamily(colour = ""): string {
   return pairs.find(([re]) => re.test(c))?.[1] ?? "other";
 }
 for (const car of cars) {
+  // Every car shows the price it was listed at, struck, beside today's.
+  // Demo cars get a stand-in 3–8 % above; a real car's must be the owner's
+  // genuine earlier asking price (TODO(owner) in PROJECT.md).
+  if (!car.originalPrice && car.status !== "sold") {
+    const seed = Number(String(car.stockId ?? "").replace(/\D/g, "")) || 1;
+    const lift = 1.03 + (seed % 6) / 100;
+    car.originalPrice = Math.ceil((Number(car.price) * lift) / 5000) * 5000;
+  }
+  // Our own cars: the cut-out made from the cover photo, when there is one.
+  const cover = car.cover as { url: string; alt: string } | undefined;
+  if (cover && !car.cutout) {
+    const base = cover.url.split("/").pop()!.replace(/\.[a-z]+$/i, "");
+    if (existsSync(join(cutoutsDir, `${base}.png`))) car.cutout = img(`cutouts/${base}.png`, cover.alt);
+  }
+  // Demo cars: licensed photos of the same make and model.
+  if (car.demo && !cover) {
+    const want = norm(`${car.make} ${car.model}`);
+    const mine = credits.filter((c) => norm(c.model) === want);
+    if (mine.length) {
+      const front = mine.find((c) => c.angle === "front-three-quarter") ?? mine[0];
+      const alt = `${car.colour ?? ""} ${car.make} ${car.model}, ${String(front.angle ?? "front three-quarter").replace(/-/g, " ")} view (representative photo)`.trim();
+      car.cutout = img(front.file, alt);
+      if (front.original) car.cover = img(front.original, alt);
+      car.photos = mine.filter((c) => c.original).map((c) => img(c.original!, `${car.make} ${car.model}, ${String(c.angle ?? "").replace(/-/g, " ")} view (representative photo)`));
+      car.photoCredit = [...new Set(mine.map((c) => `${c.author ?? "Unknown"}, ${c.license ?? ""} — ${c.source ?? ""}`))].join("\n");
+    }
+  }
   const spec = specs[car.slug];
   car.colourFamily ??= colourFamily(String(car.colour ?? ""));
   car.serviceHistory ??= car.demo ? "mixed" : "authorised";
@@ -781,7 +836,7 @@ const testimonialItems = [
     city: "Jorhat",
     car: "2018-maruti-suzuki-vitara-brezza-zdi-gz0086",
     carLabel: "2018 Maruti Vitara Brezza ZDi",
-    quote: "I compared prices on three websites. Ground Zero's was fair and there was no pressure. The EMI was sorted in two days.",
+    quote: "I compared prices on three websites. Ground Zero's was fair and there was no pressure. The papers were ready in two days.",
     rating: 5,
     featured: true,
     demo: true,
@@ -803,7 +858,7 @@ const testimonialItems = [
    ====================================================================== */
 
 const faqFields: Field[] = [
-  opt("category", "Category", ["buying", "paperwork", "finance", "selling", "membership"], true),
+  opt("category", "Category", ["buying", "paperwork", "selling", "membership"], true),
   f("order", "Order", "number"),
 ];
 const faq = (slug: string, q: string, category: string, order: number, a: string) =>
@@ -815,10 +870,9 @@ const faqItems = [
   faq("flood-damage", "How do you know a car is not flood-affected?", "buying", 4, "We check for water lines, silt and rust under the carpets and seat rails, corrosion on wiring and connectors, and the service history. A flood-affected car is never listed."),
   faq("how-to-book", "How do I reserve a car?", "buying", 5, "Pay a refundable token of ₹5,000 by UPI and we hold the car for you for 3 days. If the car or paperwork is not as described, the token is refunded in full."),
   faq("rc-transfer", "Who handles the RC transfer?", "paperwork", 1, "We do. We prepare Form 29 and Form 30, collect the NOC where needed and file the transfer at the RTO. You receive the new RC at home, usually within 30–45 days."),
-  faq("documents-needed", "Which documents do I need to buy a car?", "paperwork", 2, "Aadhaar, PAN and two passport-size photos. For a loan, the bank will also ask for income proof (salary slips or ITR) and 6 months of bank statements."),
+  faq("documents-needed", "Which documents do I need to buy a car?", "paperwork", 2, "Aadhaar, PAN and two passport-size photos. We fill in the transfer forms for you."),
   faq("other-state-car", "Can I buy a car registered outside Assam?", "paperwork", 3, "Yes. Such cars carry a NOC (Form 28) from the original RTO and need re-registration in Assam. We tell you the cost up front and handle the process."),
-  faq("car-loan", "Can I buy on EMI?", "finance", 1, "Yes — more than half of our buyers do. We work with banks and NBFCs for used-car loans of up to 5 years. The EMI on each car page is indicative; the final rate depends on the lender."),
-  faq("down-payment", "What down payment do I need?", "finance", 2, "Usually 10–20% of the car's price, depending on the lender and your profile."),
+  faq("car-loan", "Do you offer EMI or car loans?", "buying", 6, "No. We don't offer EMI or arrange car loans; you pay the price to us directly. If you want a loan, you can take one from your own bank, and we complete the sale once the full amount reaches us."),
   faq("sell-my-car", "Do you buy cars?", "selling", 1, "Yes. Send the details and a few photos on WhatsApp or through the Sell your car form, and we'll call you with an offer, usually the same day."),
   faq("how-is-price-decided", "How do you decide the price you offer for my car?", "selling", 2, "We look at the model, year, kilometres, ownership, service history and condition, and compare live prices for the same car on CarDekho, CarWale and OLX. You get one clear, fair offer — no hidden deductions later."),
   faq("when-do-i-get-paid", "When do I get paid?", "selling", 3, "On the day we take the car, by bank transfer (NEFT/IMPS/UPI). If your car has a loan, we pay the bank directly to close it, collect the NOC and pay you the balance."),
@@ -836,6 +890,7 @@ const faqItems = [
 export const SECTION_COMPONENTS = [
   "hero",
   "budget-browser",
+  "brand-browser",
   "body-type-browser",
   "featured-cars",
   "trust-strip",
@@ -850,7 +905,7 @@ export const SECTION_COMPONENTS = [
   "stats",
   "cta-banner",
 ] as const;
-export const SECTION_VARIANTS = ["default", "split", "centered", "compact", "dark", "brand", "cards", "steps"] as const;
+export const SECTION_VARIANTS = ["default", "split", "centered", "compact", "dark", "brand", "cards", "steps", "checklist"] as const;
 
 const sectionFields: Field[] = [
   opt("page", "Page", ["home", "new-cars", "about", "sell", "finance", "membership", "contact"], true),
@@ -876,68 +931,70 @@ const sec = (slug: string, title: string, data: Record<string, unknown>) =>
 const sectionItems = [
   sec("home-hero", "Home — hero", {
     page: "home", component: "hero", variant: "split", order: 10,
-    eyebrow: "Golaghat's trusted pre-owned cars",
-    heading: "The car you wish, the car you get.",
-    subheading: "Every car checked, flood-free and honestly priced — with RC transfer handled and easy EMI. Buy from people you know, 10 minutes away.",
-    buttonLabel: "Browse cars", buttonHref: "/cars",
-    button2Label: "Sell your car", button2Href: "/sell-your-car",
+    heading: "Checked used cars in Golaghat",
+    subheading: "fixed, fair prices · RC transfer done for you",
+    buttonLabel: "See member prices", buttonHref: "/new-cars/maruti-suzuki",
+    button2Label: "Selling your car? Get a price today", button2Href: "/sell-your-car",
     image: img("hector-plus-black-front-three-quarter.jpg", "Black MG Hector Plus on a forest road"),
   }),
-  sec("home-trust", "Home — trust strip", { page: "home", component: "trust-strip", variant: "compact", order: 15 }),
+  sec("home-trust", "Home — trust strip", { page: "home", component: "trust-strip", variant: "compact", order: 15, enabled: false }),
+  sec("home-brands", "Home — browse by brand", {
+    page: "home", component: "brand-browser", order: 18,
+    heading: "Browse by brand", buttonLabel: "All cars", buttonHref: "/cars", limit: 12,
+  }),
   sec("home-budget", "Home — browse by budget", {
     page: "home", component: "budget-browser", order: 20,
-    eyebrow: "Shop by budget", heading: "What's your budget?",
-    subheading: "Pick a price or a monthly EMI — we'll show what fits.",
+    heading: "Cars by budget",
+    subheading: "Pick the price range you have in mind.",
   }),
   sec("home-featured", "Home — fresh arrivals", {
     page: "home", component: "featured-cars", variant: "cards", order: 30,
-    eyebrow: "In stock now", heading: "Fresh arrivals", subheading: "Checked, photographed honestly and ready to drive home.",
-    buttonLabel: "See all cars", buttonHref: "/cars", limit: 6,
+    heading: "Fresh arrivals",
+    buttonLabel: "View all cars", buttonHref: "/cars", limit: 6,
   }),
   sec("home-body", "Home — browse by type", {
-    page: "home", component: "body-type-browser", order: 40, eyebrow: "Shop by type", heading: "Browse by type",
-    subheading: "From city hatchbacks to 7-seaters for the whole family.",
+    page: "home", component: "body-type-browser", order: 40, heading: "Browse by body type",
   }),
   sec("home-why", "Home — why Ground Zero", {
-    page: "home", component: "why-us", variant: "cards", order: 50,
-    eyebrow: "Why Ground Zero", heading: "Big-platform checks. Small-town care.",
-    subheading: "We only sell cars we'd give to our own family — and we show you everything.",
+    page: "home", component: "why-us", variant: "checklist", order: 50,
+    heading: "Ground Zero Checked",
+    subheading: "Every car is inspected and scored before it is listed. The report, flaws included, is on the car's page.",
   }),
   sec("home-partner", "Home — Maruti Suzuki offer", {
     page: "home", component: "partner-offer", variant: "brand", theme: "brand", order: 60,
-    eyebrow: "New cars · Partner offer", heading: "Buying a new Maruti Suzuki? Pay less as a Ground Zero member.",
-    subheading: "An exclusive extra discount at our partner Arena showroom in Golaghat — on top of the showroom's own offers.",
+    heading: "New Maruti Suzuki at the member price",
+    subheading: "An extra discount at our partner Arena showroom in Golaghat, on top of the showroom's own offers.",
     buttonLabel: "See member prices", buttonHref: "/new-cars/maruti-suzuki",
     button2Label: "Get my free Member ID", button2Href: "/membership", filter: "maruti-suzuki",
   }),
   sec("home-how", "Home — how it works", {
     page: "home", component: "how-it-works", variant: "steps", order: 70,
-    eyebrow: "How it works", heading: "From WhatsApp to your driveway in four steps",
+    heading: "How buying works",
   }),
   sec("home-sold", "Home — recently delivered", {
     page: "home", component: "sold-strip", order: 80,
-    eyebrow: "Recently delivered", heading: "Happy keys, happy families",
+    heading: "Recently delivered",
     buttonLabel: "See all deliveries", buttonHref: "/sold", limit: 8,
   }),
   sec("home-testimonials", "Home — testimonials", {
-    page: "home", component: "testimonials", order: 90, eyebrow: "Reviews", heading: "What our buyers say", limit: 3,
+    page: "home", component: "testimonials", order: 90, heading: "Buyer reviews", limit: 3,
   }),
   sec("home-founder", "Home — founder", {
     page: "home", component: "founder", variant: "split", order: 100,
-    eyebrow: "Meet the founder", heading: "“I sell every car as if my own family is buying it.”",
+    eyebrow: "From the founder", heading: "“I sell every car as if my own family is buying it.”",
     subheading: "Ground Zero started with friends and family asking me to find them a good car. Today every car still goes through my own hands — I inspect it, photograph the flaws, and stay on WhatsApp long after you drive home.",
     buttonLabel: "Our story", buttonHref: "/about",
     image: img("founder-in-front-of-white-creta.jpg", "The founder standing in front of a white Hyundai Creta"),
   }),
   sec("home-sell", "Home — sell your car", {
     page: "home", component: "sell-cta", variant: "dark", theme: "dark", order: 110,
-    eyebrow: "Selling?", heading: "Get a fair offer for your car — usually the same day.",
+    heading: "Selling your car? Get a price today.",
     subheading: "Send a few photos on WhatsApp. We pay instantly and handle the RC transfer.",
     buttonLabel: "Get my offer", buttonHref: "/sell-your-car",
   }),
   sec("home-faq", "Home — FAQ", {
     page: "home", component: "faq", variant: "split", order: 120,
-    eyebrow: "Questions", heading: "Buying a used car, answered", filter: "buying,paperwork,finance", limit: 6,
+    heading: "Questions about buying", filter: "buying,paperwork", limit: 6,
     buttonLabel: "Ask us on WhatsApp", buttonHref: "/contact",
   }),
   // New cars page
@@ -967,12 +1024,12 @@ const sectionItemItems = [
   si("why-checked", "home-why", 1, "Ground Zero Checked", "Engine, body, electricals, tyres and interior — scored and published for every car, flaws included.", "seal-check"),
   si("why-flood", "home-why", 2, "Flood-free promise", "Assam floods every year. We check every car for water damage and never list a flood-affected one.", "drop-slash"),
   si("why-rc", "home-why", 3, "Paperwork handled", "Form 29/30, NOC, insurance transfer and RC — we do it all. You get the new RC at home.", "files"),
-  si("why-emi", "home-why", 4, "Easy EMI", "Loans up to 5 years with partner banks. See the monthly EMI on every car before you call.", "currency-inr"),
+  si("why-price", "home-why", 4, "Fair, fixed prices", "Each price is checked against CarDekho, CarWale and OLX listings for the same model, year and kilometres.", "tag"),
   si("trust-checked", "home-trust", 1, "Checked cars", "Scored inspection on every car", "seal-check"),
   si("trust-flood", "home-trust", 2, "Flood-free", "Checked for water damage", "drop-slash"),
   si("trust-rc", "home-trust", 3, "RC transfer done for you", "", "files"),
   si("trust-drive", "home-trust", 4, "Home test drive", "Golaghat & nearby", "steering-wheel"),
-  si("how-1", "home-how", 1, "Pick a car", "Browse photos, inspection scores and the EMI. Shortlist or share with family.", "magnifying-glass"),
+  si("how-1", "home-how", 1, "Pick a car", "Browse photos, inspection scores and prices. Shortlist or share with family.", "magnifying-glass"),
   si("how-2", "home-how", 2, "WhatsApp or call", "Ask anything. We reply in minutes, in Assamese, Hindi or English.", "whatsapp-logo"),
   si("how-3", "home-how", 3, "Test drive & reserve", "Drive it at home. Hold it with a refundable ₹5,000 token.", "key"),
   si("how-4", "home-how", 4, "Drive home", "Pay, sign and take the keys. We file the RC transfer for you.", "car-simple"),

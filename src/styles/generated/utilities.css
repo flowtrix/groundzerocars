@@ -889,11 +889,6 @@
 }
 
 /* weight */
-.weight-light {
-  font-family: var(--primary-family);
-  font-weight: var(--primary-light);
-}
-
 .weight-regular {
   font-family: var(--primary-family);
   font-weight: var(--primary-regular);

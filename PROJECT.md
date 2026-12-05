@@ -47,14 +47,14 @@ here and nowhere else; the code uses Trix's names.
 - **Fluid range** — Which `--viewport-min` and `--viewport-max` were chosen,
   and the reason? —
 - **Fonts** — Which family, which files, which variable axes, and what is
-  preloaded? Inter (body, preloaded) + Archivo variable wght+wdth 62–125% (headings, prices, italic accents; local woff2 from Fontsource, OFL). Leading trim for Archivo still to be measured with scripts/fonts.ts.
+  preloaded? General Sans (Indian Type Foundry, Fontshare provider, ITF Free Font License — commercial use allowed), 400/500/600/700 + italics, one family for text and headings (`--secondary-family: var(--primary-family)`). Trim measured 2026-12-06: 0.333em / 0.385em.
 - **Text styles** — Which Trix slot did each source style go to? One line per
   style. —
 - **Spacing** — What is the scale, with each step's name in the source? —
 - **Section space** — Which source name became which Trix name? —
 - **Radius** — Which source name became which Trix name? —
 - **Palette** — What are the colour ramps, and what part did each play in the
-  source? From the logo: brand greens #4DAA08 (logo), #81ED3D (lime highlight), ink #111210; warm green-tinted neutrals; WhatsApp greens (AA-checked), amber/red/blue for states.
+  source? From the logo: brand greens #4DAA08 (logo), #81ED3D (lime highlight). Since 2026-12-06: cool slate neutrals (#f5f7f9 → #0c0f13) and a deep ink #0f1419 for primary actions; green = brand/positive, lime = small accents only, WhatsApp green = chat only, red = price drops/errors, amber = on hold. Make colours `--make-*` (logos in their own colours), fuel colours `--fuel-*`, `--star`. Buttons and tags are rounded rectangles (radius-small / radius-xsmall), cards radius-main.
 - **Themes** — Which `.theme-*` class does each of the source's section
   variants map to? light (default, off-white page, white surfaces, ink buttons), dark (lime buttons), brand (deep forest green, lime buttons). Extra roles: surface, border-strong, accent, accent-soft, positive-text, whatsapp, notice, danger, info, sold, overlay, shadow-color.
 - **Breakpoints** — How do the source's media queries land on
@@ -99,7 +99,14 @@ Each decision on a line of its own, dated.
 - 2026-12-05 — Indian formatting rules in src/utils/inr.ts (₹ Lakh/Cr, en-IN grouping, EMI, budget/EMI/km bands). All pages read content via src/utils/content.ts only.
 - 2026-12-05 — Pages are built from CMS section entries (component id + variant + theme) through SectionRenderer.
 - 2026-12-05 — Forms have no backend yet: they open WhatsApp with the details. TODO: Cloudflare Worker /api/lead + Turnstile + D1.
-- 2026-12-05 — No OEM logos (Maruti Suzuki) without written permission; text-only partner mentions with an independent-referral-partner disclaimer.
+- 2026-12-05 — No OEM logos (Maruti Suzuki) without written permission; text-only partner mentions with an independent-referral-partner disclaimer. (2026-12-06: maker logos are used only to identify makes in the brand filter and brand browser — nominative use, src/assets/brands.)
+- 2026-12-06 — No EMI, loans or finance anywhere: Ground Zero doesn't offer them. /finance removed (301 → /cars).
+- 2026-12-06 — Every car shows its earlier asking price struck through beside today's price (`originalPrice`). Demo cars get a stand-in 3–8 % above; for real cars it must be the owner's genuine earlier price.
+- 2026-12-06 — Delivery only in the Northeast: PincodeCheck accepts pincodes starting 781–788 (Assam), 790–799 (Arunachal, Meghalaya, Manipur, Mizoram, Nagaland, Tripura), 737 (Sikkim); others get "only the Northeast for now" + register interest on WhatsApp.
+- 2026-12-06 — Listing filters follow Spinny/Cars24/TrueCar: sidebar on desktop, tabbed full-screen sheet on phones; brand + model in one key (`brand`), price as a range (`price-from/-to`), year and km as ranges. URL contract in docs/BUILD-BRIEF.md.
+- 2026-12-06 — No shortlist/wishlist for now.
+- 2026-12-06 — Car photos are never copied from Cars24/Spinny or other dealers. Demo listings use freely licensed Wikimedia Commons photos, credited on the car page and labelled representative; cards show studio cut-outs (macOS Vision subject lift).
+- 2026-12-06 — Preview deploys to GitHub Pages (flowtrix/groundzerocars, noindex) via .github/workflows/pages.yml; scripts/pages-base.mjs prefixes links for the /groundzerocars/ sub-path. Production stays Cloudflare.
 
 ## Still open
 
@@ -108,8 +115,10 @@ working unattended (a font, a derived mobile minimum, an accepted contrast
 exception) until someone confirms it.
 
 - Real prices for every car (all `priceConfirmed: false`), km for the Dzire, years/registration details.
-- 14 demo listings (`demo: true`) to be replaced with real stock and photos.
+- The original 14 demo listings (`demo: true`) to be replaced with real stock and photos.
 - Partner dealer name, written member-benefit amounts and validity (`termsConfirmed: false`).
 - Founder's name, email, exact address and Google Maps pin, opening hours, Google rating/review count, deliveries count.
 - Testimonials are placeholders (`demo: true`) — collect real ones with permission.
-- Production domain; final EMI rate/tenure from the finance partner.
+- Production domain.
+- The earlier (struck-through) price for each real car.
+- 39 more demo listings (GZ-0116–0154) added 2026-12-06 with researched specs; prices are market estimates.

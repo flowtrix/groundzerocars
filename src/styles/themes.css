@@ -40,7 +40,7 @@
   --button-background: var(--black);
   --button-border: var(--button-background);
   --button-text: var(--white);
-  --button-background-hover: var(--brand-700);
+  --button-background-hover: var(--neutral-800);
   --button-border-hover: var(--button-background-hover);
   --button-text-hover: var(--white);
   --button-2-background: var(--surface);
@@ -71,6 +71,7 @@
   --sold-text: var(--white);
   --overlay-background: color-mix(in lab, var(--black) 55%, transparent);
   --shadow-color: color-mix(in lab, var(--black) 14%, transparent);
+  --logo-lighten: 0%;
 }
 
 .theme-dark,
@@ -126,6 +127,7 @@
   --sold-text: var(--white);
   --overlay-background: color-mix(in lab, var(--black) 65%, transparent);
   --shadow-color: color-mix(in lab, var(--black) 60%, transparent);
+  --logo-lighten: 62%;
 }
 
 .theme-brand {
@@ -180,6 +182,7 @@
   --sold-text: var(--white);
   --overlay-background: color-mix(in lab, var(--black) 55%, transparent);
   --shadow-color: color-mix(in lab, var(--black) 40%, transparent);
+  --logo-lighten: 0%;
 }
 
 /*

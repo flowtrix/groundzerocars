@@ -58,11 +58,21 @@ that renders it (registry: `src/components/content/SectionRenderer.astro`);
 `brand`). Editors can reorder (`order`), hide (`enabled`), rewrite and restyle
 sections without a developer.
 
-Component ids: `hero`, `trust-strip`, `budget-browser`, `body-type-browser`,
+Component ids: `hero`, `trust-strip`, `budget-browser`, `brand-browser`, `body-type-browser`,
 `featured-cars`, `why-us`, `partner-offer`, `how-it-works`, `sold-strip`,
 `testimonials`, `founder`, `sell-cta`, `faq`, `stats`, `cta-banner`.
 Variants: `default`, `split`, `centered`, `compact`, `dark`, `brand`,
-`cards`, `steps` (each block documents which it supports).
+`cards`, `steps`, `checklist` (each block documents which it supports).
+
+- `hero` — search-led: `heading`, `subheading` (one line after the stock
+  count), `buttonLabel`/`buttonHref` (the member-offer banner),
+  `button2Label`/`button2Href` (the sell-your-car banner).
+- `brand-browser` — a tile per make in stock with its logo and count, linking
+  to `/cars?brand=<Make>`; `limit` caps the makes (default 12). Variants
+  `default` (grid) and `compact` (one swipeable row on phones). Logos are
+  `src/assets/brands/<make-slug>.svg`.
+- `why-us` variant `checklist` — a real car's inspection report beside the
+  section's items as a list.
 
 In a CMS this maps to a **page document with an array of section blocks**
 (Sanity: `array` of object types; BetterCMS/Storyblok: blocks/components;

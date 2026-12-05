@@ -9,7 +9,5 @@ variant: "default"
 theme: "inherit"
 order: 40
 enabled: true
-eyebrow: "Shop by type"
-heading: "Browse by type"
-subheading: "From city hatchbacks to 7-seaters for the whole family."
+heading: "Browse by body type"
 ---

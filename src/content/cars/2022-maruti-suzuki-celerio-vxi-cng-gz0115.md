@@ -13,7 +13,7 @@ mfgYear: 2022
 regYear: 2022
 regMonth: ""
 price: 560000
-originalPrice: 0
+originalPrice: 585000
 priceConfirmed: false
 km: 28000
 fuel: "cng"

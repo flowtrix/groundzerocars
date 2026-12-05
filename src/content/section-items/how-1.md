@@ -6,6 +6,6 @@ cmsId: "how-1"
 section: "home-how"
 order: 1
 icon: "magnifying-glass"
-text: "Browse photos, inspection scores and the EMI. Shortlist or share with family."
+text: "Browse photos, inspection scores and prices. Shortlist or share with family."
 value: ""
 ---

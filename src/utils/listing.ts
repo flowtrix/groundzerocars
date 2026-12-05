@@ -134,18 +134,18 @@ export const FILTER_FEATURES = [
 
 /** Hand-picked shelves: a car carries every one it fits. */
 export const COLLECTIONS: { value: string; label: string; icon: string }[] = [
-  { value: "great-deal", label: "Price dropped", icon: "trend-down" },
+  { value: "great-deal", label: "Big price drop", icon: "trend-down" },
   { value: "first-owner", label: "1st owner", icon: "user-check" },
   { value: "low-km", label: "Under 30,000 km", icon: "gauge" },
-  { value: "family", label: "7-seaters for family", icon: "users-three" },
-  { value: "fuel-saver", label: "Fuel savers (20+ km/l)", icon: "leaf" },
-  { value: "automatic", label: "Automatic & AMT", icon: "steering-wheel" },
-  { value: "first-car", label: "First car under ₹4 Lakh", icon: "key" },
+  { value: "family", label: "7-seaters", icon: "users-three" },
+  { value: "fuel-saver", label: "Fuel savers", icon: "leaf" },
+  { value: "automatic", label: "Automatic", icon: "steering-wheel" },
+  { value: "first-car", label: "Under ₹4 Lakh", icon: "key" },
 ];
 
 function collectionsOf(d: Car["data"], priceDrop: number) {
   const tags: string[] = [];
-  if (priceDrop > 0) tags.push("great-deal");
+  if (priceDrop >= 40000) tags.push("great-deal");
   if (d.owners === 1) tags.push("first-owner");
   if (d.km < 30000) tags.push("low-km");
   if ((d.seats ?? 0) >= 7) tags.push("family");
@@ -154,6 +154,12 @@ function collectionsOf(d: Car["data"], priceDrop: number) {
   if (d.price < 400000) tags.push("first-car");
   return tags;
 }
+
+/** Crash-test stars from a rating like "Global NCAP 4-star (2022)". */
+const ncapStars = (rating?: string | null) => {
+  const m = /(\d)\s*-?\s*star/i.exec(rating ?? "");
+  return m ? m[1] : undefined;
+};
 
 /** "Year & above" steps, newest first. */
 export const YEAR_STEPS = [2024, 2022, 2020, 2018, 2016, 2014, 2012, 2010] as const;
@@ -205,7 +211,7 @@ export async function listingFields(car: Car) {
     price: d.price,
     listed: d.listedOn,
     colour: d.colourFamily,
-    feature: d.features.map((f) => f.id).filter((id) => (FILTER_FEATURES as readonly string[]).includes(id)),
+    feature: d.features.map((f) => f.id),
     airbags: airbags >= 6 ? "6" : airbags >= 4 ? "4" : airbags >= 1 ? "2" : undefined,
     engine: bandOf(ENGINE_BANDS, d.engineCc),
     mileage: MILEAGE_STEPS.filter((s) => (d.mileageKmpl ?? 0) >= s).map(String),
@@ -217,7 +223,8 @@ export async function listingFields(car: Car) {
     insurance,
     score: SCORE_STEPS.filter((s) => (d.inspectionScore ?? 0) >= Number(s.value)).map((s) => s.value),
     status: d.status === "sold" ? undefined : d.status,
-    deal: facts.priceDrop > 0 ? "price-drop" : undefined,
+    deal: facts.priceDrop >= 40000 ? "price-drop" : undefined,
+    ncap: ncapStars(d.safetyRating),
     wheels: d.wheelType,
     service: d.serviceHistory === "none" ? undefined : d.serviceHistory,
     text: [d.make, d.model, d.variant, d.colour, d.title, d.stockId].filter(Boolean).join(" "),
@@ -259,9 +266,7 @@ export async function listingFacets(rows: ListingFields[], rtoNames: Record<stri
     (a, b) => makes.indexOf(modelMake.get(a)!) - makes.indexOf(modelMake.get(b)!) || a.localeCompare(b),
   );
 
-  const featureIds = FILTER_FEATURES.filter((id) => seen("feature").has(id));
-  const featureEntries = await getFeatures([...featureIds]);
-  const featureTitle = new Map(featureEntries.map((f) => [f.id, f.data.title]));
+  const featureEntries = (await getFeatures([...seen("feature")])).sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
 
   const years = [...seen("year")].map(Number).sort((a, b) => b - a);
 
@@ -320,7 +325,8 @@ export async function listingFacets(rows: ListingFields[], rtoNames: Record<stri
     seats: any("seats") ? SEAT_OPTIONS : [],
     years,
     colour: COLOURS.filter((c) => seen("colour").has(c.value)),
-    feature: featureIds.map((id) => ({ value: id, label: featureTitle.get(id) ?? id })),
+    feature: featureEntries.map((f) => ({ value: f.id, label: f.data.title, icon: f.data.icon, group: f.data.group })),
+    ncap: ["5", "4", "3", "2", "1"].filter((n) => seen("ncap").has(n)),
     airbags: any("airbags") ? AIRBAG_OPTIONS : [],
     engine: any("engine") ? ENGINE_BANDS.map((b) => ({ value: b.id, label: b.label })) : [],
     mileage: any("mileage") ? MILEAGE_STEPS.map((s) => ({ value: String(s), label: `${s}+ km/l` })) : [],

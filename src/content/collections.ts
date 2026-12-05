@@ -41,9 +41,6 @@ export const settings = defineCollection({
       announcementText: z.string().optional(),
       announcementShort: z.string().optional(),
       announcementHref: z.string().optional(),
-      emiRate: z.number().optional(),
-      emiTenureMonths: z.number().optional(),
-      emiDownPaymentPct: z.number().optional(),
       tokenAmount: z.number().optional(),
       homeTestDriveArea: z.string().optional(),
       founderName: z.string().optional(),
@@ -138,6 +135,11 @@ export const cars = defineCollection({
         "MG",
         "Kia",
         "Renault",
+        "Nissan",
+        "Skoda",
+        "Volkswagen",
+        "Ford",
+        "Jeep",
       ]),
       model: z.string(),
       variant: z.string().optional(),
@@ -219,6 +221,10 @@ export const cars = defineCollection({
       highlights: z.string().optional(),
       founderNote: z.string().optional(),
       cover: z.object({ src: image(), alt: z.string().default("") }).optional(),
+      cutout: z
+        .object({ src: image(), alt: z.string().default("") })
+        .optional(),
+      photoCredit: z.string().optional(),
       photos: z
         .array(z.object({ src: image(), alt: z.string().default("") }))
         .default([]),
@@ -352,13 +358,7 @@ export const faqs = defineCollection({
           image: z.string().optional(),
         })
         .optional(),
-      category: z.enum([
-        "buying",
-        "paperwork",
-        "finance",
-        "selling",
-        "membership",
-      ]),
+      category: z.enum(["buying", "paperwork", "selling", "membership"]),
       order: z.number().optional(),
     }),
 });
@@ -392,6 +392,7 @@ export const sections = defineCollection({
       component: z.enum([
         "hero",
         "budget-browser",
+        "brand-browser",
         "body-type-browser",
         "featured-cars",
         "trust-strip",
@@ -416,6 +417,7 @@ export const sections = defineCollection({
           "brand",
           "cards",
           "steps",
+          "checklist",
         ])
         .optional(),
       theme: z.enum(["inherit", "light", "dark", "brand"]).optional(),

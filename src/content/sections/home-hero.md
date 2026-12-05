@@ -9,12 +9,11 @@ variant: "split"
 theme: "inherit"
 order: 10
 enabled: true
-eyebrow: "Golaghat's trusted pre-owned cars"
-heading: "The car you wish, the car you get."
-subheading: "Every car checked, flood-free and honestly priced — with RC transfer handled and easy EMI. Buy from people you know, 10 minutes away."
+heading: "Checked used cars in Golaghat"
+subheading: "fixed, fair prices · RC transfer done for you"
 image: {"src":"../../assets/cms/cars/hector-plus-black-front-three-quarter.jpg","alt":"Black MG Hector Plus on a forest road"}
-buttonLabel: "Browse cars"
-buttonHref: "/cars"
-button2Label: "Sell your car"
+buttonLabel: "See member prices"
+buttonHref: "/new-cars/maruti-suzuki"
+button2Label: "Selling your car? Get a price today"
 button2Href: "/sell-your-car"
 ---
