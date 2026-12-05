@@ -9,8 +9,8 @@ variant: "split"
 theme: "inherit"
 order: 10
 enabled: true
-heading: "Checked used cars in Golaghat"
-subheading: "fixed, fair prices · RC transfer done for you"
+heading: "Checked used cars in {place}"
+subheading: "delivered across the Northeast · fixed, fair prices · RC transfer done for you"
 image: {"src":"../../assets/cms/cars/hector-plus-black-front-three-quarter.jpg","alt":"Black MG Hector Plus on a forest road"}
 buttonLabel: "See member prices"
 buttonHref: "/new-cars/maruti-suzuki"

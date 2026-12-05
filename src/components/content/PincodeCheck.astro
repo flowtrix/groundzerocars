@@ -63,23 +63,7 @@ const wa = whatsappHref(settings.whatsapp);
 
 <script>
   import { mount } from "@/utils/mount.ts";
-
-  const KEY = "gz-pincode";
-  const EVENT = "gz-pincode";
-  // First three digits → state. India Post: 78x Assam (781–788),
-  // 790–792 Arunachal, 793–794 Meghalaya, 795 Manipur, 796 Mizoram,
-  // 797–798 Nagaland, 799 Tripura, 737 Sikkim.
-  const STATES: [RegExp, string][] = [
-    [/^78[1-8]/, "Assam"],
-    [/^79[0-2]/, "Arunachal Pradesh"],
-    [/^79[34]/, "Meghalaya"],
-    [/^795/, "Manipur"],
-    [/^796/, "Mizoram"],
-    [/^79[78]/, "Nagaland"],
-    [/^799/, "Tripura"],
-    [/^737/, "Sikkim"],
-  ];
-  const stateOf = (pin: string) => STATES.find(([re]) => re.test(pin))?.[1];
+  import { northeastState as stateOf, PINCODE_EVENT as EVENT, PINCODE_KEY as KEY } from "@/utils/pincode.ts";
 
   const el = (tag: string, cls: string, text?: string) => {
     const e = document.createElement(tag);

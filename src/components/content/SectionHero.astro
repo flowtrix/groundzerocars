@@ -54,6 +54,13 @@ const searchId = uid("hero-search");
 const listId = uid("hero-options");
 const p = partner?.data;
 const city = settings.city ?? "Golaghat";
+// "{place}" in the heading cycles through the places we serve; a visitor
+// who has checked a pincode sees their own state there instead.
+const headParts = plainHeading(d.heading ?? "").split("{place}");
+const places = String((settings as { serviceAreas?: string }).serviceAreas ?? "")
+  .split(",")
+  .map((x) => x.trim())
+  .filter(Boolean);
 ---
 
 <Section
@@ -65,7 +72,22 @@ const city = settings.city ?? "Golaghat";
 >
   <div class:list={["hero-home_wrap", variant === "centered" && "centered"]}>
     <div class="hero-home_main">
-      <h1 class="hero-home_title">{plainHeading(d.heading) || `Used cars in ${city}`}</h1>
+      <h1 class="hero-home_title">
+        {headParts.length === 2 ? (
+          <>
+            {headParts[0]}
+            <span class="sr-only">Northeast India</span>
+            <span class="hero-home_place" aria-hidden="true" data-hero-places={JSON.stringify(places)}>
+              <span class="hero-home_place-word" data-hero-place>
+                Northeast India
+              </span>
+            </span>
+            {headParts[1]}
+          </>
+        ) : (
+          plainHeading(d.heading) || `Used cars in ${city}`
+        )}
+      </h1>
       <p class="hero-home_lede">
         <strong>{stock.length} cars in stock</strong>
         {d.subheading && <> · {d.subheading}</>}
@@ -181,6 +203,47 @@ const city = settings.city ?? "Golaghat";
 
 <script>
   import { mount } from "@/utils/mount.ts";
+  import { northeastState, PINCODE_EVENT, PINCODE_KEY } from "@/utils/pincode.ts";
+
+  // The headline's place: the visitor's own state once they have checked a
+  // pincode, otherwise each place we serve in turn. Screen readers hear one
+  // steady "Northeast India" (the rotating word is hidden from them).
+  mount("[data-hero-places]", (box: HTMLElement, signal) => {
+    const word = box.querySelector<HTMLElement>("[data-hero-place]");
+    if (!word) return;
+    const places: string[] = JSON.parse(box.dataset.heroPlaces ?? "[]");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let i = 0;
+    let timer = 0;
+
+    const show = (text: string) => {
+      if (word.textContent === text) return;
+      if (still.matches) {
+        word.textContent = text;
+        return;
+      }
+      word.classList.add("is-out");
+      window.setTimeout(() => {
+        word.textContent = text;
+        word.classList.remove("is-out");
+      }, 220);
+    };
+    const own = () => northeastState(localStorage.getItem(PINCODE_KEY) ?? "");
+    const start = () => {
+      window.clearInterval(timer);
+      const state = own();
+      if (state) return show(state);
+      if (places.length < 2) return;
+      timer = window.setInterval(() => {
+        i = (i + 1) % places.length;
+        show(places[i]);
+      }, 2400);
+    };
+    if (!own() && places[0]) word.textContent = places[0];
+    start();
+    window.addEventListener(PINCODE_EVENT, start, { signal });
+    signal.addEventListener("abort", () => window.clearInterval(timer));
+  });
 
   // The search opens /cars filtered to the brand or model typed. A partial
   // word ("swift") picks the best match in stock; nothing found opens all.
@@ -230,6 +293,23 @@ const city = settings.city ?? "Golaghat";
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-4);
       min-width: 0;
+    }
+
+    .hero-home_place {
+      display: inline-block;
+      color: var(--brand-600);
+    }
+
+    .hero-home_place-word {
+      display: inline-block;
+      transition:
+        opacity 0.22s var(--hover-ease),
+        translate 0.22s var(--hover-ease);
+
+      &.is-out {
+        opacity: 0;
+        translate: 0 0.35em;
+      }
     }
 
     .hero-home_title {

@@ -87,6 +87,7 @@ const settingsFields: Field[] = [
   f("email", "Email", "email"),
   f("addressLine", "Address line", "text"),
   f("city", "City", "text"),
+  f("serviceAreas", "Places we serve (comma-separated; the home headline cycles through them)", "text"),
   f("district", "District", "text"),
   f("state", "State", "text"),
   f("pincode", "PIN code", "text"),
@@ -119,6 +120,8 @@ const settingsItems = [
     email: "hello@groundzerocars.in",
     addressLine: "Golaghat town",
     city: "Golaghat",
+    serviceAreas:
+      "Golaghat, Guwahati, Jorhat, Shillong, Dibrugarh, Itanagar, Tezpur, Kohima, Silchar, Imphal, Aizawl, Agartala, Gangtok, Northeast India",
     district: "Golaghat",
     state: "Assam",
     pincode: "785621",
@@ -931,8 +934,8 @@ const sec = (slug: string, title: string, data: Record<string, unknown>) =>
 const sectionItems = [
   sec("home-hero", "Home — hero", {
     page: "home", component: "hero", variant: "split", order: 10,
-    heading: "Checked used cars in Golaghat",
-    subheading: "fixed, fair prices · RC transfer done for you",
+    heading: "Checked used cars in {place}",
+    subheading: "delivered across the Northeast · fixed, fair prices · RC transfer done for you",
     buttonLabel: "See member prices", buttonHref: "/new-cars/maruti-suzuki",
     button2Label: "Selling your car? Get a price today", button2Href: "/sell-your-car",
     image: img("hector-plus-black-front-three-quarter.jpg", "Black MG Hector Plus on a forest road"),

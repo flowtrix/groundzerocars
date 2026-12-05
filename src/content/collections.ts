@@ -28,6 +28,7 @@ export const settings = defineCollection({
       email: z.string().optional(),
       addressLine: z.string().optional(),
       city: z.string().optional(),
+      serviceAreas: z.string().optional(),
       district: z.string().optional(),
       state: z.string().optional(),
       pincode: z.string().optional(),

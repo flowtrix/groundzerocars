@@ -54,6 +54,12 @@
           "type": "text"
         },
         {
+          "key": "serviceAreas",
+          "label": "Places we serve (comma-separated; the home headline cycles through them)",
+          "source": "serviceAreas",
+          "type": "text"
+        },
+        {
           "key": "district",
           "label": "District",
           "source": "district",
@@ -196,6 +202,7 @@
             "email": "hello@groundzerocars.in",
             "addressLine": "Golaghat town",
             "city": "Golaghat",
+            "serviceAreas": "Golaghat, Guwahati, Jorhat, Shillong, Dibrugarh, Itanagar, Tezpur, Kohima, Silchar, Imphal, Aizawl, Agartala, Gangtok, Northeast India",
             "district": "Golaghat",
             "state": "Assam",
             "pincode": "785621",
@@ -8203,8 +8210,8 @@
             "page": "home",
             "component": "hero",
             "order": 10,
-            "heading": "Checked used cars in Golaghat",
-            "subheading": "fixed, fair prices · RC transfer done for you",
+            "heading": "Checked used cars in {place}",
+            "subheading": "delivered across the Northeast · fixed, fair prices · RC transfer done for you",
             "buttonLabel": "See member prices",
             "buttonHref": "/new-cars/maruti-suzuki",
             "button2Label": "Selling your car? Get a price today",
