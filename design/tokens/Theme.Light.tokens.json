@@ -1,0 +1,258 @@
+{
+  "background": {
+    "$type": "color",
+    "$value": "{color.neutral.50}"
+  },
+  "background-2": {
+    "$type": "color",
+    "$value": "{color.white}"
+  },
+  "background-3": {
+    "$type": "color",
+    "$value": "{color.neutral.100}"
+  },
+  "background-skeleton": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0667,
+        0.0706,
+        0.0627
+      ],
+      "alpha": 0.08,
+      "hex": "#111210"
+    },
+    "$description": "color-mix(in lab, currentcolor 8%, transparent)"
+  },
+  "surface": {
+    "$type": "color",
+    "$value": "{color.white}"
+  },
+  "surface-2": {
+    "$type": "color",
+    "$value": "{color.neutral.100}"
+  },
+  "text": {
+    "$type": "color",
+    "$value": "{color.black}"
+  },
+  "text-2": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0667,
+        0.0706,
+        0.0627
+      ],
+      "alpha": 0.7,
+      "hex": "#111210"
+    },
+    "$description": "color-mix(in lab, currentcolor 70%, transparent)"
+  },
+  "border": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0667,
+        0.0706,
+        0.0627
+      ],
+      "alpha": 0.12,
+      "hex": "#111210"
+    },
+    "$description": "color-mix(in lab, var(--text) 12%, transparent)"
+  },
+  "border-strong": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0667,
+        0.0706,
+        0.0627
+      ],
+      "alpha": 0.24,
+      "hex": "#111210"
+    },
+    "$description": "color-mix(in lab, var(--text) 24%, transparent)"
+  },
+  "heading-accent": {
+    "$type": "color",
+    "$value": "{color.brand.600}"
+  },
+  "selection-background": {
+    "$type": "color",
+    "$value": "{text}"
+  },
+  "selection-text": {
+    "$type": "color",
+    "$value": "{background}"
+  },
+  "tag-background": {
+    "$type": "color",
+    "$value": "{text}"
+  },
+  "tag-text": {
+    "$type": "color",
+    "$value": "{background}"
+  },
+  "button-background": {
+    "$type": "color",
+    "$value": "{color.black}"
+  },
+  "button-border": {
+    "$type": "color",
+    "$value": "{button-background}"
+  },
+  "button-text": {
+    "$type": "color",
+    "$value": "{color.white}"
+  },
+  "button-background-hover": {
+    "$type": "color",
+    "$value": "{color.brand.700}"
+  },
+  "button-border-hover": {
+    "$type": "color",
+    "$value": "{button-background-hover}"
+  },
+  "button-text-hover": {
+    "$type": "color",
+    "$value": "{color.white}"
+  },
+  "button-2-background": {
+    "$type": "color",
+    "$value": "{surface}"
+  },
+  "button-2-border": {
+    "$type": "color",
+    "$value": "{border-strong}"
+  },
+  "button-2-text": {
+    "$type": "color",
+    "$value": "{text}"
+  },
+  "button-2-background-hover": {
+    "$type": "color",
+    "$value": "{text}"
+  },
+  "button-2-border-hover": {
+    "$type": "color",
+    "$value": "{button-2-background-hover}"
+  },
+  "button-2-text-hover": {
+    "$type": "color",
+    "$value": "{background}"
+  },
+  "link-text": {
+    "$type": "color",
+    "$value": "{text}"
+  },
+  "link-border": {
+    "$type": "color",
+    "$value": "{border-strong}"
+  },
+  "link-text-hover": {
+    "$type": "color",
+    "$value": "{color.brand.700}"
+  },
+  "link-border-hover": {
+    "$type": "color",
+    "$value": "{color.brand.500}"
+  },
+  "accent-background": {
+    "$type": "color",
+    "$value": "{color.brand.300}"
+  },
+  "accent-text": {
+    "$type": "color",
+    "$value": "{color.black}"
+  },
+  "accent-soft-background": {
+    "$type": "color",
+    "$value": "{color.brand.50}"
+  },
+  "accent-soft-text": {
+    "$type": "color",
+    "$value": "{color.brand.800}"
+  },
+  "positive-text": {
+    "$type": "color",
+    "$value": "{color.brand.700}"
+  },
+  "whatsapp-background": {
+    "$type": "color",
+    "$value": "{color.whatsapp.600}"
+  },
+  "whatsapp-text": {
+    "$type": "color",
+    "$value": "{color.white}"
+  },
+  "whatsapp-background-hover": {
+    "$type": "color",
+    "$value": "{color.whatsapp.700}"
+  },
+  "notice-background": {
+    "$type": "color",
+    "$value": "{color.amber.100}"
+  },
+  "notice-text": {
+    "$type": "color",
+    "$value": "{color.amber.700}"
+  },
+  "danger-background": {
+    "$type": "color",
+    "$value": "{color.red.100}"
+  },
+  "danger-text": {
+    "$type": "color",
+    "$value": "{color.red.700}"
+  },
+  "info-background": {
+    "$type": "color",
+    "$value": "{color.blue.100}"
+  },
+  "info-text": {
+    "$type": "color",
+    "$value": "{color.blue.700}"
+  },
+  "sold-background": {
+    "$type": "color",
+    "$value": "{color.neutral.700}"
+  },
+  "sold-text": {
+    "$type": "color",
+    "$value": "{color.white}"
+  },
+  "overlay-background": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0667,
+        0.0706,
+        0.0627
+      ],
+      "alpha": 0.55,
+      "hex": "#111210"
+    },
+    "$description": "color-mix(in lab, var(--black) 55%, transparent)"
+  },
+  "shadow-color": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0667,
+        0.0706,
+        0.0627
+      ],
+      "alpha": 0.14,
+      "hex": "#111210"
+    },
+    "$description": "color-mix(in lab, var(--black) 14%, transparent)"
+  }
+}

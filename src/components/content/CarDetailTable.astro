@@ -1,0 +1,143 @@
+---
+/**
+ * A two-column table of a car's facts, used for the paperwork and the
+ * specifications: a row heading, then the value, optionally marked with a
+ * tick (in hand), a dash (not available) or an info mark (to arrange).
+ */
+import Icon from "@/components/media/Icon.astro";
+
+type Row = { label: string; value: string; state?: "yes" | "no" | "info"; note?: string };
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The table's name, read by screen readers. */
+  caption: string;
+  /** The rows. */
+  rows: Row[];
+  /** The two column headings. */
+  columns?: [string, string];
+  /** Shows the caption above the table, not only to screen readers. */
+  captionVisible?: boolean;
+}
+
+const { render = true, caption, rows, columns = ["Item", "Detail"], captionVisible = false } = Astro.props;
+const marks = {
+  yes: { icon: "check-circle", weight: "fill", label: "Yes" },
+  no: { icon: "minus-circle", weight: "bold", label: "No" },
+  info: { icon: "info", weight: "bold", label: "Note" },
+} as const;
+---
+
+{
+  render && rows.length > 0 && (
+    <table class="car-table_wrap">
+      <caption class:list={["car-table_caption", !captionVisible && "sr-only"]}>{caption}</caption>
+      <thead class="sr-only">
+        <tr>
+          <th scope="col">{columns[0]}</th>
+          <th scope="col">{columns[1]}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr class:list={["car-table_row", row.state]}>
+            <th scope="row" class="car-table_label">
+              {row.label}
+            </th>
+            <td class="car-table_value">
+              <span class="car-table_cell">
+                {row.state && (
+                  <Icon
+                    name={marks[row.state].icon}
+                    weight={marks[row.state].weight}
+                    aria-label={marks[row.state].label}
+                    class="car-table_mark"
+                  />
+                )}
+                <span>
+                  {row.value}
+                  {row.note && <span class="car-table_note">{row.note}</span>}
+                </span>
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .car-table_wrap {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-small);
+    }
+
+    .car-table_caption {
+      margin-bottom: var(--space-2);
+      font-weight: var(--primary-semibold);
+      text-align: start;
+    }
+
+    .car-table_row {
+      border-bottom: var(--border-width) solid var(--border);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    .car-table_label,
+    .car-table_value {
+      padding: var(--space-3) 0;
+      vertical-align: top;
+      text-align: start;
+    }
+
+    .car-table_label {
+      width: 45%;
+      padding-inline-end: var(--space-3);
+      font-weight: var(--primary-regular);
+      color: var(--text-2);
+    }
+
+    .car-table_value {
+      font-weight: var(--primary-semibold);
+    }
+
+    .car-table_cell {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+
+    .car-table_mark {
+      flex: none;
+      margin-top: 0.1em;
+      font-size: 1.15em;
+    }
+
+    .car-table_row.yes .car-table_mark {
+      color: var(--positive-text);
+    }
+
+    .car-table_row.no .car-table_mark {
+      color: var(--text-2);
+    }
+
+    .car-table_row.info .car-table_mark {
+      color: var(--notice-text);
+    }
+
+    .car-table_note {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-regular);
+      color: var(--text-2);
+    }
+  }
+</style>

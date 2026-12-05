@@ -1,0 +1,1546 @@
+---
+/**
+ * Every filter of the used-car listing, in one panel that is two things:
+ * on desktop a sticky sidebar of collapsible groups; on phones a full-screen
+ * sheet (a modal <dialog>) with the groups as tabs down the left, the chosen
+ * group on the right, and "Show N cars" at the foot — the Spinny/Cars24
+ * pattern Indian buyers already know.
+ *
+ * Each control speaks Filter's language (`data-filter-control` around named
+ * inputs), so Filter filters, counts each option and keeps the URL. The
+ * script in CarListing drives the sheet, the price slider and the chips.
+ */
+import Icon from "@/components/media/Icon.astro";
+import BrandLogo from "@/components/media/BrandLogo.astro";
+import SectionBodyIcon from "@/components/content/SectionBodyIcon.astro";
+import type { listingFacets } from "@/utils/listing.ts";
+import { formatNumber, FUEL_LABEL, TRANSMISSION_LABEL } from "@/utils/inr.ts";
+import { uid } from "@/utils/unique-id.ts";
+
+type Facets = Awaited<ReturnType<typeof listingFacets>>;
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The options of every group, from `listingFacets`. */
+  facets: Facets;
+  /** The line under the EMI chips saying how EMIs are worked out. */
+  emiNote?: string;
+  /** The id the sheet answers to, for the buttons that open it. */
+  id: string;
+}
+
+const { render = true, facets: f, emiNote, id } = Astro.props;
+
+type Op = "equal" | "greater-equal" | "less-equal";
+const control = (
+  kind: "checkbox" | "radio" | "range",
+  key: string,
+  label: string,
+  { op = "equal" as Op, field = key, type }: { op?: Op; field?: string; type?: "number" } = {},
+) =>
+  JSON.stringify({
+    kind,
+    key,
+    label,
+    fields: [field],
+    op,
+    match: "any",
+    ...(kind !== "range" ? { counts: true, empty: "disable" } : {}),
+    ...(type ? { type } : {}),
+  });
+
+const titleId = uid("lf-title");
+// Filter reads a range as `<key>-from` and `<key>-to`.
+const priceLower = ["price", "from"].join("-");
+const priceUpper = ["price", "to"].join("-");
+const lakh = (n: number) => `₹${formatNumber(Math.round(n / 1000) / 100)} L`;
+
+const FUEL_ICON: Record<string, string> = {
+  petrol: "gas-pump",
+  diesel: "drop",
+  cng: "cylinder",
+  electric: "lightning",
+  hybrid: "leaf",
+};
+const PRICE_PRESETS = [
+  { label: "Under ₹3 L", to: 300000 },
+  { label: "₹3 – 5 L", from: 300000, to: 500000 },
+  { label: "₹5 – 8 L", from: 500000, to: 800000 },
+  { label: "₹8 – 12 L", from: 800000, to: 1200000 },
+  { label: "Above ₹12 L", from: 1200000 },
+].filter((p) => (p.from ?? 0) < f.priceMax && (p.to ?? Infinity) > f.priceMin);
+
+const show = (list: unknown[]) => list.length > 0;
+
+// The groups, in the order buyers decide: money, brand, age, use, then detail.
+const groups = [
+  { id: "price", label: "Price range", icon: "currency-inr" },
+  { id: "brand", label: "Brand + Model", icon: "car" },
+  { id: "year", label: "Model year", icon: "calendar-blank" },
+  { id: "km", label: "Kms driven", icon: "gauge" },
+  { id: "fuel", label: "Fuel type", icon: "gas-pump" },
+  { id: "body", label: "Body type", icon: "car-profile" },
+  { id: "transmission", label: "Transmission", icon: "steering-wheel" },
+  { id: "picks", label: "Car category", icon: "sparkle", when: show(f.collections) },
+  { id: "emi", label: "Monthly EMI", icon: "calculator" },
+  { id: "owners", label: "Owner", icon: "user" },
+  { id: "colour", label: "Colour", icon: "palette", when: show(f.colour) },
+  { id: "seats", label: "Seats", icon: "armchair", when: show(f.seats) },
+  { id: "feature", label: "Features", icon: "list-checks", when: show(f.feature) },
+  { id: "safety", label: "Safety", icon: "shield-check", when: show(f.airbags) || show(f.score) },
+  { id: "engine", label: "Engine & mileage", icon: "engine", when: show(f.engine) || show(f.power) || show(f.mileage) },
+  { id: "rto", label: "RTO & registration", icon: "map-pin", when: show(f.rto) },
+  { id: "insurance", label: "Insurance", icon: "umbrella", when: show(f.insurance) },
+  { id: "more", label: "More specs", icon: "dots-three-circle", when: show(f.drivetrain) || show(f.emission) || show(f.wheels) || show(f.service) },
+  { id: "availability", label: "Availability", icon: "clock", when: show(f.status) || show(f.deal) },
+].filter((g) => g.when !== false);
+
+const openAtStart = new Set(["price", "brand", "year", "km", "fuel", "body", "transmission"]);
+---
+
+{
+  render && (
+    <dialog id={id} class="lf_panel" aria-labelledby={titleId} data-lf-panel>
+      <div class="lf_head">
+        <button type="button" class="lf_back" data-lf-close aria-label="Close filters">
+          <Icon name="arrow-left" weight="bold" />
+        </button>
+        <p id={titleId} class="lf_title">
+          Filters
+        </p>
+        <button type="button" class="lf_clear" data-lf-clear>
+          Clear all
+        </button>
+      </div>
+
+      <div class="lf_body">
+        <nav class="lf_rail" aria-label="Filter groups">
+          <ul role="list">
+            {groups.map((g, i) => (
+              <li>
+                <button
+                  type="button"
+                  class="lf_tab"
+                  data-lf-tab={g.id}
+                  aria-current={i === 0 ? "true" : undefined}
+                >
+                  <span class="lf_tab-label">{g.label}</span>
+                  <span class="lf_tab-count" data-lf-count={g.id} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="lf_groups">
+          {groups.map((g, i) => (
+            <section
+              class="lf_group"
+              data-lf-group={g.id}
+              data-open={openAtStart.has(g.id) ? "" : undefined}
+              data-active={i === 0 ? "" : undefined}
+              aria-labelledby={`${id}-${g.id}`}
+            >
+              <h3 class="lf_group-head">
+                <button
+                  type="button"
+                  id={`${id}-${g.id}`}
+                  class="lf_group-toggle"
+                  aria-expanded={openAtStart.has(g.id) ? "true" : "false"}
+                  data-lf-toggle
+                >
+                  <span>{g.label}</span>
+                  <span class="lf_group-count" data-lf-count={g.id} />
+                  <Icon name="caret-down" weight="bold" class="lf_group-caret" />
+                </button>
+              </h3>
+              <div class="lf_group-body">
+                {g.id === "price" && (
+                  <div
+                    class="lf_price"
+                    data-filter-control={control("range", "price", "Price", { type: "number" })}
+                    data-lf-price
+                    data-min={f.priceMin}
+                    data-max={f.priceMax}
+                  >
+                    <div class="lf_price-values" aria-hidden="true">
+                      <span data-lf-price-low>{lakh(f.priceMin)}</span>
+                      <span data-lf-price-high>{lakh(f.priceMax)}</span>
+                    </div>
+                    <div class="lf_slider">
+                      <span class="lf_slider-track" />
+                      <span class="lf_slider-fill" data-lf-fill />
+                      <input
+                        type="range"
+                        class="lf_thumb"
+                        min={f.priceMin}
+                        max={f.priceMax}
+                        step="25000"
+                        value={f.priceMin}
+                        aria-label="Lowest price"
+                        data-lf-low
+                      />
+                      <input
+                        type="range"
+                        class="lf_thumb"
+                        min={f.priceMin}
+                        max={f.priceMax}
+                        step="25000"
+                        value={f.priceMax}
+                        aria-label="Highest price"
+                        data-lf-high
+                      />
+                    </div>
+                    <div class="lf_price-ends" aria-hidden="true">
+                      <span>Minimum</span>
+                      <span>Maximum</span>
+                    </div>
+                    <input type="hidden" name={priceLower} data-lf-lower />
+                    <input type="hidden" name={priceUpper} data-lf-upper />
+                    <ul class="lf_chips" role="list" aria-label="Quick budgets">
+                      {PRICE_PRESETS.map((p) => (
+                        <li>
+                          <button
+                            type="button"
+                            class="lf_chip"
+                            data-lf-preset-from={p.from ?? ""}
+                            data-lf-preset-to={p.to ?? ""}
+                            aria-pressed="false"
+                          >
+                            {p.label}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {g.id === "brand" && (
+                  <div class="lf_brand" data-filter-control={control("checkbox", "brand", "Brand")}>
+                    {f.popularModels.length > 0 && (
+                      <div class="lf_popular">
+                        <p class="lf_sub">Popular models</p>
+                        <ul class="lf_chips" role="list">
+                          {f.popularModels.map((m) => (
+                            <li>
+                              <button
+                                type="button"
+                                class="lf_chip has-logo"
+                                data-lf-pick={`${m.make} ${m.model}`}
+                                aria-pressed="false"
+                              >
+                                <BrandLogo make={m.make} class="lf_chip-logo" />
+                                {m.model}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    <label class="lf_find">
+                      <span class="sr-only">Search a brand or model</span>
+                      <input type="search" placeholder="Search a brand or model" autocomplete="off" data-lf-find />
+                      <Icon name="magnifying-glass" weight="bold" />
+                    </label>
+                    <p class="lf_sub">All brands</p>
+                    <ul class="lf_brands" role="list">
+                      {f.brands.map((b) => (
+                        <li class="lf_make" data-lf-make={b.make}>
+                          <div class="lf_make-row">
+                            <label class="lf_opt is-check">
+                              <input type="checkbox" name="brand" value={b.make} data-lf-make-box />
+                              <span class="lf_box" aria-hidden="true" />
+                              <BrandLogo make={b.make} class="lf_make-logo" />
+                              <span class="lf_text">{b.make}</span>
+                              <span class="lf_count" data-filter-count>
+                                {b.total}
+                              </span>
+                            </label>
+                            <button
+                              type="button"
+                              class="lf_make-more"
+                              aria-expanded="false"
+                              aria-label={`${b.make} models`}
+                              data-lf-expand
+                            >
+                              <Icon name="caret-down" weight="bold" />
+                            </button>
+                          </div>
+                          <ul class="lf_models" role="list" hidden>
+                            {b.models.map((m) => (
+                              <li data-lf-model={m.model}>
+                                <label class="lf_opt is-check">
+                                  <input type="checkbox" name="brand" value={`${b.make} ${m.model}`} data-lf-model-box />
+                                  <span class="lf_box" aria-hidden="true" />
+                                  <span class="lf_text">{m.model}</span>
+                                  <span class="lf_count" data-filter-count>
+                                    {m.total}
+                                  </span>
+                                </label>
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      ))}
+                    </ul>
+                    <p class="lf_nothing" data-lf-nothing hidden>
+                      No brand or model by that name in stock.
+                    </p>
+                  </div>
+                )}
+
+                {g.id === "year" && (
+                  <ul class="lf_list" role="list" data-filter-control={control("radio", "year", "Year", { op: "greater-equal" })}>
+                    <li>
+                      <label class="lf_opt is-radio">
+                        <input type="radio" name="year" value="" checked />
+                        <span class="lf_box" aria-hidden="true" />
+                        <span class="lf_text">Any year</span>
+                      </label>
+                    </li>
+                    {f.yearSteps.map((y) => (
+                      <li>
+                        <label class="lf_opt is-radio">
+                          <input type="radio" name="year" value={y} />
+                          <span class="lf_box" aria-hidden="true" />
+                          <span class="lf_text">{y} & above</span>
+                          <span class="lf_count" data-filter-count />
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {g.id === "km" && (
+                  <ul class="lf_list" role="list" data-filter-control={control("radio", "km", "Km", { op: "less-equal", field: "kmNum" })}>
+                    <li>
+                      <label class="lf_opt is-radio">
+                        <input type="radio" name="km" value="" checked />
+                        <span class="lf_box" aria-hidden="true" />
+                        <span class="lf_text">Any km</span>
+                      </label>
+                    </li>
+                    {f.kmSteps.map((k) => (
+                      <li>
+                        <label class="lf_opt is-radio">
+                          <input type="radio" name="km" value={k} />
+                          <span class="lf_box" aria-hidden="true" />
+                          <span class="lf_text">{formatNumber(k)} km or less</span>
+                          <span class="lf_count" data-filter-count />
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {g.id === "fuel" && (
+                  <ul class="lf_tiles" role="list" data-filter-control={control("checkbox", "fuel", "Fuel")}>
+                    {f.fuel.map((o) => (
+                      <li>
+                        <label class="lf_tile">
+                          <input type="checkbox" name="fuel" value={o.value} />
+                          <Icon name={FUEL_ICON[o.value] ?? "gas-pump"} weight="duotone" class="lf_tile-icon" />
+                          <span class="lf_text">{FUEL_LABEL[o.value] ?? o.label}</span>
+                          <span class="lf_count" data-filter-count />
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {g.id === "body" && (
+                  <ul class="lf_tiles is-body" role="list" data-filter-control={control("checkbox", "body", "Body")}>
+                    {f.body.map((o) => (
+                      <li>
+                        <label class="lf_tile">
+                          <input type="checkbox" name="body" value={o.value} />
+                          <span class="lf_tile-art">
+                            <SectionBodyIcon type={o.value} />
+                          </span>
+                          <span class="lf_text">{o.label}</span>
+                          <span class="lf_count" data-filter-count />
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {g.id === "transmission" && (
+                  <ul class="lf_list" role="list" data-filter-control={control("checkbox", "transmission", "Transmission")}>
+                    {f.transmission.map((o) => (
+                      <li>
+                        <label class="lf_opt is-check">
+                          <input type="checkbox" name="transmission" value={o.value} />
+                          <span class="lf_box" aria-hidden="true" />
+                          <span class="lf_text">{TRANSMISSION_LABEL[o.value] ?? o.label}</span>
+                          <span class="lf_count" data-filter-count />
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {g.id === "picks" && (
+                  <ul class="lf_list" role="list" data-filter-control={control("checkbox", "tag", "Category")}>
+                    {f.collections.map((o) => (
+                      <li>
+                        <label class="lf_opt is-check">
+                          <input type="checkbox" name="tag" value={o.value} />
+                          <span class="lf_box" aria-hidden="true" />
+                          <Icon name={o.icon} weight="bold" class="lf_opt-icon" />
+                          <span class="lf_text">{o.label}</span>
+                          <span class="lf_count" data-filter-count />
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {g.id === "emi" && (
+                  <div>
+                    <ul class="lf_chips" role="list" data-filter-control={control("checkbox", "emi", "EMI")}>
+                      {f.emi.map((o) => (
+                        <li>
+                          <label class="lf_chip">
+                            <input type="checkbox" name="emi" value={o.value} />
+                            <span class="lf_text">{o.label}</span>
+                            <span class="lf_count" data-filter-count />
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                    {emiNote && <p class="lf_note">{emiNote}</p>}
+                  </div>
+                )}
+
+                {g.id === "owners" && (
+                  <ul class="lf_list" role="list" data-filter-control={control("checkbox", "owners", "Owner")}>
+                    {f.owners.map((o) => (
+                      <li>
+                        <label class="lf_opt is-check">
+                          <input type="checkbox" name="owners" value={o.value} />
+                          <span class="lf_box" aria-hidden="true" />
+                          <span class="lf_text">{o.label}</span>
+                          <span class="lf_count" data-filter-count />
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {g.id === "colour" && (
+                  <ul class="lf_swatches" role="list" data-filter-control={control("checkbox", "colour", "Colour")}>
+                    {f.colour.map((o) => (
+                      <li>
+                        <label class="lf_swatch" style={`--_swatch: ${o.swatch}`}>
+                          <input type="checkbox" name="colour" value={o.value} />
+                          <span class="lf_swatch-dot" aria-hidden="true">
+                            <Icon name="check" weight="bold" />
+                          </span>
+                          <span class="lf_text">{o.label}</span>
+                          <span class="lf_count" data-filter-count />
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {g.id === "seats" && (
+                  <ul class="lf_chips" role="list" data-filter-control={control("checkbox", "seats", "Seats")}>
+                    {f.seats.map((o) => (
+                      <li>
+                        <label class="lf_chip">
+                          <input type="checkbox" name="seats" value={o.value} />
+                          <span class="lf_text">{o.label}</span>
+                          <span class="lf_count" data-filter-count />
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {g.id === "feature" && (
+                  <div class="lf_features">
+                    <label class="lf_find">
+                      <span class="sr-only">Search features</span>
+                      <input type="search" placeholder="Search features" autocomplete="off" data-lf-find-feature />
+                      <Icon name="magnifying-glass" weight="bold" />
+                    </label>
+                    <ul class="lf_list" role="list" data-filter-control={control("checkbox", "feature", "Feature")}>
+                      {f.feature.map((o) => (
+                        <li data-lf-feature={o.label.toLowerCase()}>
+                          <label class="lf_opt is-check">
+                            <input type="checkbox" name="feature" value={o.value} />
+                            <span class="lf_box" aria-hidden="true" />
+                            <span class="lf_text">{o.label}</span>
+                            <span class="lf_count" data-filter-count />
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {g.id === "safety" && (
+                  <div class="lf_stack">
+                    {show(f.airbags) && (
+                      <div>
+                        <p class="lf_sub">Airbags</p>
+                        <ul class="lf_chips" role="list" data-filter-control={control("checkbox", "airbags", "Airbags")}>
+                          {f.airbags.map((o) => (
+                            <li>
+                              <label class="lf_chip">
+                                <input type="checkbox" name="airbags" value={o.value} />
+                                <span class="lf_text">{o.label}</span>
+                                <span class="lf_count" data-filter-count />
+                              </label>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {show(f.score) && (
+                      <div>
+                        <p class="lf_sub">Ground Zero Checked score</p>
+                        <ul class="lf_list" role="list" data-filter-control={control("radio", "score", "Score")}>
+                          <li>
+                            <label class="lf_opt is-radio">
+                              <input type="radio" name="score" value="" checked />
+                              <span class="lf_box" aria-hidden="true" />
+                              <span class="lf_text">Any score</span>
+                            </label>
+                          </li>
+                          {f.score.map((o) => (
+                            <li>
+                              <label class="lf_opt is-radio">
+                                <input type="radio" name="score" value={o.value} />
+                                <span class="lf_box" aria-hidden="true" />
+                                <span class="lf_text">{o.label}</span>
+                                <span class="lf_count" data-filter-count />
+                              </label>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {g.id === "engine" && (
+                  <div class="lf_stack">
+                    {[
+                      { key: "engine", label: "Engine", sub: "Engine size", list: f.engine },
+                      { key: "power", label: "Power", sub: "Power", list: f.power },
+                      { key: "mileage", label: "Mileage", sub: "Mileage (ARAI)", list: f.mileage },
+                    ]
+                      .filter((x) => show(x.list))
+                      .map((x) => (
+                        <div>
+                          <p class="lf_sub">{x.sub}</p>
+                          <ul class="lf_chips" role="list" data-filter-control={control("checkbox", x.key, x.label)}>
+                            {x.list.map((o) => (
+                              <li>
+                                <label class="lf_chip">
+                                  <input type="checkbox" name={x.key} value={o.value} />
+                                  <span class="lf_text">{o.label}</span>
+                                  <span class="lf_count" data-filter-count />
+                                </label>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                  </div>
+                )}
+
+                {g.id === "rto" && (
+                  <div class="lf_stack">
+                    {show(f.registration) && (
+                      <ul class="lf_chips" role="list" data-filter-control={control("checkbox", "registration", "Registration")}>
+                        {f.registration.map((o) => (
+                          <li>
+                            <label class="lf_chip">
+                              <input type="checkbox" name="registration" value={o.value} />
+                              <span class="lf_text">{o.label}</span>
+                              <span class="lf_count" data-filter-count />
+                            </label>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <div>
+                      <p class="lf_sub">RTO</p>
+                      <ul class="lf_list" role="list" data-filter-control={control("checkbox", "rto", "RTO")}>
+                        {f.rto.map((o) => (
+                          <li>
+                            <label class="lf_opt is-check">
+                              <input type="checkbox" name="rto" value={o.value} />
+                              <span class="lf_box" aria-hidden="true" />
+                              <span class="lf_text">{o.label}</span>
+                              <span class="lf_count" data-filter-count />
+                            </label>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+
+                {g.id === "insurance" && (
+                  <ul class="lf_list" role="list" data-filter-control={control("checkbox", "insurance", "Insurance")}>
+                    {f.insurance.map((o) => (
+                      <li>
+                        <label class="lf_opt is-check">
+                          <input type="checkbox" name="insurance" value={o.value} />
+                          <span class="lf_box" aria-hidden="true" />
+                          <span class="lf_text">{o.label}</span>
+                          <span class="lf_count" data-filter-count />
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {g.id === "more" && (
+                  <div class="lf_stack">
+                    {[
+                      { key: "drivetrain", label: "Drive", sub: "Drivetrain", list: f.drivetrain },
+                      { key: "emission", label: "Emission", sub: "Emission norm", list: f.emission },
+                      { key: "wheels", label: "Wheels", sub: "Wheels", list: f.wheels },
+                      { key: "service", label: "Service", sub: "Service history", list: f.service },
+                    ]
+                      .filter((x) => show(x.list))
+                      .map((x) => (
+                        <div>
+                          <p class="lf_sub">{x.sub}</p>
+                          <ul class="lf_chips" role="list" data-filter-control={control("checkbox", x.key, x.label)}>
+                            {x.list.map((o) => (
+                              <li>
+                                <label class="lf_chip">
+                                  <input type="checkbox" name={x.key} value={o.value} />
+                                  <span class="lf_text">{o.label}</span>
+                                  <span class="lf_count" data-filter-count />
+                                </label>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                  </div>
+                )}
+
+                {g.id === "availability" && (
+                  <div class="lf_stack">
+                    {[
+                      { key: "status", label: "Status", list: f.status },
+                      { key: "deal", label: "Deal", list: f.deal },
+                    ]
+                      .filter((x) => show(x.list))
+                      .map((x) => (
+                        <ul class="lf_list" role="list" data-filter-control={control("checkbox", x.key, x.label)}>
+                          {x.list.map((o) => (
+                            <li>
+                              <label class="lf_opt is-check">
+                                <input type="checkbox" name={x.key} value={o.value} />
+                                <span class="lf_box" aria-hidden="true" />
+                                <span class="lf_text">{o.label}</span>
+                                <span class="lf_count" data-filter-count />
+                              </label>
+                            </li>
+                          ))}
+                        </ul>
+                      ))}
+                  </div>
+                )}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+
+      <div class="lf_foot">
+        <p class="lf_total">
+          <strong data-lf-total />
+          <span>cars</span>
+        </p>
+        <button type="button" class="lf_apply" data-lf-close>
+          <span data-lf-apply>Show results</span>
+        </button>
+      </div>
+    </dialog>
+  )
+}
+
+<style is:global>
+  @layer components {
+    /* ---------- The panel: sidebar on desktop, sheet on phones ---------- */
+    .lf_panel {
+      --_pad: var(--space-4);
+      --_accent: var(--brand-600);
+      --_accent-soft: var(--accent-soft-background);
+      display: none;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      color: var(--text);
+      background-color: var(--surface);
+
+      &[open] {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
+      }
+
+      &::backdrop {
+        background-color: var(--overlay-background);
+      }
+    }
+
+    @media (width >= 62rem) {
+      .lf_panel,
+      .lf_panel[open] {
+        position: sticky;
+        inset: auto;
+        top: calc(var(--nav-height) + var(--space-4));
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        max-height: calc(100dvh - var(--nav-height) - var(--space-6));
+        overflow: hidden;
+        border: var(--border-width) solid var(--border);
+        border-radius: var(--radius-main);
+      }
+    }
+
+    .lf_head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--_pad);
+      border-bottom: var(--border-width) solid var(--border);
+    }
+
+    .lf_title {
+      flex: 1;
+      margin: 0;
+      font-size: var(--text-large);
+      font-weight: var(--primary-bold);
+      line-height: 1.2;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+
+    .lf_back {
+      display: inline-grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-inline-start: -0.5rem;
+      border: 0;
+      border-radius: var(--radius-round);
+      background: none;
+      color: inherit;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .lf_clear {
+      padding: 0.5em 0;
+      border: 0;
+      background: none;
+      color: var(--danger-text);
+      font: inherit;
+      font-size: var(--text-small);
+      font-weight: var(--primary-bold);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .lf_body {
+      display: grid;
+      grid-template-columns: 8.25rem minmax(0, 1fr);
+      flex: 1;
+      min-height: 0;
+    }
+
+    .lf_rail {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-inline-end: var(--border-width) solid var(--border);
+      background-color: var(--background);
+
+      & ul {
+        margin: 0;
+        padding: 0;
+      }
+    }
+
+    .lf_tab {
+      position: relative;
+      display: grid;
+      gap: 0.2rem;
+      width: 100%;
+      padding: var(--space-3) var(--space-3);
+      border: 0;
+      border-bottom: var(--border-width) solid var(--border);
+      background: none;
+      color: var(--text-2);
+      font: inherit;
+      font-size: var(--text-small);
+      line-height: 1.3;
+      text-align: start;
+      cursor: pointer;
+
+      &[aria-current="true"] {
+        background-color: var(--surface);
+        color: var(--text);
+        font-weight: var(--primary-semibold);
+
+        &::before {
+          content: "";
+          position: absolute;
+          inset-block: 0;
+          inset-inline-start: 0;
+          width: 0.2rem;
+          background-color: var(--_accent);
+        }
+      }
+    }
+
+    .lf_tab-count,
+    .lf_group-count {
+      color: var(--positive-text);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    .lf_groups {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: var(--space-2) var(--_pad) var(--space-6);
+    }
+
+    /* Phones: one group at a time, its own heading hidden (the rail names it). */
+    @media (width < 62rem) {
+      .lf_group:not([data-active]) {
+        display: none;
+      }
+
+      .lf_group-head {
+        display: none;
+      }
+
+      .lf_group-body {
+        padding-block: var(--space-3);
+      }
+    }
+
+    @media (width >= 62rem) {
+      .lf_head {
+        padding-block: var(--space-4);
+      }
+
+      .lf_back,
+      .lf_rail,
+      .lf_foot {
+        display: none;
+      }
+
+      .lf_title {
+        font-size: var(--text-main);
+      }
+
+      .lf_body {
+        display: block;
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+
+      .lf_groups {
+        overflow: visible;
+        padding: 0;
+      }
+
+      .lf_group {
+        border-bottom: var(--border-width) solid var(--border);
+
+        &:last-child {
+          border-bottom: 0;
+        }
+
+        &:not([data-open]) .lf_group-body {
+          display: none;
+        }
+      }
+
+      .lf_group-body {
+        padding: 0 var(--_pad) var(--space-5);
+      }
+    }
+
+    .lf_group-head {
+      margin: 0;
+      font: inherit;
+    }
+
+    .lf_group-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      width: 100%;
+      padding: var(--space-4) var(--_pad);
+      border: 0;
+      background: none;
+      color: var(--text);
+      font: inherit;
+      font-size: var(--text-small);
+      font-weight: var(--primary-bold);
+      text-align: start;
+      cursor: pointer;
+
+      & > span:first-child {
+        flex: 1;
+      }
+    }
+
+    .lf_group-caret {
+      color: var(--text-2);
+      transition: rotate var(--hover-duration) var(--hover-ease);
+
+      [data-open] > .lf_group-head & {
+        rotate: 180deg;
+      }
+    }
+
+    .lf_sub {
+      margin: var(--space-3) 0 var(--space-2);
+      color: var(--text-2);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      letter-spacing: 0.02em;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    .lf_note {
+      margin: var(--space-3) 0 0;
+      color: var(--text-2);
+      font-size: var(--text-xsmall);
+      line-height: 1.45;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+
+    .lf_stack {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .lf_nothing {
+      margin: var(--space-3) 0 0;
+      color: var(--text-2);
+      font-size: var(--text-small);
+
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+
+    /* ---------- Rows: checkbox and radio ---------- */
+    .lf_list,
+    .lf_brands,
+    .lf_models {
+      display: grid;
+      margin: 0;
+      padding: 0;
+    }
+
+    .lf_opt {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 2.75rem;
+      font-size: var(--text-small);
+      line-height: 1.3;
+      cursor: pointer;
+
+      & input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      &:has(:disabled) {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      &:has(:focus-visible) .lf_box {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0.15rem;
+      }
+    }
+
+    .lf_text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lf_count {
+      color: var(--text-2);
+      font-size: var(--text-xsmall);
+      font-variant-numeric: tabular-nums;
+
+      &:empty {
+        display: none;
+      }
+
+      &::before {
+        content: "(";
+      }
+
+      &::after {
+        content: ")";
+      }
+    }
+
+    .lf_box {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 1.15rem;
+      height: 1.15rem;
+      border: 0.1rem solid var(--border-strong);
+      border-radius: 0.3rem;
+      background-color: var(--surface);
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease);
+
+      .is-radio & {
+        border-radius: var(--radius-round);
+      }
+
+      .is-check :checked ~ & {
+        border-color: var(--_accent);
+        background-color: var(--_accent);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-size: 80%;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      .is-check :indeterminate ~ & {
+        border-color: var(--_accent);
+        background-color: var(--_accent);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-size: 80%;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      .is-radio :checked ~ & {
+        border-color: var(--_accent);
+        box-shadow: inset 0 0 0 0.22rem var(--surface);
+        background-color: var(--_accent);
+      }
+    }
+
+    .lf_opt-icon {
+      color: var(--text-2);
+    }
+
+    /* ---------- Brands with logos, and their models ---------- */
+    .lf_brand {
+      display: grid;
+    }
+
+    .lf_popular {
+      margin-bottom: var(--space-4);
+    }
+
+    .lf_make {
+      border-bottom: var(--border-width) solid var(--border);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    .lf_make-row {
+      display: flex;
+      align-items: center;
+
+      & .lf_opt {
+        flex: 1;
+        min-height: 3rem;
+      }
+    }
+
+    .lf_make-logo {
+      --_size: 1.6rem;
+    }
+
+    .lf_make-more {
+      display: inline-grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      margin-inline-end: -0.5rem;
+      border: 0;
+      border-radius: var(--radius-round);
+      background: none;
+      color: var(--text-2);
+      cursor: pointer;
+
+      & .icon {
+        transition: rotate var(--hover-duration) var(--hover-ease);
+      }
+
+      &[aria-expanded="true"] .icon {
+        rotate: 180deg;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--background);
+          color: var(--text);
+        }
+      }
+    }
+
+    .lf_models {
+      padding: 0 0 var(--space-2) 2.6rem;
+
+      & .lf_opt {
+        min-height: 2.4rem;
+      }
+    }
+
+    /* ---------- Find boxes ---------- */
+    .lf_find {
+      position: relative;
+      display: block;
+      margin-bottom: var(--space-3);
+
+      & input {
+        box-sizing: border-box;
+        width: 100%;
+        height: 2.75rem;
+        padding: 0 2.5rem 0 var(--space-3);
+        border: var(--border-width) solid var(--border-strong);
+        border-radius: var(--radius-small);
+        background-color: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-size: var(--text-small);
+
+        &:focus-visible {
+          outline: var(--focus-width) solid var(--text);
+          outline-offset: 0;
+        }
+
+        &::-webkit-search-cancel-button {
+          display: none;
+        }
+      }
+
+      & .icon {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: var(--space-3);
+        margin-block: auto;
+        color: var(--text-2);
+        pointer-events: none;
+      }
+    }
+
+    /* ---------- Chips ---------- */
+    .lf_chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .lf_chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 2.25rem;
+      padding: 0 0.85rem;
+      border: var(--border-width) solid var(--border-strong);
+      border-radius: var(--radius-round);
+      background-color: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: var(--text-small);
+      line-height: 1.2;
+      cursor: pointer;
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease);
+
+      & input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      & .lf_text {
+        flex: none;
+      }
+
+      &.has-logo {
+        padding-inline-start: 0.5rem;
+      }
+
+      &:has(:checked),
+      &[aria-pressed="true"] {
+        border-color: var(--_accent);
+        background-color: var(--_accent-soft);
+        color: var(--accent-soft-text);
+        font-weight: var(--primary-semibold);
+      }
+
+      &:has(:disabled) {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      &:has(:focus-visible),
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0.15rem;
+      }
+
+      @media (hover: hover) {
+        &:hover:not(:has(:disabled)) {
+          border-color: var(--text);
+        }
+      }
+    }
+
+    .lf_chip-logo {
+      --_size: 1.25rem;
+    }
+
+    /* ---------- Tiles: fuel and body ---------- */
+    .lf_tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+
+      &.is-body {
+        grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+      }
+    }
+
+    .lf_tile {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 0.3rem;
+      min-height: 5rem;
+      padding: var(--space-3) var(--space-2);
+      border: var(--border-width) solid var(--border-strong);
+      border-radius: var(--radius-small);
+      background-color: var(--surface);
+      font-size: var(--text-small);
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease);
+
+      & input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      & .lf_text {
+        flex: none;
+      }
+
+      & .lf_count {
+        position: absolute;
+        top: 0.35rem;
+        right: 0.5rem;
+      }
+
+      &:has(:checked) {
+        border-color: var(--_accent);
+        background-color: var(--_accent-soft);
+        color: var(--accent-soft-text);
+        font-weight: var(--primary-semibold);
+      }
+
+      &:has(:disabled) {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      &:has(:focus-visible) {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0.15rem;
+      }
+
+      @media (hover: hover) {
+        &:hover:not(:has(:disabled)) {
+          border-color: var(--text);
+        }
+      }
+    }
+
+    .lf_tile-icon {
+      font-size: 1.6rem;
+    }
+
+    .lf_tile-art {
+      display: block;
+      width: 4.5rem;
+
+      & .body-icon_wrap {
+        color: currentColor;
+      }
+    }
+
+    /* ---------- Colour swatches ---------- */
+    .lf_swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
+      gap: var(--space-3) 0.25rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .lf_swatch {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: 0.3rem;
+      font-size: var(--text-xsmall);
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+
+      & input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      & .lf_text {
+        flex: none;
+      }
+
+      &:has(:disabled) {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    }
+
+    .lf_swatch-dot {
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-round);
+      background: var(--_swatch);
+      box-shadow:
+        inset 0 0 0 var(--border-width) var(--border-strong),
+        0 0 0 0.2rem var(--surface);
+      color: transparent;
+      font-size: 1rem;
+
+      .lf_swatch:has(:checked) & {
+        color: white;
+        box-shadow:
+          inset 0 0 0 var(--border-width) var(--border-strong),
+          0 0 0 0.15rem var(--surface),
+          0 0 0 0.3rem var(--_accent);
+        filter: drop-shadow(0 0 0.05rem black);
+      }
+
+      .lf_swatch:has(:focus-visible) & {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0.35rem;
+      }
+    }
+
+    /* ---------- Price slider ---------- */
+    .lf_price {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .lf_price-values,
+    .lf_price-ends {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .lf_price-values {
+      font-weight: var(--primary-bold);
+      font-variant-numeric: tabular-nums;
+      color: var(--positive-text);
+    }
+
+    .lf_price-ends {
+      color: var(--text-2);
+      font-size: var(--text-xsmall);
+      margin-bottom: var(--space-3);
+    }
+
+    .lf_slider {
+      position: relative;
+      height: 1.75rem;
+    }
+
+    .lf_slider-track,
+    .lf_slider-fill {
+      position: absolute;
+      top: 50%;
+      height: 0.25rem;
+      translate: 0 -50%;
+      border-radius: var(--radius-round);
+    }
+
+    .lf_slider-track {
+      inset-inline: 0;
+      background-color: var(--border);
+    }
+
+    .lf_slider-fill {
+      left: var(--_from, 0%);
+      right: var(--_to, 0%);
+      background-color: var(--_accent);
+    }
+
+    .lf_thumb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: none;
+      pointer-events: none;
+      appearance: none;
+
+      &::-webkit-slider-thumb {
+        appearance: none;
+        width: 1.35rem;
+        height: 1.35rem;
+        border: 0.2rem solid var(--surface);
+        border-radius: var(--radius-round);
+        background-color: var(--_accent);
+        box-shadow: 0 0.1rem 0.4rem var(--shadow-color);
+        pointer-events: auto;
+        cursor: grab;
+      }
+
+      &::-moz-range-thumb {
+        width: 1.35rem;
+        height: 1.35rem;
+        border: 0.2rem solid var(--surface);
+        border-radius: var(--radius-round);
+        background-color: var(--_accent);
+        box-shadow: 0 0.1rem 0.4rem var(--shadow-color);
+        pointer-events: auto;
+        cursor: grab;
+      }
+
+      &::-webkit-slider-runnable-track {
+        background: none;
+      }
+
+      &:focus-visible::-webkit-slider-thumb {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0.1rem;
+      }
+
+      &:focus-visible::-moz-range-thumb {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0.1rem;
+      }
+    }
+
+    /* ---------- Sheet foot (phones) ---------- */
+    .lf_foot {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-3) var(--_pad) calc(var(--space-3) + env(safe-area-inset-bottom));
+      border-top: var(--border-width) solid var(--border);
+      box-shadow: 0 -0.5rem 1.5rem -1rem var(--shadow-color);
+    }
+
+    .lf_total {
+      display: grid;
+      margin: 0;
+      line-height: 1.15;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+
+      & strong {
+        font-size: var(--text-large);
+        font-variant-numeric: tabular-nums;
+      }
+
+      & span {
+        color: var(--text-2);
+        font-size: var(--text-small);
+      }
+    }
+
+    .lf_apply {
+      flex: 1;
+      min-height: 3.25rem;
+      border: 0;
+      border-radius: var(--radius-small);
+      background-color: var(--button-background);
+      color: var(--button-text);
+      font: inherit;
+      font-weight: var(--primary-bold);
+      text-align: center;
+      cursor: pointer;
+    }
+  }
+</style>

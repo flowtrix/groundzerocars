@@ -1,0 +1,86 @@
+---
+/**
+ * The test-drive request for one car, on the site's one lead form
+ * (LeadForm): name, +91 mobile, when suits them and, where we offer it, a
+ * home test drive switch. Sending opens WhatsApp with the car's name, stock
+ * ID and price in the first line, then shows the same "one last tap" panel
+ * as every other form. The card's id, `test-drive`, is what "Book a test
+ * drive" links to.
+ */
+import LeadForm from "@/components/content/LeadForm.astro";
+import LeadFormPhone from "@/components/content/LeadFormPhone.astro";
+import LeadFormChips from "@/components/content/LeadFormChips.astro";
+import Fieldset from "@/components/form/Fieldset.astro";
+import Input from "@/components/form/Input.astro";
+import Choice from "@/components/form/Choice.astro";
+import { getSettings, type Car } from "@/utils/content.ts";
+import { formatLakh } from "@/utils/inr.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The car asked about. */
+  car: Car;
+  /** The card's id, which "Book a test drive" links to. */
+  id?: string;
+}
+
+const { render = true, car, id = "test-drive" } = Astro.props;
+const d = car.data;
+const settings = await getSettings();
+const area = settings.homeTestDriveArea;
+const times = [
+  { value: "asap", label: "As soon as possible" },
+  { value: "today", label: "Today evening" },
+  { value: "tomorrow", label: "Tomorrow" },
+  { value: "weekend", label: "This weekend" },
+];
+const reply = (settings.responseTime ?? "usually within minutes").replace(/^usually replies /i, "usually ").replace(/\.$/, "");
+---
+
+<LeadForm
+  render={render}
+  id={id}
+  name="test-drive"
+  heading="Book a test drive"
+  text={area
+    ? `Free and no obligation. We can bring the car to your home in ${area}.`
+    : "Free and no obligation. Pick a time; we confirm on WhatsApp."}
+  intro={`I'd like a test drive of the ${d.title} (${d.stockId}), ${formatLakh(d.price)}.`}
+  submitLabel="Request test drive"
+  nextSteps={[
+    "Tap send in WhatsApp. The car and your details are already typed in.",
+    `We confirm your slot on WhatsApp, ${reply}.`,
+    "Bring your driving licence. We bring the car and its papers.",
+  ]}
+>
+  <Fieldset legend="Your details" legendStyle="hidden" variant="columns">
+    <Input
+      label="Your name"
+      name="name"
+      autocomplete="name"
+      autocapitalize="words"
+      placeholder="e.g. Rahul Bora"
+      minlength={2}
+      required
+      error="Please tell us your name."
+      data-lead-label="Name"
+    />
+    <LeadFormPhone hint="We confirm the slot on WhatsApp, or call this number." />
+  </Fieldset>
+  <LeadFormChips legend="When suits you?" name="time" options={times} value="asap" />
+  {
+    area && (
+      <Choice
+        variant="toggle"
+        name="home-test-drive"
+        value="yes"
+        label="Bring the car to my home"
+        checked={d.homeTestDrive !== false}
+        data-lead-label="Home test drive"
+        data-lead-value="Yes, at my home"
+      />
+    )
+  }
+</LeadForm>
+

@@ -1,0 +1,118 @@
+---
+/**
+ * Renders page sections from the CMS. Each section entry names a block in
+ * `component`; this registry maps that id to its component and hands it the
+ * entry, its items, `variant` and `theme`. Ids with no block render nothing.
+ *
+ *   <SectionRenderer page="home" />          every enabled section, in order
+ *   <SectionRenderer section="home-faq" />   one section, by id or entry
+ */
+import SectionHero from "@/components/content/SectionHero.astro";
+import SectionTrustStrip from "@/components/content/SectionTrustStrip.astro";
+import SectionBudgetBrowser from "@/components/content/SectionBudgetBrowser.astro";
+import SectionBodyTypes from "@/components/content/SectionBodyTypes.astro";
+import SectionFeaturedCars from "@/components/content/SectionFeaturedCars.astro";
+import SectionWhyUs from "@/components/content/SectionWhyUs.astro";
+import SectionPartnerOffer from "@/components/content/SectionPartnerOffer.astro";
+import SectionSteps from "@/components/content/SectionSteps.astro";
+import SectionSoldStrip from "@/components/content/SectionSoldStrip.astro";
+import SectionTestimonials from "@/components/content/SectionTestimonials.astro";
+import SectionFounder from "@/components/content/SectionFounder.astro";
+import SectionSellCta from "@/components/content/SectionSellCta.astro";
+import SectionFaq from "@/components/content/SectionFaq.astro";
+import SectionStats from "@/components/content/SectionStats.astro";
+import SectionCtaBanner from "@/components/content/SectionCtaBanner.astro";
+import {
+  getSections,
+  getSection,
+  getSectionItems,
+  type Section,
+  type SectionItem,
+} from "@/utils/content.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** Renders every enabled section of this page, in order. */
+  page?: Section["data"]["page"];
+  /** Renders this one section: its entry, or its id. */
+  section?: Section | string;
+  /** Leaves out sections with these component ids. */
+  exclude?: Section["data"]["component"][];
+}
+
+const { render = true, page, section, exclude = [] } = Astro.props;
+
+type BlockProps = {
+  section: Section;
+  items: SectionItem[];
+  variant?: string;
+  theme: NonNullable<Section["data"]["theme"]>;
+  paddingTop?: "small" | "medium";
+  paddingBottom?: "small" | "medium";
+};
+
+// component id → block. A block that lists its section's items gets them.
+const REGISTRY = {
+  hero: SectionHero,
+  "trust-strip": SectionTrustStrip,
+  "budget-browser": SectionBudgetBrowser,
+  "body-type-browser": SectionBodyTypes,
+  "featured-cars": SectionFeaturedCars,
+  "why-us": SectionWhyUs,
+  "partner-offer": SectionPartnerOffer,
+  "how-it-works": SectionSteps,
+  "sold-strip": SectionSoldStrip,
+  testimonials: SectionTestimonials,
+  founder: SectionFounder,
+  "sell-cta": SectionSellCta,
+  faq: SectionFaq,
+  stats: SectionStats,
+  "cta-banner": SectionCtaBanner,
+} as const;
+const WITH_ITEMS = new Set(["trust-strip", "why-us", "how-it-works", "stats"]);
+const PANELS = new Set(["sell-cta", "cta-banner"]);
+
+let entries: Section[] = [];
+if (render && section) {
+  const one = typeof section === "string" ? await getSection(section) : section;
+  if (one && one.data.enabled !== false) entries = [one];
+} else if (render && page) {
+  entries = await getSections(page);
+}
+entries = entries.filter((e) => !exclude.includes(e.data.component));
+
+const blocks = await Promise.all(
+  entries.map(async (entry) => {
+    const id = entry.data.component;
+    // Every block takes this shape; one with no items ignores them.
+    const Block = REGISTRY[id as keyof typeof REGISTRY] as unknown as ((props: BlockProps) => unknown) | undefined;
+    if (!Block) return undefined;
+    const items = WITH_ITEMS.has(id) ? await getSectionItems(entry.id) : [];
+    const theme = entry.data.theme ?? "inherit";
+    // A section on the page's own background sits closer to its neighbours;
+    // a full-width themed band keeps the full padding. Panel blocks carry
+    // their theme on the panel, not the band.
+    const banded = theme !== "inherit" && !PANELS.has(id);
+    const space: "small" | "medium" = banded ? "medium" : "small";
+    return { entry, Block, items, theme, space };
+  }),
+);
+---
+
+{
+  blocks.map(
+    (b) =>
+      b && (
+        <b.Block
+          section={b.entry}
+          items={b.items}
+          variant={b.entry.data.variant}
+          theme={b.theme}
+          {...(b.entry.data.component === "hero" || b.entry.data.component === "trust-strip"
+            ? {}
+            : { paddingTop: b.space, paddingBottom: b.space })}
+        />
+      ),
+  )
+}

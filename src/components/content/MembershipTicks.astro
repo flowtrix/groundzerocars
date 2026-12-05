@@ -1,0 +1,76 @@
+---
+/**
+ * A short run of reassurances, each with a tick: "Free to join", "Confirmed
+ * in writing". Two columns on phones, one line from 48rem.
+ */
+import Icon from "@/components/media/Icon.astro";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The points, in order. */
+  items: string[];
+  /** A name for the list, read by screen readers. */
+  label?: string;
+  /** Spreads the points across the full width from 48rem. */
+  spread?: boolean;
+}
+
+const { render = true, items, label = "What you get", spread = false } = Astro.props;
+---
+
+{
+  render && items.length > 0 && (
+    <ul class:list={["member-ticks_wrap", spread && "spread"]} aria-label={label}>
+      {items.map((item) => (
+        <li class="member-ticks_item">
+          <Icon name="check-circle" weight="fill" class="member-ticks_icon" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .member-ticks_wrap {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3) var(--space-4);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 48rem) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3) var(--space-6);
+      }
+
+      &.spread {
+        @media (width >= 48rem) {
+          justify-content: space-between;
+        }
+      }
+    }
+
+    .member-ticks_item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5em;
+      margin: 0;
+      font-size: var(--text-small);
+      font-weight: var(--primary-medium);
+      line-height: 1.35;
+    }
+
+    .member-ticks_icon {
+      flex: none;
+      margin-top: 0.05em;
+      color: var(--heading-accent);
+      font-size: 1.15em;
+    }
+  }
+</style>

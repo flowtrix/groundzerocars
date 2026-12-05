@@ -1,0 +1,115 @@
+---
+/**
+ * A list that swipes sideways on phones (scroll snap, running edge to edge)
+ * and settles into a grid on larger screens. Each item is drawn by the
+ * default slot, called as a function with the item and its index.
+ */
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The items to draw. */
+  items: unknown[];
+  /** What screen readers call the list. */
+  label?: string;
+  /** Columns from 48rem; `0` keeps it swiping. @min 0 @max 6 @int */
+  medium?: number;
+  /** Columns from 62rem. @min 1 @max 6 @int */
+  large?: number;
+  /** How much of a phone screen one item takes. */
+  itemWidth?: "wide" | "medium" | "narrow";
+}
+
+const { render = true, items, label, medium = 2, large = 3, itemWidth = "wide" } = Astro.props;
+
+const drawn = render
+  ? await Promise.all(items.map((item, i) => Astro.slots.render("default", [item, i])))
+  : [];
+---
+
+{
+  render && drawn.length > 0 && (
+    <ul
+      class:list={["rail_wrap", itemWidth, medium === 0 && "swipe-medium"]}
+      style={`--_cols-md: ${medium || large}; --_cols-lg: ${large}`}
+      aria-label={label}
+    >
+      {drawn.map((html) => (
+        <li class="rail_item" set:html={html} />
+      ))}
+    </ul>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .rail_wrap {
+      --_item: 82%;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: var(--_item);
+      gap: var(--space-3);
+      width: calc(100% + var(--site-margin) * 2);
+      margin: 0 calc(var(--site-margin) * -1);
+      padding: var(--space-1) var(--site-margin) var(--space-3);
+      list-style: none;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--site-margin);
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      &.medium {
+        --_item: 64%;
+      }
+
+      &.narrow {
+        --_item: 42%;
+      }
+
+      @media (width >= 48rem) {
+        --_item: 44%;
+        grid-auto-flow: row;
+        grid-template-columns: repeat(var(--_cols-md), minmax(0, 1fr));
+        gap: var(--site-gutter);
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+
+        &.narrow {
+          --_item: 24%;
+        }
+
+        &.swipe-medium {
+          grid-auto-flow: column;
+          grid-template-columns: none;
+          width: calc(100% + var(--site-margin) * 2);
+          margin: 0 calc(var(--site-margin) * -1);
+          padding: var(--space-1) var(--site-margin) var(--space-3);
+          overflow-x: auto;
+        }
+      }
+
+      @media (width >= 62rem) {
+        &,
+        &.swipe-medium {
+          grid-auto-flow: row;
+          grid-template-columns: repeat(var(--_cols-lg), minmax(0, 1fr));
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          overflow: visible;
+        }
+      }
+    }
+
+    .rail_item {
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+  }
+</style>

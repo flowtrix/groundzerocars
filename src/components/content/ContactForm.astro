@@ -1,0 +1,108 @@
+---
+/**
+ * The "Send a request" form: name, +91 mobile, what they're interested in
+ * (every car in stock, a new car, selling, something else), a time to call
+ * and a message. A car page can link to /contact?car=GZ-0101 to preselect
+ * its car, or pass `car` when the form sits on the page itself.
+ */
+import LeadForm from "@/components/content/LeadForm.astro";
+import LeadFormPhone from "@/components/content/LeadFormPhone.astro";
+import Fieldset from "@/components/form/Fieldset.astro";
+import Input from "@/components/form/Input.astro";
+import Select from "@/components/form/Select.astro";
+import LeadFormChips from "@/components/content/LeadFormChips.astro";
+import Textarea from "@/components/form/Textarea.astro";
+import { getStock, getSettings } from "@/utils/content.ts";
+import { formatLakh } from "@/utils/inr.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The card's id, for links that jump to the form. */
+  id?: string;
+  /** Title of the card. */
+  heading?: string;
+  /** One line under the title. */
+  text?: string;
+  /** Stock ID of the car to preselect, such as `GZ-0101`. */
+  car?: string;
+  /** HTML tag for the card's title. */
+  headingTag?: "h2" | "h3";
+}
+
+const {
+  render = true,
+  id = "request",
+  heading = "Send a request",
+  text = "Tell us what you're looking for and when to call. We usually call back the same day.",
+  car,
+  headingTag = "h2",
+} = Astro.props;
+
+const settings = await getSettings();
+const stock = await getStock();
+const options = [
+  ...stock.map((c) => ({
+    value: c.data.stockId,
+    label: `${c.data.title} · ${formatLakh(c.data.price)}${c.data.status === "booked" ? " (booked)" : ""}`,
+  })),
+  { value: "new-car", label: "A new car (member offer)" },
+  { value: "selling", label: "Selling my car" },
+  { value: "other", label: "Something else" },
+];
+const times = [
+  { value: "anytime", label: "Anytime" },
+  { value: "morning", label: "Morning, 9–12" },
+  { value: "afternoon", label: "Afternoon, 12–4" },
+  { value: "evening", label: "Evening, 4–8" },
+];
+---
+
+<LeadForm
+  render={render}
+  id={id}
+  name="contact"
+  heading={heading}
+  headingTag={headingTag}
+  text={text}
+  intro="I'd like a call back."
+  nextSteps={[
+    "Tap send in WhatsApp. Your details are already typed in.",
+    `We reply on WhatsApp, ${(settings.responseTime ?? "usually within minutes").replace(/^usually replies /i, "usually ").replace(/\.$/, "")}.`,
+    "We call you at the time you picked, from 9 AM to 8 PM.",
+  ]}
+>
+  <Fieldset legend="Your request" legendStyle="hidden">
+    <Input
+      label="Your name"
+      name="name"
+      autocomplete="name"
+      autocapitalize="words"
+      placeholder="e.g. Rahul Bora"
+      minlength={2}
+      required
+      error="Please tell us your name."
+      data-lead-label="Name"
+    />
+    <LeadFormPhone hint="We'll reply on WhatsApp, or call this number." />
+    <Select
+      label="I'm interested in"
+      name="interest"
+      placeholder="Choose a car or a topic"
+      options={options}
+      value={car}
+      required
+      error="Pick a car, or one of the options at the end of the list."
+      data-lead-label="Interested in"
+      data-lead-param="car topic"
+    />
+    <LeadFormChips legend="Best time to call" name="time" options={times} value="anytime" />
+    <Textarea
+      label="Message (optional)"
+      name="message"
+      placeholder="e.g. Is the Swift still available? Can I see it on Saturday?"
+      minLines={3}
+      data-lead-label="Message"
+    />
+  </Fieldset>
+</LeadForm>

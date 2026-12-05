@@ -1,0 +1,184 @@
+---
+/**
+ * A list of short points with an icon each. `card` boxes them under a
+ * title (what we check, the documents to keep ready); `promises` sets them
+ * as a compact two-column list for a hero.
+ */
+import Icon from "@/components/media/Icon.astro";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** Title of the card. Only the `card` variant shows it. */
+  heading?: string;
+  /** One line under the title. */
+  text?: string;
+  /** The points. `note` adds a smaller second line. */
+  items: { icon?: string; label: string; note?: string }[];
+  /** How the list looks. */
+  variant?: "card" | "promises";
+  /** HTML tag for the card's title. */
+  headingTag?: "h2" | "h3" | "h4";
+}
+
+const { render = true, heading, text, items, variant = "card", headingTag: H = "h3" } = Astro.props;
+const card = variant === "card";
+---
+
+{
+  render && items.length > 0 && (
+    <div class:list={["sell-list_wrap", variant]}>
+      {card && (heading || text) && (
+        <div class="sell-list_head">
+          {heading && <H class="sell-list_title">{heading}</H>}
+          {text && <p class="sell-list_text">{text}</p>}
+        </div>
+      )}
+      <ul class="sell-list_items">
+        {items.map((item) => (
+          <li class="sell-list_item">
+            <span class="sell-list_icon" aria-hidden="true">
+              <Icon name={item.icon ?? "check"} weight={card ? "regular" : "bold"} />
+            </span>
+            <span class="sell-list_words">
+              <span class="sell-list_label">{item.label}</span>
+              {item.note && <span class="sell-list_note">{item.note}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .sell-list_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      width: 100%;
+
+      &.promises {
+        margin-block: var(--space-2) var(--space-3);
+      }
+
+      &.card {
+        height: 100%;
+        padding: var(--space-5) var(--space-4);
+        border: var(--border-width) solid var(--border);
+        border-radius: var(--card-radius);
+        background-color: var(--surface);
+
+        @media (width >= 30rem) {
+          padding: var(--space-6);
+        }
+      }
+    }
+
+    .sell-list_head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .sell-list_title {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h4);
+      font-weight: var(--secondary-bold);
+      line-height: 1.15;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .sell-list_text {
+      margin: 0;
+      font-size: var(--text-small);
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+
+    .sell-list_items {
+      display: grid;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      .card > & {
+        border-top: var(--border-width) solid var(--border);
+      }
+
+      .promises > & {
+        gap: var(--space-2) var(--space-4);
+
+        @media (width >= 30rem) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    }
+
+    .sell-list_item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+
+      .card & {
+        padding-block: var(--space-3);
+        border-bottom: var(--border-width) solid var(--border);
+
+        &:last-child {
+          border-bottom: 0;
+          padding-bottom: 0;
+        }
+      }
+    }
+
+    .sell-list_icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-small);
+      background-color: var(--background-3);
+      color: var(--text);
+      font-size: 1.2rem;
+
+      .promises & {
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-top: 0.05rem;
+        border-radius: var(--radius-round);
+        background-color: var(--accent-background);
+        color: var(--accent-text);
+        font-size: 0.85rem;
+      }
+    }
+
+    .sell-list_words {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding-top: 0.15rem;
+
+      .card & {
+        padding-top: 0.3rem;
+      }
+    }
+
+    .sell-list_label {
+      font-weight: var(--primary-semibold);
+      line-height: 1.35;
+
+      .promises & {
+        font-weight: var(--primary-medium);
+      }
+    }
+
+    .sell-list_note {
+      font-size: var(--text-small);
+      line-height: 1.5;
+      color: var(--text-2);
+    }
+  }
+</style>

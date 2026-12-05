@@ -1,0 +1,132 @@
+---
+/**
+ * Browse by body type: a drawn side profile per type with its stock count
+ * and starting price, each a link into /cars?body=…. Swipes on phones, one
+ * row of five from 62rem. Variant: `default`.
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import SectionIntro from "@/components/content/SectionIntro.astro";
+import SectionRail from "@/components/content/SectionRail.astro";
+import SectionBodyIcon from "@/components/content/SectionBodyIcon.astro";
+import type { Section as SectionEntry } from "@/utils/content.ts";
+import { formatLakhShort } from "@/utils/inr.ts";
+import { bodyTypes, carCount } from "@/utils/sections.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry. */
+  section: SectionEntry;
+  /** How the types are shown. */
+  variant?: string;
+  /** Colour theme of the section. */
+  theme?: ComponentProps<typeof Section>["theme"];
+};
+
+const { render = true, section, theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const d = section.data;
+const types = await bodyTypes();
+---
+
+<Section render={render} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6" id={d.anchor} animate>
+  <SectionIntro eyebrow={d.eyebrow} heading={d.heading} subheading={d.subheading} buttonLabel={d.buttonLabel} buttonHref={d.buttonHref} variant="split" />
+  <SectionRail items={types} label={d.heading} medium={0} large={5} itemWidth="narrow">
+    {
+      (t: (typeof types)[number]) =>
+        t.count > 0 ? (
+          <a class="body-browse_card" href={t.href}>
+            <span class="body-browse_art">
+              <SectionBodyIcon type={t.id} />
+            </span>
+            <span class="body-browse_label">{t.label}</span>
+            <span class="body-browse_meta">
+              <span>{carCount(t.count)}</span>
+              {t.from && <span>from {formatLakhShort(t.from)}</span>}
+            </span>
+          </a>
+        ) : (
+          <div class="body-browse_card empty">
+            <span class="body-browse_art">
+              <SectionBodyIcon type={t.id} />
+            </span>
+            <span class="body-browse_label">{t.label}</span>
+            <span class="body-browse_meta">Coming soon</span>
+          </div>
+        )
+    }
+  </SectionRail>
+</Section>
+
+<style is:global>
+  @layer components {
+    .body-browse_card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      height: 100%;
+      padding: var(--space-3) var(--space-3) var(--space-4);
+      border-radius: var(--radius-large);
+      background-color: var(--background-2);
+      border: var(--border-width) solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition:
+        border-color var(--hover-duration) var(--hover-ease),
+        box-shadow var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--border-strong);
+          box-shadow: 0 1.25rem 2.5rem -1.75rem var(--shadow-color);
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: var(--focus-offset);
+      }
+
+      &.empty {
+        opacity: 0.6;
+      }
+    }
+
+    .body-browse_art {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 16 / 9;
+      margin-bottom: var(--space-2);
+      padding: 0 var(--space-2);
+      border-radius: var(--radius-main);
+      background-color: var(--accent-soft-background);
+      color: var(--accent-soft-text);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .body-browse_art .body-icon_wrap {
+        transition: transform calc(var(--hover-duration) * 2) var(--reveal-ease);
+      }
+
+      @media (hover: hover) {
+        .body-browse_card:hover .body-icon_wrap {
+          transform: translateX(-0.35rem);
+        }
+      }
+    }
+
+    .body-browse_label {
+      font-family: var(--secondary-family);
+      font-size: var(--h6);
+      font-weight: var(--secondary-bold);
+      line-height: 1.2;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .body-browse_meta {
+      display: flex;
+      flex-direction: column;
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+</style>

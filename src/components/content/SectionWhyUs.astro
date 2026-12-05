@@ -1,0 +1,445 @@
+---
+/**
+ * Why Ground Zero: the section's reasons. Variant `cards` lays four of them
+ * out as a bento — the first, larger tile carries a real inspection report
+ * (a car in stock, its score, the five parts scored and the honest note),
+ * and a reason with the rupee icon shows a worked EMI. `default` is an
+ * even grid.
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import Icon from "@/components/media/Icon.astro";
+import CarVisual from "@/components/content/CarVisual.astro";
+import SectionIntro from "@/components/content/SectionIntro.astro";
+import {
+  getStock,
+  carFacts,
+  carName,
+  carUrl,
+  type Section as SectionEntry,
+  type SectionItem,
+} from "@/utils/content.ts";
+import { formatLakh, formatNumber } from "@/utils/inr.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry. */
+  section: SectionEntry;
+  /** The reasons. */
+  items: SectionItem[];
+  /** How the reasons are laid out. */
+  variant?: string;
+  /** Colour theme of the section. */
+  theme?: ComponentProps<typeof Section>["theme"];
+};
+
+const { render = true, section, items, variant = "cards", theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const d = section.data;
+const bento = variant === "cards" && items.length === 4;
+
+// The sample report: a real listing (with a photo) scored part by part,
+// the middle one by score, so it reads as a typical car rather than the best.
+const stock = await getStock();
+const scored = stock
+  .filter((c) => c.data.cover && c.data.inspectionScore && c.data.inspectionEngine !== undefined)
+  .sort((a, b) => (a.data.inspectionScore ?? 0) - (b.data.inspectionScore ?? 0));
+const sample = scored[Math.floor((scored.length - 1) / 2)];
+const parts = sample
+  ? (
+      [
+        ["Engine", sample.data.inspectionEngine],
+        ["Body", sample.data.inspectionBody],
+        ["Electricals", sample.data.inspectionElectricals],
+        ["Tyres", sample.data.inspectionTyres],
+        ["Interior", sample.data.inspectionInterior],
+      ] as const
+    ).filter(([, v]) => typeof v === "number")
+  : [];
+const note = sample?.data.inspectionNotes?.split(/(?<=\.)\s/)[0];
+
+// A worked EMI for the rupee tile: the cheapest car in stock with a photo.
+const emiCar = [...stock].filter((c) => c.data.cover).sort((a, b) => a.data.price - b.data.price)[0];
+const emiFacts = emiCar ? await carFacts(emiCar) : undefined;
+---
+
+<Section render={render && items.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6" id={d.anchor} animate>
+  <SectionIntro eyebrow={d.eyebrow} heading={d.heading} subheading={d.subheading} buttonLabel={d.buttonLabel} buttonHref={d.buttonHref} variant="split" />
+  <ul class:list={["why-us_wrap", bento && "bento"]}>
+    {
+      items.map((item, i) => {
+        const feature = bento && i === 0 && sample;
+        const emiTile = item.data.icon === "currency-inr" && emiCar && emiFacts;
+        return (
+          <li class:list={["why-us_tile", feature && "feature", bento && i === 3 && "wide"]}>
+            <div class="why-us_copy">
+              {item.data.icon && (
+                <span class="why-us_icon">
+                  <Icon name={item.data.icon} weight="bold" />
+                </span>
+              )}
+              <h3 class="why-us_title">{item.data.title}</h3>
+              {item.data.text && <p class="why-us_text">{item.data.text}</p>}
+            </div>
+
+            {feature && (
+              <a class="why-us_report" href={carUrl(sample)}>
+                <span class="why-us_report-head">
+                  <span class="why-us_report-photo">
+                    <CarVisual
+                      image={sample.data.cover ? { src: sample.data.cover.src, alt: "" } : undefined}
+                      bodyType={sample.data.bodyType}
+                      ratio="1-1"
+                      sizes="6rem"
+                    />
+                  </span>
+                  <span class="why-us_report-car">
+                    <span class="why-us_report-kicker">Sample report</span>
+                    <span class="why-us_report-name">
+                      {sample.data.mfgYear} {carName(sample)}
+                    </span>
+                  </span>
+                  <span class="why-us_report-score" style={`--_score: ${(sample.data.inspectionScore ?? 0) * 10}`}>
+                    <span class="why-us_report-value">{sample.data.inspectionScore?.toFixed(1)}</span>
+                    <span class="why-us_report-max">/10</span>
+                  </span>
+                </span>
+                <span class="why-us_bars">
+                  {parts.map(([label, value]) => (
+                    <span class="why-us_bar" style={`--_v: ${value}`}>
+                      <span class="why-us_bar-label">{label}</span>
+                      <span class="why-us_bar-track" aria-hidden="true">
+                        <span class="why-us_bar-fill" />
+                      </span>
+                      <span class="why-us_bar-value">{value}</span>
+                    </span>
+                  ))}
+                </span>
+                {note && (
+                  <span class="why-us_note">
+                    <Icon name="note-pencil" weight="bold" />
+                    <span>{note}</span>
+                  </span>
+                )}
+              </a>
+            )}
+
+            {emiTile && (
+              <a class="why-us_emi" href={carUrl(emiCar)}>
+                <span class="why-us_emi-car">
+                  {emiCar.data.mfgYear} {carName(emiCar)} · {formatLakh(emiCar.data.price)}
+                </span>
+                <span class="why-us_emi-value">
+                  ₹{formatNumber(emiFacts.monthly)}
+                  <span>/month</span>
+                </span>
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ul>
+</Section>
+
+<style is:global>
+  @layer components {
+    .why-us_wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        &.bento .why-us_tile:is(.feature, .wide) {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (width >= 62rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--site-gutter);
+
+        &.bento {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+
+          & .why-us_tile {
+            grid-column: span 3;
+          }
+
+          & .why-us_tile.feature {
+            grid-column: span 6;
+            grid-row: span 2;
+          }
+
+          & .why-us_tile.wide {
+            grid-column: span 6;
+          }
+        }
+      }
+    }
+
+    .why-us_tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      padding: var(--space-5);
+      border-radius: var(--radius-large);
+      background-color: var(--background-2);
+      border: var(--border-width) solid var(--border);
+
+      @media (width >= 62rem) {
+        padding: var(--space-6);
+      }
+
+      &.feature {
+        justify-content: space-between;
+        background-color: var(--accent-soft-background);
+        border-color: transparent;
+      }
+
+      &.wide {
+        @media (width >= 48rem) {
+          flex-direction: row;
+          align-items: stretch;
+          justify-content: space-between;
+
+          & .why-us_emi {
+            align-self: end;
+          }
+        }
+      }
+    }
+
+    .why-us_copy {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      flex: 1;
+      gap: var(--space-2);
+    }
+
+    .why-us_icon {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-bottom: var(--space-2);
+      border-radius: var(--radius-main);
+      background-color: var(--background-3);
+      color: var(--text);
+      font-size: 1.35rem;
+    }
+
+    .why-us_tile.feature .why-us_icon {
+      background-color: var(--text);
+      color: var(--background);
+    }
+
+    .why-us_title {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h4);
+      font-weight: var(--secondary-bold);
+      line-height: 1.15;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .why-us_tile.feature .why-us_title {
+      font-size: var(--h3);
+    }
+
+    .why-us_text {
+      margin: 0;
+      max-width: 44ch;
+      font-size: var(--text-small);
+      line-height: var(--line-height-huge);
+      color: var(--text-2);
+    }
+
+    .why-us_report {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      border-radius: var(--radius-large);
+      background-color: var(--background-2);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: 0 1.5rem 3rem -2rem var(--shadow-color);
+      transition: box-shadow var(--hover-duration) var(--hover-ease);
+
+      @media (width >= 48rem) {
+        padding: var(--space-5);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          box-shadow: 0 2rem 3.5rem -2rem var(--shadow-color);
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: var(--focus-offset);
+      }
+    }
+
+    .why-us_report-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .why-us_report-photo {
+      flex-shrink: 0;
+      width: 3.5rem;
+      overflow: hidden;
+      border-radius: var(--radius-small);
+    }
+
+    .why-us_report-car {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .why-us_report-kicker {
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      color: var(--text-2);
+    }
+
+    .why-us_report-name {
+      font-family: var(--secondary-family);
+      font-weight: var(--secondary-bold);
+      font-size: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .why-us_report-score {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      flex-shrink: 0;
+      width: 4.5rem;
+      height: 4.5rem;
+      line-height: 1;
+      border-radius: var(--radius-round);
+      background:
+        radial-gradient(closest-side, var(--background-2) 79%, transparent 80%),
+        conic-gradient(var(--positive-text) calc(var(--_score) * 1%), var(--background-3) 0);
+    }
+
+    .why-us_report-value {
+      font-family: var(--secondary-family);
+      font-weight: var(--secondary-black);
+      font-size: var(--h5);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .why-us_report-max {
+      margin-top: 0.15rem;
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+    }
+
+    .why-us_bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .why-us_bar {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr 1.5rem;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-xsmall);
+    }
+
+    .why-us_bar-label {
+      color: var(--text-2);
+      font-weight: var(--primary-medium);
+    }
+
+    .why-us_bar-track {
+      height: 0.375rem;
+      border-radius: var(--radius-round);
+      background-color: var(--background-3);
+      overflow: hidden;
+    }
+
+    .why-us_bar-fill {
+      display: block;
+      height: 100%;
+      width: calc(var(--_v) * 10%);
+      border-radius: inherit;
+      background-color: var(--positive-text);
+    }
+
+    .why-us_bar-value {
+      text-align: right;
+      font-weight: var(--primary-bold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .why-us_note {
+      display: flex;
+      gap: var(--space-2);
+      padding-top: var(--space-3);
+      border-top: var(--border-width) dashed var(--border);
+      font-size: var(--text-xsmall);
+      line-height: 1.45;
+      color: var(--text-2);
+
+      & .icon {
+        flex-shrink: 0;
+        margin-top: 0.1em;
+      }
+    }
+
+    .why-us_emi {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex-shrink: 0;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-main);
+      background-color: var(--background-3);
+      color: var(--text);
+      text-decoration: none;
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: var(--focus-offset);
+      }
+    }
+
+    .why-us_emi-car {
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+    }
+
+    .why-us_emi-value {
+      font-family: var(--secondary-family);
+      font-weight: var(--secondary-black);
+      font-size: var(--h3);
+      line-height: 1;
+      letter-spacing: var(--letter-spacing-tight);
+      font-variant-numeric: tabular-nums;
+
+      & span {
+        font-family: var(--primary-family);
+        font-size: var(--text-small);
+        font-weight: var(--primary-medium);
+        color: var(--text-2);
+        letter-spacing: 0;
+      }
+    }
+  }
+</style>

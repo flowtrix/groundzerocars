@@ -1,0 +1,272 @@
+---
+/**
+ * Where to find us, without loading Google Maps on the page (no third-party
+ * script until consent exists): a drawn street plan with a pin, the address,
+ * the hours, and a button that opens the place in Google Maps.
+ */
+import Icon from "@/components/media/Icon.astro";
+import Button from "@/components/Button.astro";
+import { getSettings } from "@/utils/content.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** HTML tag for the card's title. */
+  headingTag?: "h2" | "h3";
+}
+
+const { render = true, headingTag: H = "h2" } = Astro.props;
+
+const s = await getSettings();
+const place = [s.city, s.state].filter(Boolean).join(", ");
+const address = [s.addressLine, `${place}${s.pincode ? ` ${s.pincode}` : ""}`].filter(Boolean);
+const rows = [
+  { icon: "clock", label: "Showroom & calls", value: s.hoursWeekdays },
+  { icon: "whatsapp-logo", label: "WhatsApp", value: s.responseTime },
+  { icon: "steering-wheel", label: "Test drive at home", value: s.homeTestDriveArea },
+].filter((r) => r.value);
+---
+
+{
+  render && (
+    <div class="contact-map_wrap">
+      <a
+        class="contact-map_plan"
+        href={s.mapUrl}
+        target="_blank"
+        rel="noopener"
+        aria-label={`Open ${s.businessName}, ${place} in Google Maps`}
+      >
+        <span class="contact-map_river" aria-hidden="true" />
+        <span class="contact-map_road one" aria-hidden="true" />
+        <span class="contact-map_road two" aria-hidden="true" />
+        <span class="contact-map_pin" aria-hidden="true">
+          <span class="contact-map_pulse" />
+          <Icon name="map-pin" weight="fill" />
+        </span>
+        <span class="contact-map_tag" aria-hidden="true">
+          <Icon name="car-simple" weight="fill" /> {s.businessName}
+        </span>
+      </a>
+      <div class="contact-map_body">
+        <div class="contact-map_head">
+          <H class="contact-map_title">Visit us in {s.city}</H>
+          <address class="contact-map_address">
+            {address.map((line) => (
+              <span>{line}</span>
+            ))}
+          </address>
+        </div>
+        <dl class="contact-map_hours">
+          {rows.map((r) => (
+            <div class="contact-map_row">
+              <dt>
+                <Icon name={r.icon} weight="bold" /> {r.label}
+              </dt>
+              <dd>{r.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <Button element="link" href={s.mapUrl} target="_blank" rel="noopener" emphasis="secondary" block>
+          <Icon name="map-trifold" weight="bold" /> Open in Google Maps
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .contact-map_wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--card-radius);
+      background-color: var(--surface);
+
+      @media (width >= 62rem) {
+        position: sticky;
+        top: calc(var(--nav-height) + var(--space-4));
+      }
+    }
+
+    /* The plan: a quiet street grid, a river bend, two roads and the pin. */
+    .contact-map_plan {
+      --_street: color-mix(in lab, var(--text) 7%, transparent);
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: var(--background-3);
+      background-image:
+        linear-gradient(var(--_street) 0.125rem, transparent 0.125rem),
+        linear-gradient(90deg, var(--_street) 0.125rem, transparent 0.125rem);
+      background-size: 2.75rem 2.75rem;
+      background-position: center;
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: var(--focus-offset-inner);
+      }
+    }
+
+    .contact-map_river {
+      position: absolute;
+      inset: -40% -10% auto 45%;
+      height: 160%;
+      border-radius: 50%;
+      border-inline-start: 1.25rem solid color-mix(in lab, var(--info-text) 22%, transparent);
+      rotate: 18deg;
+    }
+
+    .contact-map_road {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      height: 0.75rem;
+      background-color: var(--surface);
+      box-shadow: 0 0 0 var(--border-width) var(--border);
+
+      &.one {
+        top: 58%;
+        rotate: -8deg;
+      }
+
+      &.two {
+        top: 20%;
+        left: 30%;
+        right: auto;
+        width: 0.75rem;
+        height: 140%;
+        rotate: 14deg;
+      }
+    }
+
+    .contact-map_pin {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      translate: -50% -88%;
+      color: var(--positive-text);
+      font-size: 2.75rem;
+      filter: drop-shadow(0 0.4rem 0.4rem var(--shadow-color));
+    }
+
+    .contact-map_pulse {
+      position: absolute;
+      bottom: -0.1em;
+      width: 0.5em;
+      height: 0.2em;
+      border-radius: 50%;
+      background-color: var(--positive-text);
+      opacity: 0.35;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .contact-map_pulse {
+        animation: contact-map-pulse 2.4s var(--reveal-ease) infinite;
+      }
+    }
+
+    @keyframes contact-map-pulse {
+      from {
+        scale: 1;
+        opacity: 0.45;
+      }
+
+      to {
+        scale: 4;
+        opacity: 0;
+      }
+    }
+
+    .contact-map_tag {
+      position: absolute;
+      top: calc(50% + 0.6rem);
+      left: 50%;
+      translate: -50% 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      padding: 0.35em 0.8em;
+      border-radius: var(--radius-round);
+      background-color: var(--text);
+      color: var(--background-2);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      white-space: nowrap;
+      box-shadow: 0 0.5rem 1rem -0.5rem var(--shadow-color);
+    }
+
+    .contact-map_body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      padding: var(--space-4);
+
+      @media (width >= 30rem) {
+        padding: var(--space-5);
+      }
+    }
+
+    .contact-map_head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .contact-map_title {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h5);
+      font-weight: var(--secondary-bold);
+      line-height: 1.2;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .contact-map_address {
+      display: flex;
+      flex-direction: column;
+      font-style: normal;
+      font-size: var(--text-small);
+      line-height: 1.5;
+      color: var(--text-2);
+    }
+
+    .contact-map_hours {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      border-top: var(--border-width) solid var(--border);
+    }
+
+    .contact-map_row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding-block: var(--space-2);
+      border-bottom: var(--border-width) solid var(--border);
+
+      & dt {
+        display: flex;
+        align-items: center;
+        gap: 0.45em;
+        font-size: var(--text-xsmall);
+        font-weight: var(--primary-semibold);
+        color: var(--text-2);
+      }
+
+      & dd {
+        margin: 0;
+        padding-left: 1.45em;
+        font-size: var(--text-small);
+        font-weight: var(--primary-medium);
+        line-height: 1.45;
+      }
+    }
+  }
+</style>

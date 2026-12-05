@@ -1,0 +1,140 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import Row from "@/components/wrapper/Row.astro";
+import Col from "@/components/wrapper/Col.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import NewCarHero from "@/components/content/NewCarHero.astro";
+import MembershipBenefits from "@/components/content/MembershipBenefits.astro";
+import MembershipForm from "@/components/content/MembershipForm.astro";
+import MembershipTrust from "@/components/content/MembershipTrust.astro";
+import MembershipTicks from "@/components/content/MembershipTicks.astro";
+import SectionRenderer from "@/components/content/SectionRenderer.astro";
+import SectionIntro from "@/components/content/SectionIntro.astro";
+import MembershipFaq from "@/components/content/MembershipFaq.astro";
+import { getSettings, getNewCars, getSections, getFaqs, whatsappHref } from "@/utils/content.ts";
+import { formatINR } from "@/utils/inr.ts";
+import { getPartners, formatValidTill, formModels, plainText } from "@/utils/new-cars.ts";
+import { organization, faqPage } from "@/utils/schema.ts";
+import { SITE_URL } from "@/consts.ts";
+
+const settings = await getSettings();
+const partners = await getPartners();
+const partner = partners[0];
+const cars = partner ? await getNewCars(partner.id) : [];
+const pageUrl = new URL("/membership", SITE_URL).href;
+const benefit = partner?.data.benefitUpTo ? formatINR(partner.data.benefitUpTo) : undefined;
+const validTill = partner?.data.validTill ? formatValidTill(partner.data.validTill) : undefined;
+const message = "Hi Ground Zero Cars, I'd like to become a Ground Zero member.";
+
+const how = (await getSections("new-cars")).find((s) => s.data.component === "how-it-works");
+const faqs = await getFaqs("membership");
+const faqItems = faqs.map((f) => ({ question: f.data.title, answer: f.body ?? "" }));
+
+// Why join. TODO(content): move to CMS section items for page "membership".
+const benefits = [
+  {
+    icon: "seal-percent",
+    title: "Extra discount on new cars",
+    value: benefit ? `Up to ${benefit}` : undefined,
+    text: partner
+      ? `On top of the showroom's own offers at our ${partner.data.brand} partner in ${settings.city}. Confirmed in writing, off your invoice.`
+      : "On top of the showroom's own offers at our partner showrooms.",
+    href: partner ? `/new-cars/${partner.id}` : "/new-cars",
+    linkLabel: "See models and member prices",
+  },
+  {
+    icon: "bell-ringing",
+    title: "First look at fresh stock",
+    text: "Checked used cars reach members on WhatsApp before they go on the website, so you see the good ones first.",
+    href: "/cars",
+    linkLabel: "Browse cars for sale",
+  },
+  {
+    icon: "arrows-left-right",
+    title: "A fair price for your old car",
+    text: "Selling or exchanging? Members get a quick valuation from us to compare with any showroom exchange offer.",
+    href: "/sell-your-car",
+    linkLabel: "Get your car's price",
+  },
+  {
+    icon: "shield-check",
+    title: "Service and insurance perks",
+    tag: "Coming soon",
+    text: "We're lining up member rates on servicing and insurance renewals with local partners. Members hear first.",
+  },
+];
+
+const schema = [
+  organization(),
+  ...(faqItems.length ? [faqPage(faqItems.map((f) => ({ question: f.question, answer: plainText(f.answer) })))] : []),
+];
+---
+
+<Layout
+  title="Become a Ground Zero member, free"
+  description={`Join Ground Zero Cars free and get a Member ID on WhatsApp: an extra discount on new cars${benefit ? ` of up to ${benefit}` : ""}, first look at fresh used stock in ${settings.city} and more.`}
+  schema={schema}
+  actionBar={{ message, whatsappLabel: "Join on WhatsApp" }}
+>
+  {/* Hero */}
+  <NewCarHero
+    breadcrumbs={[{ label: "Home", href: "/" }, { label: "Membership" }]}
+    eyebrow="Ground Zero membership · Free"
+    heading="Become a Ground Zero member. It's free."
+    benefit={benefit}
+    benefitNote={partner ? `on a new ${partner.data.brand}, on top of showroom offers` : undefined}
+    summary="One Member ID on WhatsApp opens up our member-only new-car discount, a first look at fresh stock and more. No fee, no card, no spam."
+    validTill={validTill}
+    formHref="#join"
+    whatsappHref={whatsappHref(settings.whatsapp, message)}
+    ticks={["Free, for good", "Member ID on WhatsApp", "No spam, ever", "Leave anytime"]}
+    legal={partner ? `Ground Zero Cars is an independent referral partner and is not owned by ${partner.data.brand} India Limited.` : undefined}
+  />
+
+  {/* Why join */}
+  <Section gap="7" paddingTop="large">
+    <Row align="end" rowGap="4">
+      <Col span={7}>
+        <Eyebrow>Why join</Eyebrow>
+        <Heading class="margin-top-3" tag="h2">What your Member ID gets you</Heading>
+      </Col>
+      <Col span={5}>
+        <Paragraph variant="large">
+          Membership costs nothing. It's how we look after the people who buy and sell with us.
+        </Paragraph>
+      </Col>
+    </Row>
+    <MembershipBenefits items={benefits} />
+  </Section>
+
+  {/* Sign-up */}
+  <Section gap="6">
+    <Row rowGap="7">
+      <Col span={5}>
+        <div class="flex-vertical-nowrap gap-6">
+          <SectionIntro
+            eyebrow="Join in a minute"
+            heading="Get your free Member ID"
+            subheading="Fill this in and send the WhatsApp message it opens. We reply with your Member ID, usually within minutes."
+          />
+          <MembershipTicks items={["Name and number only", "No payment", "Your details stay with us", "Unsubscribe with one message"]} label="What joining involves" />
+          <MembershipTrust />
+        </div>
+      </Col>
+      <Col span={7}>
+        <MembershipForm id="join" variant="membership" models={formModels(cars, partner?.data.brand ?? "")} partner={partner?.id} pageUrl={pageUrl} />
+      </Col>
+    </Row>
+  </Section>
+
+  {/* How the new-car discount works */}
+  {how && <SectionRenderer section={how} />}
+
+  {/* FAQ */}
+  <Section paddingTop="small" paddingBottom="large">
+    <MembershipFaq eyebrow="Questions" heading="About membership" faqs={faqItems} message={message} />
+  </Section>
+</Layout>

@@ -1,0 +1,176 @@
+---
+/**
+ * One delivery, told big: the hand-over photo beside the buyer's words, the
+ * car and the town. Photo on top on a phone; side by side from 62rem.
+ */
+import Img from "@/components/media/Img.astro";
+import Icon from "@/components/media/Icon.astro";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The hand-over photo. */
+  image: { src: ImageMetadata; alt: string };
+  /** A short label over the photo, such as "Delivered in Golaghat". */
+  label?: string;
+  /** The buyer's words. */
+  quote?: string;
+  /** Who said it. */
+  name?: string;
+  /** The car they took home. */
+  car?: string;
+  /** A link to that car's page. */
+  href?: string;
+}
+
+const { render = true, image, label, quote, name, car, href } = Astro.props;
+---
+
+{
+  render && image && (
+    <figure class="sold-spotlight_wrap">
+      <div class="sold-spotlight_media">
+        <Img
+          src={image.src}
+          alt={image.alt}
+          variant="constrained"
+          width={1080}
+          sizes="(min-width: 62rem) 55vw, 100vw"
+          fetchPriority="high"
+          class="sold-spotlight_img"
+        />
+        {label && (
+          <span class="sold-spotlight_label">
+            <Icon name="map-pin" weight="fill" /> {label}
+          </span>
+        )}
+      </div>
+      <figcaption class="sold-spotlight_body">
+        <Icon name="quotes" weight="fill" class="sold-spotlight_mark" />
+        {quote && <blockquote class="sold-spotlight_quote">{quote}</blockquote>}
+        <p class="sold-spotlight_who">
+          {name && <span class="sold-spotlight_name">{name}</span>}
+          {car &&
+            (href ? (
+              <a class="sold-spotlight_car" href={href}>
+                {car}
+              </a>
+            ) : (
+              <span class="sold-spotlight_car">{car}</span>
+            ))}
+        </p>
+      </figcaption>
+    </figure>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .sold-spotlight_wrap {
+      display: grid;
+      width: 100%;
+      margin: 0;
+      overflow: hidden;
+      border-radius: var(--radius-xlarge);
+      background-color: var(--surface);
+      border: var(--border-width) solid var(--border);
+
+      @media (width >= 62rem) {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      }
+    }
+
+    .sold-spotlight_media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background-color: var(--background-3);
+
+      @media (width >= 62rem) {
+        aspect-ratio: auto;
+        min-height: 32rem;
+      }
+    }
+
+    .sold-spotlight_img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sold-spotlight_label {
+      position: absolute;
+      left: var(--space-3);
+      bottom: var(--space-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      padding: 0.45em 0.9em;
+      border-radius: var(--radius-round);
+      background-color: var(--sold-background);
+      color: var(--sold-text);
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+    }
+
+    .sold-spotlight_body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-4);
+      padding: var(--space-5) var(--space-4) var(--space-6);
+
+      @media (width >= 30rem) {
+        padding: var(--space-6);
+      }
+
+      @media (width >= 62rem) {
+        padding: var(--space-8) var(--space-7);
+      }
+    }
+
+    .sold-spotlight_mark {
+      font-size: 1.75rem;
+      color: var(--positive-text);
+    }
+
+    .sold-spotlight_quote {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h3);
+      font-weight: var(--secondary-bold);
+      line-height: 1.2;
+      letter-spacing: var(--letter-spacing-tight);
+      text-wrap: pretty;
+    }
+
+    .sold-spotlight_who {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin: 0;
+    }
+
+    .sold-spotlight_name {
+      font-weight: var(--primary-semibold);
+    }
+
+    .sold-spotlight_car {
+      font-size: var(--text-small);
+      color: var(--text-2);
+    }
+
+    a.sold-spotlight_car {
+      text-decoration: underline;
+      text-decoration-color: var(--link-border);
+      text-underline-offset: 0.2em;
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--text);
+        }
+      }
+    }
+  }
+</style>

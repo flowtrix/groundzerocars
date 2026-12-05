@@ -1,0 +1,164 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Row from "@/components/wrapper/Row.astro";
+import Col from "@/components/wrapper/Col.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import RichText from "@/components/typography/RichText.astro";
+import Breadcrumbs from "@/components/global/Breadcrumbs.astro";
+import { getSettings, displayPhone } from "@/utils/content.ts";
+
+const s = await getSettings();
+const phone = displayPhone(s.phone);
+const updated = "5 December 2026";
+---
+
+<Layout
+  title="Privacy policy"
+  description={`How ${s.businessName} collects, uses and protects your personal data under India's Digital Personal Data Protection Act, 2023 — in plain English.`}
+>
+  {/* Header */}
+  <Section paddingTop="small" paddingBottom="none" gap="5">
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Privacy policy" }]} />
+    <Row>
+      <Col span={8}>
+        <ContentWrapper>
+          <Eyebrow variant="tag">Draft — review with a lawyer</Eyebrow>
+          <Heading tag="h1" variant="h2">Privacy policy</Heading>
+          <Paragraph variant="large" maxWidth={56} class="color-text-2">
+            What we collect when you contact us, why, who sees it, and how to have it corrected or deleted. Written
+            in plain English, under India's Digital Personal Data Protection Act, 2023 (the DPDP Act).
+          </Paragraph>
+          <Paragraph variant="small" class="color-text-2">Last updated {updated}</Paragraph>
+        </ContentWrapper>
+      </Col>
+    </Row>
+  </Section>
+
+  {/* The policy */}
+  <Section paddingTop="small" paddingBottom="large">
+    <Row>
+      <Col span={8}>
+        <RichText>
+          <h2 class="text-style-h4">The short version</h2>
+          <ul>
+            <li>We only ask for what we need to help you buy or sell a car: usually your name, mobile number and town.</li>
+            <li>We use it to reply to you, mostly on WhatsApp and by phone. We never sell it.</li>
+            <li>You can ask us to show, correct or delete your data at any time, and to stop contacting you.</li>
+          </ul>
+
+          <h2 class="text-style-h4">1. Who we are</h2>
+          <p>
+            {s.businessName} ("we", "us") is a pre-owned car dealer in {s.city}, {s.state}. For the personal data you
+            share with us we are the Data Fiduciary under the DPDP Act. You can reach us on {phone} (call or WhatsApp)
+            or at <a href={`mailto:${s.email}`}>{s.email}</a>.
+          </p>
+
+          <h2 class="text-style-h4">2. What we collect</h2>
+          <p><strong>What you give us</strong></p>
+          <ul>
+            <li>Your name, mobile number and town, when you fill a form or message us.</li>
+            <li>Details of a car you want to buy or sell (make, model, year, kilometres, expected price) and the photos you send.</li>
+            <li>Your preferred time to call and anything you write in a message.</li>
+            <li>
+              When you actually buy or sell a car: the documents the law and the RTO need, such as your ID and address
+              proof (Aadhaar, PAN), RC, insurance, and the bank NOC if there was a loan. We collect these in person, not
+              through this website.
+            </li>
+          </ul>
+          <p><strong>What we collect automatically</strong></p>
+          <p>
+            Basic technical information your browser sends to any website (such as the type of device and the pages
+            visited), kept by our hosting provider for security. This website does not use advertising or tracking
+            cookies today. If we add analytics later, we will ask for your consent first.
+          </p>
+
+          <h2 class="text-style-h4">3. Why we use it</h2>
+          <ul>
+            <li>To reply to your enquiry, call you back and arrange a test drive or an inspection.</li>
+            <li>To prepare the paperwork for a sale: RC transfer, insurance transfer and, if you ask, a car loan.</li>
+            <li>To register your Member ID and pass it to our partner showroom for a new-car offer, only when you ask for it.</li>
+            <li>To keep the records the law requires, such as invoices and tax records.</li>
+          </ul>
+          <p>We do not use your data for anything unrelated to these purposes without asking you again.</p>
+
+          <h2 class="text-style-h4">4. Your consent</h2>
+          <p>
+            When you send a form or message us, you agree that we may use your details for the purpose you contacted us
+            about. You can withdraw that consent at any time: reply <strong>STOP</strong> on WhatsApp, call us, or email
+            us. We will then stop contacting you. Withdrawing consent does not undo what was done lawfully before, and
+            we may keep records the law requires us to keep.
+          </p>
+
+          <h2 class="text-style-h4">5. WhatsApp</h2>
+          <p>
+            Our forms open WhatsApp with your details typed in, so you can send them to us. Messages on WhatsApp are
+            handled by WhatsApp (Meta) under its own terms and privacy policy. We use the WhatsApp Business app on our
+            own phone. We will not add you to broadcast lists or groups unless you ask, and you can
+            reply <strong>STOP</strong> at any time.
+          </p>
+
+          <h2 class="text-style-h4">6. Who we share it with</h2>
+          <p>Only who needs it, only when needed, and never for money:</p>
+          <ul>
+            <li>Banks or finance companies, if you ask us to arrange a loan.</li>
+            <li>Insurance companies, to transfer or renew a policy.</li>
+            <li>The RTO, to transfer ownership.</li>
+            <li>Our partner new-car showroom, if you ask for the member offer.</li>
+            <li>Service providers that run this website for us, bound to keep it confidential.</li>
+            <li>Government authorities, when the law requires it.</li>
+          </ul>
+
+          <h2 class="text-style-h4">7. How long we keep it</h2>
+          <p>
+            Enquiries we keep for up to 12 months after our last conversation, then delete. Records of a sale or
+            purchase we keep for as long as tax and motor-vehicle laws require (often up to 8 years).
+          </p>
+
+          <h2 class="text-style-h4">8. Your rights</h2>
+          <p>Under the DPDP Act you can ask us to:</p>
+          <ul>
+            <li>tell you what personal data we hold about you and how we use it;</li>
+            <li>correct or complete it, or bring it up to date;</li>
+            <li>delete it, unless the law requires us to keep it;</li>
+            <li>stop using it, by withdrawing your consent;</li>
+            <li>let someone you nominate exercise these rights if you cannot.</li>
+          </ul>
+          <p>
+            Message or call {phone} or email <a href={`mailto:${s.email}`}>{s.email}</a>. We will reply as soon as we
+            can, and within 30 days at the latest.
+          </p>
+
+          <h2 class="text-style-h4">9. Complaints</h2>
+          <p>
+            If you are unhappy with how we handled your data, contact our grievance officer: [Name], {s.businessName},
+            {s.city}, {s.state} {s.pincode} · {phone} · {s.email}. If we do not resolve it, you can complain to the
+            Data Protection Board of India.
+          </p>
+
+          <h2 class="text-style-h4">10. Keeping it safe</h2>
+          <p>
+            We keep paper documents locked away and digital records on password-protected devices, and share them only
+            as described above. No method is perfectly secure, but we will tell you and the authorities promptly if a
+            breach affects your data, as the law requires.
+          </p>
+
+          <h2 class="text-style-h4">11. Children</h2>
+          <p>
+            This website is meant for adults. We do not knowingly collect data from anyone under 18 without a parent's
+            or guardian's consent.
+          </p>
+
+          <h2 class="text-style-h4">12. Changes</h2>
+          <p>
+            If we change this policy we will update the date at the top. If a change affects how we use data you
+            already gave us, we will ask for your consent again.
+          </p>
+        </RichText>
+      </Col>
+    </Row>
+  </Section>
+</Layout>

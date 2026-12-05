@@ -1,0 +1,86 @@
+---
+/**
+ * Three figures that say Ground Zero is real and quick: the Google rating,
+ * cars delivered, and how fast it replies. Read from Settings; a figure the
+ * owner hasn't filled in is left out.
+ */
+import Icon from "@/components/media/Icon.astro";
+import { getSettings } from "@/utils/content.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+const s = await getSettings();
+const reply = s.responseTime?.match(/(\d+)\s*min/i)?.[1];
+const stats = [
+  s.ratingValue && {
+    icon: "star",
+    value: `${s.ratingValue.toFixed(1)}`,
+    label: s.ratingCount ? `from ${s.ratingCount} Google reviews` : "Google rating",
+  },
+  s.deliveriesCount && { icon: "key", value: `${s.deliveriesCount}+`, label: "cars delivered in Assam" },
+  reply && { icon: "lightning", value: `${reply} min`, label: "usual reply time on WhatsApp" },
+].filter(Boolean) as { icon: string; value: string; label: string }[];
+---
+
+{
+  render && stats.length > 0 && (
+    <ul class="member-trust_wrap" aria-label="Ground Zero in numbers">
+      {stats.map((t) => (
+        <li class="member-trust_item">
+          <Icon name={t.icon} weight="fill" class="member-trust_icon" />
+          <span class="member-trust_value">{t.value}</span>
+          <span class="member-trust_label">{t.label}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .member-trust_wrap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-main);
+      list-style: none;
+    }
+
+    .member-trust_item {
+      display: grid;
+      align-content: start;
+      gap: 0.15rem;
+      margin: 0;
+      padding: var(--space-3);
+
+      & + & {
+        border-inline-start: var(--border-width) solid var(--border);
+      }
+    }
+
+    .member-trust_icon {
+      color: var(--positive-text);
+    }
+
+    .member-trust_value {
+      font-family: var(--secondary-family);
+      font-size: var(--h4);
+      font-weight: var(--secondary-black);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .member-trust_label {
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+      line-height: 1.35;
+    }
+  }
+</style>

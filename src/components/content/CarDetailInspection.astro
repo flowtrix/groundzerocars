@@ -1,0 +1,336 @@
+---
+/**
+ * The Ground Zero Checked report: the overall score as a ring, a bar for
+ * each of the five areas, the honest notes in the inspector's words, and the
+ * three declarations Assam buyers ask about first (flood, accident,
+ * odometer). A declaration not yet made shows as pending, never as a tick.
+ */
+import Icon from "@/components/media/Icon.astro";
+import type { Car } from "@/utils/content.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The car. */
+  car: Car;
+}
+
+const { render = true, car } = Astro.props;
+const d = car.data;
+const score = d.inspectionScore;
+const verdict = !score ? "" : score >= 9 ? "Excellent" : score >= 8 ? "Very good" : score >= 7 ? "Good" : "Fair";
+const areas = [
+  { label: "Engine & gearbox", value: d.inspectionEngine },
+  { label: "Body & paint", value: d.inspectionBody },
+  { label: "Electricals & AC", value: d.inspectionElectricals },
+  { label: "Tyres & brakes", value: d.inspectionTyres },
+  { label: "Interior", value: d.inspectionInterior },
+].filter((a): a is { label: string; value: number } => typeof a.value === "number");
+const declarations = [
+  { yes: d.floodFree, label: "Not flood-affected", detail: "Checked for water ingress, rust and silt under the carpets" },
+  { yes: d.accidentFree, label: "No major accident", detail: "No structural repair or chassis damage" },
+  { yes: d.odometerVerified, label: "Odometer verified", detail: "Reading matches service records and wear" },
+];
+const notes = d.inspectionNotes && !/^demo listing/i.test(d.inspectionNotes) ? d.inspectionNotes : undefined;
+---
+
+{
+  render && score && (
+    <div class="inspection_wrap">
+      <div class="inspection_summary">
+        <div class="inspection_ring" style={`--_score: ${score / 10}`} role="img" aria-label={`Overall score ${score.toFixed(1)} out of 10`}>
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="inspection_track" cx="60" cy="60" r="52" pathLength="100" />
+            <circle class="inspection_arc" cx="60" cy="60" r="52" pathLength="100" />
+          </svg>
+          <span class="inspection_score" aria-hidden="true">
+            <strong>{score.toFixed(1)}</strong>
+            <span>/10</span>
+          </span>
+        </div>
+        <div class="inspection_verdict">
+          <p class="inspection_badge">
+            <Icon name="seal-check" weight="fill" /> Ground Zero Checked
+          </p>
+          <p class="inspection_word">{verdict} condition</p>
+          <p class="inspection_how">
+            Inspected by our team before listing: engine, gearbox, body, electricals, tyres, brakes and paperwork.
+          </p>
+        </div>
+      </div>
+
+      {areas.length > 0 && (
+        <dl class="inspection_areas">
+          {areas.map((area) => (
+            <div class="inspection_area">
+              <dt>{area.label}</dt>
+              <dd>
+                <span class="inspection_bar" style={`--_value: ${area.value / 10}`} aria-hidden="true" />
+                <span class="inspection_value">
+                  {area.value}
+                  <span class="sr-only"> out of 10</span>
+                  <span aria-hidden="true">/10</span>
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {notes && (
+        <div class="inspection_notes">
+          <p class="inspection_notes-title">
+            <Icon name="note-pencil" weight="bold" /> What our inspector noted
+          </p>
+          <p class="inspection_notes-text">{notes}</p>
+        </div>
+      )}
+
+      <ul class="inspection_declarations">
+        {declarations.map((item) => (
+          <li class:list={["inspection_declaration", !item.yes && "pending"]}>
+            <Icon name={item.yes ? "check-circle" : "clock"} weight={item.yes ? "fill" : "bold"} />
+            <span>
+              <strong>{item.yes ? item.label : `${item.label}: being confirmed`}</strong>
+              <span>{item.detail}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .inspection_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .inspection_summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .inspection_ring {
+      position: relative;
+      flex: none;
+      width: 7.5rem;
+      height: 7.5rem;
+
+      & svg {
+        width: 100%;
+        height: 100%;
+        rotate: -90deg;
+      }
+    }
+
+    .inspection_track,
+    .inspection_arc {
+      fill: none;
+      stroke-width: 10;
+    }
+
+    .inspection_track {
+      stroke: var(--background-3);
+    }
+
+    .inspection_arc {
+      stroke: var(--positive-text);
+      stroke-linecap: round;
+      stroke-dasharray: calc(var(--_score) * 100) 100;
+    }
+
+    .inspection_score {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      padding-top: 2.6rem;
+      font-family: var(--secondary-family);
+      font-variant-numeric: tabular-nums;
+
+      & strong {
+        font-size: var(--h3);
+        font-weight: var(--secondary-black);
+        line-height: 1;
+        letter-spacing: var(--letter-spacing-tight);
+      }
+
+      & span {
+        font-size: var(--text-small);
+        color: var(--text-2);
+      }
+    }
+
+    .inspection_verdict {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .inspection_badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      margin: 0;
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-bold);
+      letter-spacing: var(--letter-spacing-wide);
+      text-transform: uppercase;
+      color: var(--positive-text);
+    }
+
+    .inspection_word {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h5);
+      font-weight: var(--secondary-bold);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .inspection_how {
+      margin: 0;
+      font-size: var(--text-small);
+      color: var(--text-2);
+    }
+
+    .inspection_areas {
+      display: grid;
+      gap: var(--space-3);
+      margin: 0;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--space-6);
+      }
+    }
+
+    .inspection_area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+
+      & dt {
+        font-size: var(--text-small);
+        font-weight: var(--primary-medium);
+      }
+
+      & dd {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        margin: 0;
+      }
+    }
+
+    .inspection_bar {
+      position: relative;
+      flex: 1;
+      height: 0.5rem;
+      overflow: hidden;
+      border-radius: var(--radius-round);
+      background-color: var(--background-3);
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: calc(var(--_value) * 100%);
+        border-radius: inherit;
+        background-color: var(--positive-text);
+      }
+    }
+
+    .inspection_value {
+      flex: none;
+      min-width: 2.75rem;
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+      text-align: end;
+    }
+
+    .inspection_notes {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding: var(--space-4);
+      border-radius: var(--radius-main);
+      background-color: var(--background-3);
+    }
+
+    .inspection_notes-title {
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+      margin: 0;
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+    }
+
+    .inspection_notes-text {
+      margin: 0;
+      font-size: var(--text-small);
+      color: var(--text-2);
+    }
+
+    .inspection_declarations {
+      display: grid;
+      gap: var(--space-3);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .inspection_declaration {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-main);
+
+      & > .icon {
+        flex: none;
+        font-size: 1.4rem;
+        color: var(--positive-text);
+      }
+
+      & > span {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        font-size: var(--text-xsmall);
+        color: var(--text-2);
+      }
+
+      & strong {
+        font-size: var(--text-small);
+        font-weight: var(--primary-semibold);
+        color: var(--text);
+      }
+
+      &.pending > .icon {
+        color: var(--notice-text);
+      }
+    }
+
+    /* Flex rows: the text-trim boxes would join them as items. */
+    .inspection_badge::before,
+    .inspection_badge::after,
+    .inspection_notes-title::before,
+    .inspection_notes-title::after {
+      content: none;
+    }
+  }
+</style>

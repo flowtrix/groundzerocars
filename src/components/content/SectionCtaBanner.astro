@@ -1,0 +1,107 @@
+---
+/**
+ * A closing call to action: heading, line and up to two buttons in a
+ * rounded panel. Variants: `default` (text left, buttons right from 62rem)
+ * and `centered`.
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import type { Section as SectionEntry } from "@/utils/content.ts";
+import { accentHtml } from "@/utils/sections.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry. */
+  section: SectionEntry;
+  /** How the banner is laid out. */
+  variant?: string;
+  /** Colour theme of the panel. */
+  theme?: ComponentProps<typeof Section>["theme"];
+};
+
+const { render = true, section, variant = "default", theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const d = section.data;
+const panelTheme = theme && theme !== "inherit" ? `theme-${theme}` : "theme-brand";
+---
+
+<Section render={render && Boolean(d.heading)} paddingTop={paddingTop} paddingBottom={paddingBottom} id={d.anchor} animate>
+  <div class:list={["cta-banner_wrap", panelTheme, variant === "centered" && "centered"]}>
+    <div class="cta-banner_copy">
+      {d.eyebrow && <Eyebrow>{d.eyebrow}</Eyebrow>}
+      <h2 class="cta-banner_title text-style-h2" set:html={accentHtml(d.heading)} />
+      {d.subheading && <p class="cta-banner_lede">{d.subheading}</p>}
+    </div>
+    <ButtonWrapper marginTop="0">
+      {d.buttonLabel && d.buttonHref && (
+        <Button element="link" href={d.buttonHref} size="large">
+          {d.buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
+        </Button>
+      )}
+      {d.button2Label && d.button2Href && (
+        <Button element="link" href={d.button2Href} emphasis="secondary" size="large">
+          {d.button2Label}
+        </Button>
+      )}
+    </ButtonWrapper>
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .cta-banner_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      width: 100%;
+      padding: var(--space-7) var(--space-5);
+      border-radius: var(--radius-xlarge);
+
+      @media (width >= 62rem) {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--space-9);
+      }
+
+      &.centered {
+        align-items: center;
+        text-align: center;
+
+        @media (width >= 62rem) {
+          flex-direction: column;
+        }
+
+        & .cta-banner_copy {
+          align-items: center;
+        }
+      }
+    }
+
+    .cta-banner_copy {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-3);
+    }
+
+    .cta-banner_title {
+      margin: 0;
+      max-width: 20ch;
+
+      & em {
+        font-style: italic;
+        color: var(--heading-accent);
+      }
+    }
+
+    .cta-banner_lede {
+      margin: 0;
+      max-width: 48ch;
+      font-size: var(--text-large);
+      color: var(--text-2);
+    }
+  }
+</style>

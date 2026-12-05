@@ -1,0 +1,296 @@
+---
+import Icon from "@/components/media/Icon.astro";
+import Button from "@/components/Button.astro";
+import ThemeToggle from "@/components/interactive/ThemeToggle.astro";
+import logo from "@/assets/logo/logo.svg";
+import { SITE_NAME } from "@/consts.ts";
+import {
+  getNav,
+  getSettings,
+  whatsappHref,
+  telHref,
+  displayPhone,
+} from "@/utils/content.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+const thisYear = new Date().getFullYear();
+const [settings, buy, company, help] = render
+  ? await Promise.all([
+      getSettings(),
+      getNav("footer-buy"),
+      getNav("footer-company"),
+      getNav("footer-help"),
+    ])
+  : [undefined, [], [], []];
+
+const groups = [
+  { title: "Buy", links: buy },
+  { title: "Ground Zero", links: company },
+  { title: "Help", links: help },
+];
+const socials = settings
+  ? [
+      { label: "Instagram", href: settings.instagram, icon: "instagram-logo" },
+      { label: "Facebook", href: settings.facebook, icon: "facebook-logo" },
+      { label: "YouTube", href: settings.youtube, icon: "youtube-logo" },
+    ].filter((s) => s.href)
+  : [];
+---
+
+{
+  render && settings && (
+    <footer class="footer_wrap">
+      <div class="footer_inner">
+        <div class="footer_top">
+          <div class="footer_brand">
+            <a class="footer_logo" href="/" aria-label={`${SITE_NAME} — home`}>
+              <Icon src={logo} variant="full-width" />
+            </a>
+            <p class="footer_tagline">{settings.tagline}</p>
+            <p class="footer_about text-style-small">
+              Checked, flood-free, honestly priced pre-owned cars in{" "}
+              {settings.city}, {settings.state} — and exclusive member offers
+              on new cars.
+            </p>
+            <div class="footer_cta">
+              <Button
+                element="link"
+                href={whatsappHref(settings.whatsapp, "Hi Ground Zero Cars!")}
+                emphasis="whatsapp"
+                size="small"
+                target="_blank"
+                rel="noopener"
+              >
+                <Icon name="whatsapp-logo" weight="fill" /> WhatsApp
+              </Button>
+              <Button
+                element="link"
+                href={telHref(settings.phone)}
+                emphasis="secondary"
+                size="small"
+              >
+                <Icon name="phone" weight="bold" /> {displayPhone(settings.phone)}
+              </Button>
+            </div>
+          </div>
+          <nav class="footer_nav" aria-label="Footer">
+            {groups.map((group) => (
+              <div class="footer_group">
+                <p class="footer_group-title text-style-eyebrow">{group.title}</p>
+                <ul class="footer_links">
+                  {group.links.map((link) => (
+                    <li>
+                      <a class="footer_link" href={link.data.href}>
+                        {link.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div class="footer_group">
+              <p class="footer_group-title text-style-eyebrow">Visit</p>
+              <address class="footer_address text-style-small">
+                {settings.addressLine}
+                <br />
+                {settings.city}, {settings.state} {settings.pincode}
+                <br />
+                {settings.hoursWeekdays}
+              </address>
+              <a class="footer_link" href={settings.mapUrl} target="_blank" rel="noopener">
+                Get directions
+              </a>
+            </div>
+          </nav>
+        </div>
+        <div class="footer_bottom">
+          <p class="footer_copyright text-style-xsmall">
+            &copy; <span id="year">{thisYear}</span>&nbsp;{SITE_NAME}, {settings.city}.
+            Ground Zero Cars is an independent dealer and referral partner. Brand names
+            belong to their owners. Prices are indicative until confirmed.
+          </p>
+          <div class="footer_meta">
+            {socials.map((s) => (
+              <a class="footer_social" href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+                <Icon name={s.icon} weight="regular" />
+              </a>
+            ))}
+            <ThemeToggle />
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+<script>
+  import { mount } from "@/utils/mount.ts";
+
+  // The visitor's clock, for a page built or cached in an earlier year.
+  mount("#year", (span) => {
+    span.textContent = String(new Date().getFullYear());
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    .footer_wrap {
+      display: flex;
+      justify-content: center;
+      padding-block: var(--section-space-small) var(--space-6);
+      padding-inline: var(--site-margin);
+      background-color: var(--background-2);
+      color: var(--text);
+      border-top: var(--border-width) solid var(--border);
+    }
+
+    .footer_inner {
+      width: 100%;
+      max-width: var(--max-width-main);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .footer_top {
+      display: grid;
+      gap: var(--space-8);
+
+      @media (width >= 62rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      }
+    }
+
+    .footer_brand {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      max-width: 26rem;
+    }
+
+    .footer_logo {
+      display: block;
+      width: 10rem;
+      color: var(--text);
+    }
+
+    .footer_tagline {
+      margin: var(--space-2) 0 0;
+      font-family: var(--secondary-family);
+      font-style: italic;
+      font-weight: var(--secondary-bold);
+      font-size: var(--h5);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .footer_about {
+      margin: 0;
+      color: var(--text-2);
+    }
+
+    .footer_cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-2);
+    }
+
+    .footer_nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-5);
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .footer_group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .footer_group-title {
+      margin: 0;
+      color: var(--text-2);
+    }
+
+    .footer_links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .footer_link {
+      color: var(--text);
+      font-size: var(--text-small);
+      text-decoration: none;
+      transition: color var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--positive-text);
+          text-decoration: underline;
+          text-underline-offset: 0.25em;
+        }
+      }
+    }
+
+    .footer_address {
+      margin: 0;
+      font-style: normal;
+      color: var(--text-2);
+    }
+
+    .footer_bottom {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      padding-top: var(--space-5);
+      border-top: var(--border-width) solid var(--border);
+
+      @media (width >= 48rem) {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer_copyright {
+      margin: 0;
+      max-width: 70ch;
+      color: var(--text-2);
+    }
+
+    .footer_meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .footer_social {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-round);
+      border: var(--border-width) solid var(--border);
+      color: var(--text);
+      font-size: 1.15rem;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--background-3);
+        }
+      }
+    }
+  }
+</style>

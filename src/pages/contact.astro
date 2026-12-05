@@ -1,0 +1,126 @@
+---
+import { render } from "astro:content";
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Row from "@/components/wrapper/Row.astro";
+import Col from "@/components/wrapper/Col.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import Accordion from "@/components/interactive/Accordion.astro";
+import AccordionItem from "@/components/interactive/AccordionItem.astro";
+import ContactChoices from "@/components/content/ContactChoices.astro";
+import ContactForm from "@/components/content/ContactForm.astro";
+import ContactMap from "@/components/content/ContactMap.astro";
+import { getSettings, getFaqs, whatsappHref } from "@/utils/content.ts";
+import { localBusiness, faqPage } from "@/utils/schema.ts";
+
+const s = await getSettings();
+
+// A few answers from each topic, taken in turn, so the snippet covers buying,
+// paperwork and finance rather than five questions about one of them.
+const topics = ["buying", "paperwork", "finance"];
+const pool = await getFaqs(topics);
+const picked = [0, 1]
+  .flatMap((i) => topics.map((t) => pool.filter((f) => f.data.category === t)[i]))
+  .filter((f) => f !== undefined);
+const faqs = await Promise.all(
+  picked.map(async (f) => ({
+    question: f.data.title,
+    answer: (f.body ?? "").replace(/<[^>]+>/g, "").trim(),
+    Content: (await render(f)).Content,
+  })),
+);
+
+const schema = [
+  localBusiness({
+    type: "AutoDealer",
+    name: s.businessName,
+    address: {
+      streetAddress: s.addressLine ?? s.city ?? "",
+      addressLocality: s.city ?? "Golaghat",
+      addressRegion: s.state,
+      postalCode: s.pincode,
+      addressCountry: "IN",
+    },
+    telephone: `+91${s.phone.replace(/\D/g, "").slice(-10)}`,
+    email: s.email,
+    url: "/contact",
+    // TODO: derive from a structured hours field in Settings once it exists.
+    openingHours: ["Mo-Su 09:00-20:00"],
+  }),
+  faqPage(faqs.map(({ question, answer }) => ({ question, answer }))),
+];
+---
+
+<Layout
+  title="Contact us: WhatsApp, call or visit"
+  description={`WhatsApp or call ${s.businessName} in ${s.city}, Assam. ${s.hoursWeekdays}. Ask about any car, book a home test drive or get a call back.`}
+  schema={schema}
+>
+  {/* Header and the three ways to reach us */}
+  <Section paddingTop="small" paddingBottom="small" gap="7">
+    <ContentWrapper>
+      <Eyebrow>Contact</Eyebrow>
+      <Heading class="margin-top-3" tag="h1" maxWidth={16}>Talk to a real person. We reply in <em>minutes.</em></Heading>
+      <Paragraph variant="large" maxWidth={50} class="color-text-2">
+        WhatsApp is fastest. Call if you'd rather talk. Or send a request and we'll call you back
+        when it suits you.
+      </Paragraph>
+    </ContentWrapper>
+    <ContactChoices />
+  </Section>
+
+  {/* The request form beside the map card */}
+  <Section paddingTop="small">
+    <Row rowGap="6">
+      <Col span={7}>
+        <ContactForm />
+      </Col>
+      <Col span={5}>
+        <ContactMap />
+      </Col>
+    </Row>
+  </Section>
+
+  {/* Quick answers */}
+  <Section paddingTop="small" paddingBottom="large">
+    <Row rowGap="6">
+      <Col span={4}>
+        <ContentWrapper>
+          <Eyebrow>Before you ask</Eyebrow>
+          <Heading class="margin-top-3" tag="h2" variant="h3">Quick answers</Heading>
+          <Paragraph class="color-text-2">
+            The questions people ask us most. Anything else, just ask on WhatsApp.
+          </Paragraph>
+          <ButtonWrapper>
+            <Button
+              element="link"
+              emphasis="secondary"
+              href={whatsappHref(s.whatsapp, "Hi Ground Zero Cars, I have a question.")}
+              target="_blank"
+              rel="noopener"
+            >
+              <Icon name="whatsapp-logo" weight="fill" /> Ask on WhatsApp
+            </Button>
+          </ButtonWrapper>
+        </ContentWrapper>
+      </Col>
+      <Col span={7} offset={1}>
+        <Accordion single>
+          {
+            faqs.map(({ question, Content }) => (
+              <AccordionItem heading={question}>
+                <Content />
+              </AccordionItem>
+            ))
+          }
+        </Accordion>
+      </Col>
+    </Row>
+  </Section>
+</Layout>

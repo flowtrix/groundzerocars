@@ -1,0 +1,241 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Row from "@/components/wrapper/Row.astro";
+import Col from "@/components/wrapper/Col.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import AboutCollage from "@/components/content/AboutCollage.astro";
+import AboutFounderNote from "@/components/content/AboutFounderNote.astro";
+import AboutStats from "@/components/content/AboutStats.astro";
+import AboutValues from "@/components/content/AboutValues.astro";
+import AboutInspect from "@/components/content/AboutInspect.astro";
+import SoldTestimonials from "@/components/content/SoldTestimonials.astro";
+import { getSettings, getSections, getTestimonials, whatsappHref } from "@/utils/content.ts";
+
+const s = await getSettings();
+const about = await getSections("about");
+const hero = about.find((x) => x.data.component === "hero")?.data;
+// The founder's quote and photo are shared with the home page's founder block.
+const founder = (await getSections("home")).find((x) => x.data.component === "founder")?.data;
+const testimonials = await getTestimonials(3);
+const handover = testimonials.find((t) => t.data.photo)?.data.photo;
+
+// "Founder name" is the seed's placeholder: until the owner fills it in, say "the founder".
+const founderName = s.founderName && !/^founder name$/i.test(s.founderName.trim()) ? s.founderName : undefined;
+const instagramHandle = s.instagram?.match(/instagram\.com\/([^/?#]+)/)?.[1];
+
+const stats = [
+  { value: `${s.deliveriesCount ?? 0}+`, label: "Cars delivered", note: "Across Golaghat, Jorhat and Upper Assam" },
+  { value: `${s.ratingValue ?? "5.0"}★`, label: "Average rating", note: `From ${s.ratingCount ?? 0} buyer reviews` },
+  { value: "5", label: "Areas checked on every car", note: "Scores published on each car's page" },
+  { value: "30–45", label: "Days for RC transfer", note: "Done by us; the new RC reaches your home" },
+];
+
+const values = [
+  {
+    icon: "eye",
+    title: "Honesty first",
+    text: "We photograph the scratches and say what's wrong before you ask. The price you see is a fair one, checked against the market.",
+  },
+  {
+    icon: "drop-slash",
+    title: "Flood-free, checked",
+    text: "Assam floods every year. We look under the carpets and seats for silt, rust and water lines. A flood-hit car is never listed.",
+  },
+  {
+    icon: "files",
+    title: "Paperwork done for you",
+    text: "Form 29 and 30, the bank NOC, insurance transfer and the RTO visit. We handle it and keep you posted on WhatsApp.",
+  },
+];
+
+const areas = [
+  {
+    icon: "engine",
+    title: "Engine & gearbox",
+    text: "A cold start, idle, smoke and a test drive on town roads and the highway.",
+    points: ["Cold start", "Oil leaks", "Clutch & gears", "Engine noise"],
+  },
+  {
+    icon: "paint-brush",
+    title: "Body & paint",
+    text: "Panel by panel, in daylight, with a paint gauge to find repaints and hidden repairs.",
+    points: ["Accident repairs", "Repaints", "Rust", "Glass & lamps"],
+  },
+  {
+    icon: "lightning",
+    title: "Electricals & AC",
+    text: "Everything with a switch, plus the battery, and how fast the AC cools on a hot day.",
+    points: ["AC cooling", "Battery", "Power windows", "Music & camera"],
+  },
+  {
+    icon: "tire",
+    title: "Tyres, brakes & suspension",
+    text: "Tread left on every tyre, brake feel, and noises over Golaghat's speed breakers.",
+    points: ["Tread depth", "Brake pads", "Shock absorbers", "Alignment"],
+  },
+  {
+    icon: "armchair",
+    title: "Interior & flood check",
+    text: "Seats, carpets and the boot floor lifted, looking for silt, damp and corrosion.",
+    points: ["Water lines", "Silt under carpets", "Odometer verified", "Smell & damp"],
+  },
+];
+---
+
+<Layout
+  title="About us, honest used cars in Golaghat"
+  description={`${s.businessName} is a pre-owned car dealer in ${s.city}, Assam. Every car is inspected, checked for flood damage and sold with the paperwork done for you.`}
+>
+  {/* Story: the founder and why Ground Zero exists */}
+  <Section paddingTop="small">
+    <Row rowGap="8" align="center">
+      <Col span={6}>
+        <ContentWrapper>
+          <Eyebrow>{hero?.eyebrow ?? "Our story"}</Eyebrow>
+          <Heading class="margin-top-3" tag="h1" maxWidth={15}>
+            {hero?.heading ?? <Fragment>A small-town dealer that runs on <em>trust.</em></Fragment>}
+          </Heading>
+          <Paragraph variant="large" maxWidth={48}>
+            {
+              hero?.subheading ??
+                `Ground Zero Cars started in ${s.city} with friends and family asking for help to find a good car. They wanted someone who would tell them the truth about it.`
+            }
+          </Paragraph>
+          <Paragraph maxWidth={52} class="color-text-2">
+            That is still the whole idea. {founderName ?? "Our founder"} inspects every car himself, photographs
+            its flaws, prices it fairly and stays on WhatsApp long after you drive home. In a town where everyone
+            knows everyone, a good name is the only thing worth keeping.
+          </Paragraph>
+          <AboutFounderNote
+            quote={founder?.heading}
+            name={founderName ?? "The founder"}
+            role={s.founderRole ?? `Founder, ${s.businessName}`}
+            photo={s.founderPhoto}
+          />
+        </ContentWrapper>
+      </Col>
+      <Col span={5} offset={1}>
+        <AboutCollage
+          main={founder?.image ?? s.founderPhoto}
+          side={handover ?? s.founderPhoto}
+          figure={`${s.deliveriesCount ?? 0}+`}
+          caption="happy buyers"
+        />
+      </Col>
+    </Row>
+  </Section>
+
+  {/* Numbers */}
+  <Section paddingTop="small" paddingBottom="small">
+    <AboutStats items={stats} />
+  </Section>
+
+  {/* Values */}
+  <Section gap="7">
+    <ContentWrapper>
+      <Eyebrow>What we stand for</Eyebrow>
+      <Heading class="margin-top-3" tag="h2" maxWidth={20}>Three promises we don't bend</Heading>
+    </ContentWrapper>
+    <AboutValues items={values} />
+  </Section>
+
+  {/* How we inspect a car */}
+  <Section paddingTop="small">
+    <Row rowGap="6">
+      <Col span={4}>
+        <ContentWrapper>
+          <Eyebrow>Ground Zero Checked</Eyebrow>
+          <Heading class="margin-top-3" tag="h2" variant="h3" maxWidth={16}>How we inspect a car</Heading>
+          <Paragraph class="color-text-2">
+            Five areas, the same way every time. Each car's page shows its scores and the honest flaws, so you
+            know what you're buying before you visit.
+          </Paragraph>
+          <ButtonWrapper>
+            <Button element="link" href="/cars" emphasis="secondary">
+              See checked cars <Icon name="arrow-right" weight="bold" />
+            </Button>
+          </ButtonWrapper>
+        </ContentWrapper>
+      </Col>
+      <Col span={7} offset={1}>
+        <AboutInspect areas={areas} />
+      </Col>
+    </Row>
+  </Section>
+
+  {/* What buyers say */}
+  <Section gap="7" render={testimonials.length > 0}>
+    <Row rowGap="4" align="end">
+      <Col span={8}>
+        <ContentWrapper>
+          <Eyebrow>In their words</Eyebrow>
+          <Heading class="margin-top-3" tag="h2" maxWidth={18}>People who bought from us</Heading>
+        </ContentWrapper>
+      </Col>
+      <Col span={4}>
+        <ButtonWrapper>
+          <Button element="link" variant="link" href="/sold">Recently delivered cars</Button>
+        </ButtonWrapper>
+      </Col>
+    </Row>
+    <SoldTestimonials items={testimonials} />
+  </Section>
+
+  {/* Instagram */}
+  <Section paddingTop="small" render={!!s.instagram}>
+    <Row rowGap="5" align="center">
+      <Col span={8}>
+        <ContentWrapper>
+          <Eyebrow>Follow along</Eyebrow>
+          <Heading class="margin-top-3" tag="h2" variant="h3" maxWidth={24}>
+            Every new arrival and every delivery, first on Instagram
+          </Heading>
+        </ContentWrapper>
+      </Col>
+      <Col span={4}>
+        <ButtonWrapper>
+          <Button element="link" emphasis="secondary" size="large" href={s.instagram} target="_blank" rel="noopener">
+            <Icon name="instagram-logo" weight="bold" /> {instagramHandle ? `@${instagramHandle}` : "Instagram"}
+          </Button>
+        </ButtonWrapper>
+      </Col>
+    </Row>
+  </Section>
+
+  {/* Call to action */}
+  <Section theme="brand" paddingBottom="large">
+    <Row rowGap="6" align="end">
+      <Col span={7}>
+        <ContentWrapper>
+          <Eyebrow>{s.tagline}</Eyebrow>
+          <Heading class="margin-top-3" tag="h2" maxWidth={16}>Come and see for yourself</Heading>
+          <Paragraph variant="large" maxWidth={44} class="color-text-2">
+            Browse the cars online, then visit us in {s.city}, or we'll bring one to your door for a test drive.
+          </Paragraph>
+        </ContentWrapper>
+      </Col>
+      <Col span={5}>
+        <ButtonWrapper>
+          <Button element="link" href="/cars" size="large">Browse cars</Button>
+          <Button
+            element="link"
+            emphasis="secondary"
+            size="large"
+            href={whatsappHref(s.whatsapp, "Hi Ground Zero Cars, I'd like to visit and see a few cars.")}
+            target="_blank"
+            rel="noopener"
+          >
+            <Icon name="whatsapp-logo" weight="fill" /> Plan a visit
+          </Button>
+        </ButtonWrapper>
+      </Col>
+    </Row>
+  </Section>
+</Layout>

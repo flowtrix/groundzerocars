@@ -1,0 +1,169 @@
+---
+/**
+ * How it works: the section's items as numbered steps joined by a line —
+ * down the left on phones, across the top from 62rem. Variants: `steps`
+ * (the default) and `cards` (each step on a card).
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import Icon from "@/components/media/Icon.astro";
+import Button from "@/components/Button.astro";
+import SectionIntro from "@/components/content/SectionIntro.astro";
+import type { Section as SectionEntry, SectionItem } from "@/utils/content.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry. */
+  section: SectionEntry;
+  /** The steps, in order. */
+  items: SectionItem[];
+  /** How the steps are drawn. */
+  variant?: string;
+  /** Colour theme of the section. */
+  theme?: ComponentProps<typeof Section>["theme"];
+};
+
+const { render = true, section, items, variant = "steps", theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const d = section.data;
+---
+
+<Section render={render && items.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="7" id={d.anchor} animate>
+  <SectionIntro eyebrow={d.eyebrow} heading={d.heading} subheading={d.subheading} />
+  <ol class:list={["steps_wrap", variant === "cards" && "cards"]} style={`--_count: ${items.length}`}>
+    {
+      items.map((item, i) => (
+        <li class="steps_item">
+          <span class="steps_marker" aria-hidden="true">
+            {item.data.icon ? <Icon name={item.data.icon} weight="bold" /> : String(i + 1)}
+          </span>
+          <span class="steps_body">
+            <span class="steps_number">Step {i + 1}</span>
+            <h3 class="steps_title">{item.data.title}</h3>
+            {item.data.text && <p class="steps_text">{item.data.text}</p>}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  {
+    d.buttonLabel && d.buttonHref && (
+      <Button element="link" href={d.buttonHref} emphasis="secondary">
+        {d.buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
+      </Button>
+    )
+  }
+</Section>
+
+<style is:global>
+  @layer components {
+    .steps_wrap {
+      --_marker: 3rem;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 62rem) {
+        --_marker: 3.5rem;
+        grid-template-columns: repeat(var(--_count), minmax(0, 1fr));
+        gap: var(--site-gutter);
+      }
+
+      &.cards .steps_item {
+        padding: var(--space-4);
+        border-radius: var(--radius-large);
+        background-color: var(--background-2);
+        border: var(--border-width) solid var(--border);
+      }
+    }
+
+    .steps_item {
+      position: relative;
+      display: flex;
+      gap: var(--space-4);
+
+      /* The line to the next step. */
+      &:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        top: calc(var(--_marker) + var(--space-1));
+        bottom: calc(var(--space-5) * -1 + var(--space-1));
+        left: calc(var(--_marker) / 2);
+        border-left: var(--border-width) dashed var(--border-strong);
+      }
+
+      @media (width >= 62rem) {
+        flex-direction: column;
+        gap: var(--space-5);
+
+        &:not(:last-child)::before {
+          top: calc(var(--_marker) / 2);
+          bottom: auto;
+          left: calc(var(--_marker) + var(--space-2));
+          right: calc(var(--site-gutter) * -1 + var(--space-2));
+          border-left: 0;
+          border-top: var(--border-width) dashed var(--border-strong);
+        }
+      }
+    }
+
+    .steps_wrap.cards .steps_item::before {
+      display: none;
+    }
+
+    .steps_marker {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: var(--_marker);
+      height: var(--_marker);
+      border-radius: var(--radius-round);
+      background-color: var(--background-2);
+      border: var(--border-width) solid var(--border-strong);
+      color: var(--text);
+      font-size: 1.3rem;
+    }
+
+    .steps_item:first-child .steps_marker {
+      background-color: var(--text);
+      border-color: var(--text);
+      color: var(--background);
+    }
+
+    .steps_body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding-top: 0.2rem;
+    }
+
+    .steps_number {
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      letter-spacing: var(--letter-spacing-wide);
+      text-transform: uppercase;
+      color: var(--positive-text);
+    }
+
+    .steps_title {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h5);
+      font-weight: var(--secondary-bold);
+      line-height: 1.2;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .steps_text {
+      margin: 0;
+      max-width: 34ch;
+      font-size: var(--text-small);
+      line-height: var(--line-height-huge);
+      color: var(--text-2);
+    }
+  }
+</style>

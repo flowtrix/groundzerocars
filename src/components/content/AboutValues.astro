@@ -1,0 +1,106 @@
+---
+/**
+ * What the business stands for, as cards: an icon, a short promise and the
+ * plain reason behind it. One column on a phone, three from 48rem. The first
+ * card is set in the brand theme to lead the row.
+ */
+import Icon from "@/components/media/Icon.astro";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The values, in order. */
+  items: { icon: string; title: string; text: string }[];
+  /** HTML tag for each card's title. */
+  headingTag?: "h3" | "h4";
+}
+
+const { render = true, items, headingTag: H = "h3" } = Astro.props;
+---
+
+{
+  render && items.length > 0 && (
+    <ul class="about-values_wrap">
+      {items.map((item, i) => (
+        <li class:list={["about-values_item", i === 0 && "theme-brand"]}>
+          <span class="about-values_icon" aria-hidden="true">
+            <Icon name={item.icon} weight="duotone" />
+          </span>
+          <H class="about-values_title">{item.title}</H>
+          <p class="about-values_text">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .about-values_wrap {
+      display: grid;
+      gap: var(--space-2);
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--site-gutter);
+      }
+    }
+
+    .about-values_item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding: var(--space-5) var(--space-4);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--card-radius);
+      background-color: var(--surface);
+      color: var(--text);
+
+      @media (width >= 30rem) {
+        padding: var(--space-6);
+      }
+
+      &.theme-brand {
+        border-color: transparent;
+        background-color: var(--background);
+      }
+    }
+
+    .about-values_icon {
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      margin-bottom: var(--space-4);
+      border-radius: var(--radius-main);
+      background-color: var(--accent-soft-background);
+      color: var(--accent-soft-text);
+      font-size: 1.6rem;
+
+      .theme-brand > & {
+        background-color: var(--accent-background);
+        color: var(--accent-text);
+      }
+    }
+
+    .about-values_title {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h4);
+      font-weight: var(--secondary-bold);
+      line-height: 1.15;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .about-values_text {
+      margin: 0;
+      font-size: var(--text-small);
+      line-height: 1.6;
+      color: var(--text-2);
+    }
+  }
+</style>

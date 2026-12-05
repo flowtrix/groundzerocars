@@ -1,0 +1,147 @@
+---
+/**
+ * "Budget by: Total price | Monthly EMI". Two radios styled as a segmented
+ * switch show one panel or the other through CSS alone (`:has()`), so it
+ * works without JavaScript. The default slot is the price panel, the `emi`
+ * slot the EMI one.
+ */
+import { uid } from "@/utils/unique-id.ts";
+import { slotContent } from "@/utils/slots.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The words before the switch. */
+  label?: string;
+  /** The first option. */
+  priceLabel?: string;
+  /** The second option. */
+  emiLabel?: string;
+  /** How big the switch is. */
+  size?: "small" | "main";
+}
+
+const {
+  render = true,
+  label = "Budget by",
+  priceLabel = "Total price",
+  emiLabel = "Monthly EMI",
+  size = "main",
+} = Astro.props;
+
+const name = uid("budget-mode");
+const price = render ? await slotContent(Astro.slots) : "";
+const emi = render ? await slotContent(Astro.slots, "emi") : "";
+---
+
+{
+  render && price && (
+    <div class:list={["mode-switch_wrap", size !== "main" && size]}>
+      <div class="mode-switch_head">
+        <span class="mode-switch_label" id={`${name}-label`}>
+          {label}
+        </span>
+        <div class="mode-switch_bar" role="radiogroup" aria-labelledby={`${name}-label`}>
+          <label class="mode-switch_option">
+            <input class="mode-switch_input" type="radio" name={name} value="price" checked />
+            <span>{priceLabel}</span>
+          </label>
+          <label class="mode-switch_option">
+            <input class="mode-switch_input" type="radio" name={name} value="emi" />
+            <span>{emiLabel}</span>
+          </label>
+        </div>
+      </div>
+      <div class="mode-switch_panel price" set:html={price} />
+      {emi && <div class="mode-switch_panel emi" set:html={emi} />}
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .mode-switch_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      width: 100%;
+      min-width: 0;
+
+      &:has(.mode-switch_input[value="emi"]:checked) .mode-switch_panel.price,
+      &:not(:has(.mode-switch_input[value="emi"]:checked)) .mode-switch_panel.emi {
+        display: none;
+      }
+
+      &.small .mode-switch_option {
+        min-height: 2.25rem;
+        padding-inline: 0.85rem;
+        font-size: var(--text-xsmall);
+      }
+    }
+
+    .mode-switch_head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .mode-switch_label {
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      color: var(--text-2);
+    }
+
+    .mode-switch_bar {
+      display: inline-flex;
+      padding: 0.2rem;
+      border-radius: var(--radius-round);
+      background-color: var(--background-3);
+      border: var(--border-width) solid var(--border);
+    }
+
+    .mode-switch_option {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding-inline: 1.1rem;
+      border-radius: var(--radius-round);
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+      color: var(--text-2);
+      cursor: pointer;
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        color var(--hover-duration) var(--hover-ease);
+
+      &:has(:checked) {
+        background-color: var(--text);
+        color: var(--background);
+      }
+
+      &:has(:focus-visible) {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: var(--focus-offset);
+      }
+
+      @media (hover: hover) {
+        &:not(:has(:checked)):hover {
+          color: var(--text);
+        }
+      }
+    }
+
+    .mode-switch_input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .mode-switch_panel {
+      min-width: 0;
+    }
+  }
+</style>

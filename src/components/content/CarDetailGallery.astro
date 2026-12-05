@@ -1,0 +1,518 @@
+---
+/**
+ * A car's photos: one at a time in a swipeable Slider with a "1/5" counter,
+ * thumbnails under it from 48rem, and every photo in a full-screen viewer,
+ * grouped by what it shows, opened by tapping any picture. A car with no
+ * photos yet shows its drawn side profile instead. Its inspection score sits
+ * on the photo, linked to the report. On phones the arrow row is left out:
+ * the photos swipe, and the counter opens them all, so the price comes up
+ * sooner.
+ */
+import Slider from "@/components/interactive/Slider.astro";
+import Modal from "@/components/interactive/Modal.astro";
+import Img from "@/components/media/Img.astro";
+import Icon from "@/components/media/Icon.astro";
+import CarVisual from "@/components/content/CarVisual.astro";
+import { photoGroups, type CarPhoto } from "@/utils/car-detail.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The photos, in the order shown. */
+  photos: CarPhoto[];
+  /** The car's name, for labels and the drawing. */
+  name: string;
+  /** The body type drawn while there are no photos. */
+  bodyType: string;
+  /** Booked or sold cars carry a chip over the first photo. */
+  status?: "available" | "booked" | "sold";
+  /** The Ground Zero Checked score out of 10, shown on the photo and linked to `#inspection`. */
+  score?: number;
+}
+
+const { render = true, photos, name, bodyType, status = "available", score } = Astro.props;
+const count = photos.length;
+const groups = photoGroups(photos);
+const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undefined;
+---
+
+{
+  render && (
+    <div class:list={["car-gallery_wrap", count === 0 && "empty"]} data-gallery>
+      <div class="car-gallery_stage">
+        {count > 0 ? (
+          <Slider label={`Photos of the ${name}`} variant="contained" xsmall={1} markers={false} loop={false}>
+            {photos.map((photo, i) => (
+              <button
+                type="button"
+                class:list={["car-gallery_open", photo.src.height > photo.src.width * 0.9 && "portrait"]}
+                data-modal-open="car-photos"
+                data-gallery-open={i}
+                data-category={photo.category}
+                aria-label={`Open photo ${i + 1} of ${count} full screen: ${photo.alt}`}
+              >
+                <Img
+                  src={photo.src}
+                  alt={photo.alt}
+                  variant="constrained"
+                  width={1280}
+                  sizes="(min-width: 62rem) 55vw, 100vw"
+                  fetchPriority={i === 0 ? "high" : "auto"}
+                />
+              </button>
+            ))}
+          </Slider>
+        ) : (
+          <div class="car-gallery_drawing">
+            <CarVisual bodyType={bodyType} label={name} ratio="4-3" />
+          </div>
+        )}
+        {count > 1 && (
+          <div class="car-gallery_caption">
+            <span data-gallery-category>{photos[0].category}</span>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="car-gallery_all" data-modal-open="car-photos" data-gallery-open="0">
+              View all {count} photos
+            </button>
+          </div>
+        )}
+        {chip && <span class:list={["car-gallery_chip", status]}>{chip}</span>}
+        {count > 0 && score && status !== "sold" && (
+          <a class="car-gallery_score" href="#inspection">
+            <Icon name="seal-check" weight="fill" />
+            <span>
+              Ground Zero Checked <strong>{score.toFixed(1)}/10</strong>
+            </span>
+          </a>
+        )}
+        {count > 0 && (
+          <button type="button" class="car-gallery_count" data-modal-open="car-photos" data-gallery-open="0">
+            <Icon name="images" weight="bold" />
+            <span class="sr-only">View all photos, now showing photo </span>
+            <span data-gallery-current>1</span>
+            <span aria-hidden="true">/</span>
+            <span class="sr-only"> of </span>
+            {count}
+          </button>
+        )}
+      </div>
+
+      {count > 1 && (
+        <ul class="car-gallery_thumbs" aria-label="Choose a photo">
+          {photos.map((photo, i) => (
+            <li>
+              <button
+                type="button"
+                class="car-gallery_thumb"
+                data-gallery-go={i}
+                aria-label={`Show photo ${i + 1}: ${photo.alt}`}
+                aria-current={i === 0 ? "true" : undefined}
+              >
+                <Img src={photo.src} alt="" variant="constrained" width={240} sizes="8rem" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {count > 0 && (
+        <Modal id="car-photos" variant="full-screen" aria-labelledby="car-photos-title" class="theme-dark">
+          <div class="car-gallery_viewer">
+            <header class="car-gallery_viewer-head">
+              <h2 class="car-gallery_viewer-title" id="car-photos-title">
+                {name}
+              </h2>
+              <p class="car-gallery_viewer-count">
+                {count} {count === 1 ? "photo" : "photos"}
+                {groups.length > 1 && <> · {groups.map((g) => `${g.photos.length} ${g.category.toLowerCase()}`).join(" · ")}</>}
+              </p>
+            </header>
+            {groups.map((group) => (
+              <section class="car-gallery_group" aria-label={group.category}>
+                {groups.length > 1 && <h3 class="car-gallery_group-title">{group.category}</h3>}
+                {group.photos.map((photo) => (
+                  <figure class="car-gallery_figure" id={`car-photo-${photo.index}`}>
+                    <Img
+                      src={photo.src}
+                      alt={photo.alt}
+                      variant="constrained"
+                      width={Math.min(1800, photo.src.width)}
+                    />
+                    <figcaption>{photo.alt}</figcaption>
+                  </figure>
+                ))}
+              </section>
+            ))}
+          </div>
+        </Modal>
+      )}
+    </div>
+  )
+}
+
+<script>
+  import { mount } from "@/utils/mount.ts";
+
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  mount("[data-gallery]", (root, signal) => {
+    const rail = root.querySelector<HTMLElement>(".slider_list");
+    const current = root.querySelector("[data-gallery-current]");
+    const category = root.querySelector("[data-gallery-category]");
+    const thumbs = [...root.querySelectorAll<HTMLButtonElement>("[data-gallery-go]")];
+    const dialog = document.getElementById("car-photos");
+    if (!rail) return;
+    const slides = [...rail.children] as HTMLElement[];
+
+    const width = () => {
+      const first = slides[0]?.getBoundingClientRect().width ?? 0;
+      return first + parseFloat(getComputedStyle(rail).columnGap || "0");
+    };
+    const index = () => Math.min(slides.length - 1, Math.max(0, Math.round(rail.scrollLeft / (width() || 1))));
+
+    let shown = -1;
+    const mark = () => {
+      const at = index();
+      if (at === shown) return;
+      shown = at;
+      if (current) current.textContent = String(at + 1);
+      const label = slides[at]?.querySelector<HTMLElement>("[data-category]")?.dataset.category;
+      if (category && label) category.textContent = label;
+      thumbs.forEach((thumb, i) => (i === at ? thumb.setAttribute("aria-current", "true") : thumb.removeAttribute("aria-current")));
+      const strip = thumbs[at]?.closest("ul");
+      if (strip && thumbs[at]) {
+        const { offsetLeft, offsetWidth } = thumbs[at].parentElement as HTMLElement;
+        if (offsetLeft < strip.scrollLeft || offsetLeft + offsetWidth > strip.scrollLeft + strip.clientWidth)
+          strip.scrollTo({ left: offsetLeft - strip.offsetLeft });
+      }
+    };
+    let frame = 0;
+    rail.addEventListener(
+      "scroll",
+      () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(mark);
+      },
+      { passive: true },
+    );
+
+    for (const thumb of thumbs)
+      thumb.addEventListener("click", () => {
+        const i = Number(thumb.dataset.galleryGo);
+        rail.scrollTo({ left: i * width(), behavior: calm.matches ? "auto" : "smooth" });
+      });
+
+    // The viewer opens on the photo that was tapped, once the dialog is up.
+    let wanted = 0;
+    root.addEventListener("click", (event) => {
+      const opener = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-gallery-open]") : null;
+      if (opener) wanted = opener.closest(".car-gallery_stage > :not(.slider_wrap)") ? index() : Number(opener.dataset.galleryOpen);
+    });
+    dialog?.addEventListener(
+      "modal-open",
+      () => {
+        if (wanted > 0)
+          requestAnimationFrame(() => document.getElementById(`car-photo-${wanted}`)?.scrollIntoView({ block: "start" }));
+      },
+      { signal },
+    );
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    .car-gallery_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      width: 100%;
+    }
+
+    .car-gallery_stage {
+      position: relative;
+    }
+
+    .car-gallery_open {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: var(--radius-large);
+      background-color: var(--background-3);
+      cursor: zoom-in;
+
+      @media (width >= 48rem) {
+        aspect-ratio: 3 / 2;
+      }
+
+      & img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      &.portrait img {
+        object-fit: contain;
+      }
+
+      &:focus-visible {
+        outline-offset: calc(var(--focus-width) * -2);
+      }
+    }
+
+    .car-gallery_drawing .car-visual_wrap {
+      border-radius: var(--radius-large);
+    }
+
+    .car-gallery_chip,
+    .car-gallery_count {
+      position: absolute;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      padding: 0.4em 0.8em;
+      border-radius: var(--radius-round);
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+      line-height: 1.2;
+    }
+
+    .car-gallery_chip {
+      top: var(--space-3);
+      left: var(--space-3);
+      pointer-events: none;
+
+      &.booked {
+        background-color: var(--notice-background);
+        color: var(--notice-text);
+      }
+
+      &.sold {
+        background-color: var(--sold-background);
+        color: var(--sold-text);
+      }
+    }
+
+    /* The counter sits on the photo, which the slider draws first. */
+    .car-gallery_count {
+      top: var(--space-3);
+      right: var(--space-3);
+      min-height: 2.75rem;
+      border: 0;
+      background-color: var(--overlay-background);
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(0.5rem);
+      cursor: pointer;
+    }
+
+    /* The trust mark at the photo's foot, on phones only: from 48rem the
+       arrow row sits under the photo and the price panel lists the score. */
+    .car-gallery_score {
+      position: absolute;
+      z-index: 1;
+      left: var(--space-3);
+      bottom: var(--space-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      min-height: 2.75rem;
+      padding: 0.4em 0.85em 0.4em 0.65em;
+      border-radius: var(--radius-round);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: var(--text-small);
+      font-weight: var(--primary-medium);
+      line-height: 1.2;
+      text-decoration: none;
+      box-shadow: 0 0.5rem 1.5rem -0.75rem var(--shadow-color);
+
+      & .icon {
+        flex: none;
+        font-size: 1.25em;
+        color: var(--positive-text);
+      }
+
+      & strong {
+        font-weight: var(--primary-bold);
+        font-variant-numeric: tabular-nums;
+      }
+
+      @media (hover: hover) {
+        &:hover strong {
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+      }
+
+      @media (width >= 48rem) {
+        display: none;
+      }
+    }
+
+    /* Phones swipe; the arrow row and its caption come back from 48rem. */
+    .car-gallery_stage .slider_controls {
+      display: none;
+    }
+
+    .car-gallery_stage .slider_wrap.is-ready .slider_controls:not(.is-empty) {
+      @media (width >= 48rem) {
+        display: flex;
+      }
+    }
+
+    /* Shares the slider's arrow row, at its left. */
+    .car-gallery_caption {
+      position: absolute;
+      left: 0;
+      right: 7rem;
+      bottom: 0;
+      display: none;
+      align-items: center;
+      gap: var(--space-1);
+      min-height: 2.6rem;
+      font-size: var(--text-small);
+      color: var(--text-2);
+
+      @media (width >= 48rem) {
+        display: flex;
+      }
+    }
+
+    .car-gallery_all {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--text);
+      font-weight: var(--primary-semibold);
+      text-decoration: underline;
+      text-decoration-color: var(--link-border);
+      text-underline-offset: 0.2em;
+      cursor: pointer;
+    }
+
+    .car-gallery_thumbs {
+      display: none;
+      gap: var(--space-2);
+      margin: 0;
+      padding: 0 0 var(--space-1);
+      overflow-x: auto;
+      list-style: none;
+      scrollbar-width: thin;
+
+      @media (width >= 48rem) {
+        display: flex;
+      }
+
+      & li {
+        flex: 0 0 6.5rem;
+      }
+    }
+
+    .car-gallery_thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      padding: 0;
+      overflow: hidden;
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-small);
+      background-color: var(--background-3);
+      opacity: 0.6;
+      cursor: pointer;
+      transition:
+        opacity var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease);
+
+      & img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      &[aria-current] {
+        opacity: 1;
+        border-color: var(--text);
+        box-shadow: inset 0 0 0 var(--border-width) var(--text);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+
+    .car-gallery_viewer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      width: 100%;
+      max-width: 72rem;
+      margin-inline: auto;
+    }
+
+    .car-gallery_viewer-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .car-gallery_viewer-title {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h4);
+      font-weight: var(--secondary-bold);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .car-gallery_viewer-count {
+      margin: 0;
+      font-size: var(--text-small);
+      color: var(--text-2);
+    }
+
+    .car-gallery_group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .car-gallery_group-title {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h6);
+      font-weight: var(--secondary-bold);
+      color: var(--text-2);
+    }
+
+    .car-gallery_figure {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin: 0;
+      scroll-margin-top: var(--space-4);
+
+      /* Never wider than the file itself, nor taller than the screen. */
+      & img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 82dvh;
+        border-radius: var(--radius-main);
+        object-fit: contain;
+      }
+
+      & figcaption {
+        font-size: var(--text-small);
+        color: var(--text-2);
+      }
+    }
+  }
+</style>

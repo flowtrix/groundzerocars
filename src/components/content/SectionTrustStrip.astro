@@ -1,0 +1,143 @@
+---
+/**
+ * Four short promises, each an icon, a title and a line, in one quiet bar.
+ * Variants: `compact` (a bar of cells divided by hairlines) and `default`
+ * (separate tiles).
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import Icon from "@/components/media/Icon.astro";
+import type { Section as SectionEntry, SectionItem } from "@/utils/content.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry. */
+  section: SectionEntry;
+  /** The promises shown. */
+  items: SectionItem[];
+  /** How the promises are laid out. */
+  variant?: string;
+  /** Colour theme of the section. */
+  theme?: ComponentProps<typeof Section>["theme"];
+};
+
+const {
+  render = true,
+  section,
+  items,
+  variant = "compact",
+  theme = "inherit",
+  paddingTop = "none",
+  paddingBottom = "small",
+} = Astro.props;
+const d = section.data;
+---
+
+<Section render={render && items.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} id={d.anchor}>
+  <ul class:list={["trust-strip_wrap", variant === "compact" && "compact"]} aria-label={d.heading || "Our promises"}>
+    {
+      items.map((item) => (
+        <li class="trust-strip_item">
+          {item.data.icon && (
+            <span class="trust-strip_icon">
+              <Icon name={item.data.icon} weight="bold" />
+            </span>
+          )}
+          <span class="trust-strip_text">
+            <span class="trust-strip_title">{item.data.title}</span>
+            {item.data.text && <span class="trust-strip_note">{item.data.text}</span>}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style is:global>
+  @layer components {
+    .trust-strip_wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 62rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--space-3);
+      }
+
+      &.compact {
+        gap: 0;
+        border-radius: var(--radius-large);
+        background-color: var(--background-2);
+        border: var(--border-width) solid var(--border);
+        overflow: hidden;
+
+        & .trust-strip_item {
+          border-radius: 0;
+          border: 0;
+          background: none;
+          box-shadow: inset calc(var(--border-width) * -1) calc(var(--border-width) * -1) 0 var(--border);
+        }
+      }
+    }
+
+    .trust-strip_item {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-2);
+      min-width: 0;
+      padding: var(--space-3);
+      border-radius: var(--radius-main);
+      background-color: var(--background-2);
+      border: var(--border-width) solid var(--border);
+
+      @media (width >= 48rem) {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-3);
+        padding: var(--space-4);
+      }
+    }
+
+    .trust-strip_icon {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-small);
+      background-color: var(--accent-soft-background);
+      color: var(--accent-soft-text);
+      font-size: 1.1rem;
+
+      @media (width >= 48rem) {
+        width: 2.75rem;
+        height: 2.75rem;
+        font-size: 1.3rem;
+      }
+    }
+
+    .trust-strip_text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .trust-strip_title {
+      font-size: var(--text-small);
+      font-weight: var(--primary-bold);
+      line-height: 1.25;
+    }
+
+    .trust-strip_note {
+      font-size: var(--text-xsmall);
+      line-height: 1.35;
+      color: var(--text-2);
+    }
+  }
+</style>

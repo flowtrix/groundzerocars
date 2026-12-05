@@ -1,0 +1,142 @@
+---
+/**
+ * The inspection, area by area: a numbered row for each part of the car
+ * with what it covers and the small things we look for, as tags.
+ */
+import Icon from "@/components/media/Icon.astro";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The areas, in the order we check them. */
+  areas: { icon: string; title: string; text: string; points?: string[] }[];
+  /** HTML tag for each area's title. */
+  headingTag?: "h3" | "h4";
+}
+
+const { render = true, areas, headingTag: H = "h3" } = Astro.props;
+---
+
+{
+  render && areas.length > 0 && (
+    <ol class="about-inspect_wrap">
+      {areas.map((area, i) => (
+        <li class="about-inspect_item">
+          <span class="about-inspect_count" aria-hidden="true">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <span class="about-inspect_icon" aria-hidden="true">
+            <Icon name={area.icon} weight="regular" />
+          </span>
+          <div class="about-inspect_body">
+            <H class="about-inspect_title">{area.title}</H>
+            <p class="about-inspect_text">{area.text}</p>
+            {area.points && area.points.length > 0 && (
+              <ul class="about-inspect_points" aria-label={`What we look for: ${area.title}`}>
+                {area.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .about-inspect_wrap {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: var(--border-width) solid var(--border-strong);
+    }
+
+    .about-inspect_item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-2) var(--space-3);
+      padding-block: var(--space-5);
+      border-bottom: var(--border-width) solid var(--border);
+
+      @media (width >= 48rem) {
+        grid-template-columns: 4rem auto minmax(0, 1fr);
+        gap: var(--space-4);
+        align-items: start;
+      }
+    }
+
+    .about-inspect_count {
+      display: none;
+      font-family: var(--secondary-family);
+      font-size: var(--h4);
+      font-weight: var(--secondary-black);
+      line-height: 1;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+      padding-top: 0.6rem;
+
+      @media (width >= 48rem) {
+        display: block;
+      }
+    }
+
+    .about-inspect_icon {
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-round);
+      border: var(--border-width) solid var(--border-strong);
+      background-color: var(--surface);
+      font-size: 1.4rem;
+    }
+
+    .about-inspect_body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding-top: 0.35rem;
+    }
+
+    .about-inspect_title {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h5);
+      font-weight: var(--secondary-bold);
+      line-height: 1.2;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .about-inspect_text {
+      margin: 0;
+      max-width: 52ch;
+      font-size: var(--text-small);
+      line-height: 1.6;
+      color: var(--text-2);
+    }
+
+    .about-inspect_points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: var(--space-1) 0 0;
+      padding: 0;
+      list-style: none;
+
+      & li {
+        padding: 0.3em 0.7em;
+        border-radius: var(--radius-xsmall);
+        background-color: var(--background-3);
+        font-size: var(--text-xsmall);
+        font-weight: var(--primary-medium);
+        line-height: 1.3;
+      }
+    }
+  }
+</style>

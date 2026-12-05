@@ -1,0 +1,105 @@
+---
+/**
+ * A row of proof figures, large and calm: each a number, a short label and
+ * a line that says what stands behind it. Two across on a phone, four wide.
+ */
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The figures, in order. */
+  items: { value: string; label: string; note?: string }[];
+}
+
+const { render = true, items } = Astro.props;
+---
+
+{
+  render && items.length > 0 && (
+    <dl class="about-stats_wrap">
+      {items.map((item) => (
+        <div class="about-stats_item">
+          <dt class="about-stats_label">{item.label}</dt>
+          <dd class="about-stats_value">{item.value}</dd>
+          {item.note && <dd class="about-stats_note">{item.note}</dd>}
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .about-stats_wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      margin: 0;
+      border-top: var(--border-width) solid var(--border);
+
+      @media (width >= 62rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .about-stats_item {
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-4) var(--space-3) var(--space-4) 0;
+      border-bottom: var(--border-width) solid var(--border);
+
+      &:nth-child(odd) {
+        padding-right: var(--space-4);
+        border-right: var(--border-width) solid var(--border);
+      }
+
+      &:nth-child(even) {
+        padding-left: var(--space-4);
+      }
+
+      @media (width >= 62rem) {
+        padding: var(--space-5) var(--space-5) var(--space-5) 0;
+        border-bottom: 0;
+
+        &:nth-child(n) {
+          padding-left: var(--space-5);
+          border-right: var(--border-width) solid var(--border);
+        }
+
+        &:first-child {
+          padding-left: 0;
+        }
+
+        &:last-child {
+          border-right: 0;
+        }
+      }
+    }
+
+    .about-stats_label {
+      order: 2;
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+      line-height: 1.35;
+    }
+
+    .about-stats_value {
+      order: 1;
+      margin: 0 0 var(--space-2);
+      font-family: var(--secondary-family);
+      font-size: var(--h2);
+      font-weight: var(--secondary-black);
+      line-height: 1;
+      letter-spacing: var(--letter-spacing-tighter);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .about-stats_note {
+      order: 3;
+      margin: 0.25rem 0 0;
+      font-size: var(--text-xsmall);
+      line-height: 1.45;
+      color: var(--text-2);
+    }
+  }
+</style>

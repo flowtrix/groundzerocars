@@ -1,0 +1,316 @@
+---
+// One car's page: the most important page on the site (PLAN.md §5.3).
+import { getImage } from "astro:assets";
+import { render } from "astro:content";
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import SectionIntro from "@/components/content/SectionIntro.astro";
+import Breadcrumbs from "@/components/global/Breadcrumbs.astro";
+import Slider from "@/components/interactive/Slider.astro";
+import Accordion from "@/components/interactive/Accordion.astro";
+import AccordionItem from "@/components/interactive/AccordionItem.astro";
+import Button from "@/components/Button.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Icon from "@/components/media/Icon.astro";
+import CarCard from "@/components/content/CarCard.astro";
+import CarDetailLayout from "@/components/content/CarDetailLayout.astro";
+import CarDetailGallery from "@/components/content/CarDetailGallery.astro";
+import CarDetailSummary from "@/components/content/CarDetailSummary.astro";
+import CarDetailBlock from "@/components/content/CarDetailBlock.astro";
+import CarDetailKeySpecs from "@/components/content/CarDetailKeySpecs.astro";
+import CarDetailInspection from "@/components/content/CarDetailInspection.astro";
+import CarDetailFounder from "@/components/content/CarDetailFounder.astro";
+import CarDetailTable from "@/components/content/CarDetailTable.astro";
+import CarDetailFeatures from "@/components/content/CarDetailFeatures.astro";
+import CarDetailEnquiry from "@/components/content/CarDetailEnquiry.astro";
+import EmiCalculator from "@/components/content/EmiCalculator.astro";
+import {
+  getCars,
+  getFaqs,
+  getFeatures,
+  getSettings,
+  carFacts,
+  carName,
+  carUrl,
+  carEnquiry,
+  type Car,
+} from "@/utils/content.ts";
+import { formatLakh, formatKm, formatNumber, formatMonthYear, ownerLabel, FUEL_LABEL, TRANSMISSION_LABEL } from "@/utils/inr.ts";
+import { carPhotos, getSimilarCars, specGroups } from "@/utils/car-detail.ts";
+import { product } from "@/utils/schema.ts";
+import { SITE_URL } from "@/consts.ts";
+
+export async function getStaticPaths() {
+  const cars = await getCars();
+  return cars.map((car) => ({ params: { slug: car.id }, props: { car } }));
+}
+
+const { car } = Astro.props as { car: Car };
+const d = car.data;
+const settings = await getSettings();
+const facts = await carFacts(car);
+const status = d.status;
+const sold = status === "sold";
+const url = new URL(carUrl(car), SITE_URL).href;
+const price = formatLakh(d.price);
+const message = carEnquiry(car, price, url);
+const photos = carPhotos(car);
+const features = await getFeatures(d.features);
+const similar = await getSimilarCars(car, 4);
+const specs = specGroups(car);
+const faqs = await Promise.all(
+  (await getFaqs(sold ? ["buying"] : ["buying", "paperwork"], 5)).map(async (faq) => ({ faq, ...(await render(faq)) })),
+);
+
+/* ---------------- paperwork ---------------- */
+
+const documents = [
+  { label: "RC (registration certificate)", value: "In hand", state: "yes", note: "Transfer to your name handled by us" },
+  { label: "Form 29 / 30", value: "Ready to sign", state: "yes", note: "Transfer of ownership forms" },
+  d.hypothecationCleared === undefined
+    ? { label: "Loan cleared (Form 35 / bank NOC)", value: "Being confirmed", state: "info" }
+    : d.hypothecationCleared
+      ? { label: "Loan cleared (Form 35 / bank NOC)", value: "Cleared", state: "yes", note: "No hypothecation on the RC" }
+      : { label: "Loan cleared (Form 35 / bank NOC)", value: "Being closed", state: "info", note: "Bank NOC before delivery" },
+  d.registrationState === "assam"
+    ? { label: "NOC (Form 28)", value: "Not needed", state: "yes", note: "Registered in Assam" }
+    : { label: "NOC (Form 28)", value: "Arranged by us", state: "info", note: `Registered outside Assam (${d.rto ?? "other state"})` },
+  d.insuranceType === "expired" || !d.insuranceType
+    ? { label: "Insurance", value: "Expired", state: "no", note: "Renewal arranged before delivery" }
+    : {
+        label: "Insurance",
+        value: d.insuranceType === "comprehensive" ? "Comprehensive" : "Third party",
+        state: "yes",
+        note: d.insuranceValidTill ? `Valid till ${formatMonthYear(d.insuranceValidTill)}` : undefined,
+      },
+  d.ncbTransferable === undefined
+    ? undefined
+    : { label: "No-claim bonus (NCB)", value: d.ncbTransferable ? "Transferable" : "Not transferable", state: d.ncbTransferable ? "yes" : "no" },
+  { label: "PUC (pollution certificate)", value: "Fresh at delivery", state: "info" },
+  d.serviceRecords === undefined
+    ? undefined
+    : {
+        label: "Service records",
+        value: d.serviceRecords ? "Available" : "Not available",
+        state: d.serviceRecords ? "yes" : "no",
+        note: d.serviceHistory === "authorised" ? "Authorised workshop" : d.serviceHistory === "mixed" ? "Authorised and local workshops" : undefined,
+      },
+  d.spareKey === undefined
+    ? undefined
+    : { label: "Spare key", value: d.spareKey ? "Available" : "Single key only", state: d.spareKey ? "yes" : "no" },
+].filter(Boolean) as { label: string; value: string; state: "yes" | "no" | "info"; note?: string }[];
+
+/* ---------------- SEO ---------------- */
+
+const ogImage = d.cover ? (await getImage({ src: d.cover.src, width: 1200, format: "jpg" })).src : undefined;
+// BaseHead adds " | Ground Zero Cars" (20 characters), so the page's own part
+// keeps to 40 to stay inside the 60 a results page shows: the first that fits.
+const fit = (max: number, ...options: string[]) => options.find((o) => o.length <= max) ?? options[options.length - 1];
+const name = carName(car);
+const soldIn = d.soldToCity || settings.city;
+const title = sold
+  ? fit(40, `${d.mfgYear} ${name}, sold in ${soldIn}`, `${d.mfgYear} ${d.model}, sold in ${soldIn}`, `${d.mfgYear} ${d.model}, sold`)
+  : fit(
+      40,
+      `Used ${d.mfgYear} ${name}, ${price}, Golaghat`,
+      `${d.mfgYear} ${name}, ${price}, Golaghat`,
+      `${d.mfgYear} ${d.model}, ${price}, Golaghat`,
+      `${d.mfgYear} ${name}, ${price}`,
+      `${d.mfgYear} ${d.model}, ${price}`,
+    );
+// Descriptions read best between 70 and 160 characters: the facts first,
+// then the inspection score while it fits.
+const specLine = `${formatKm(d.km)}, ${FUEL_LABEL[d.fuel]} ${TRANSMISSION_LABEL[d.transmission].toLowerCase()}, ${ownerLabel(d.owners)}`;
+const emiLine = `${price}, EMI from ₹${formatNumber(facts.monthly)}/month.`;
+const checked = d.inspectionScore ? ` Ground Zero Checked ${d.inspectionScore.toFixed(1)}/10.` : "";
+const description = sold
+  ? `${d.title} delivered to a family in ${soldIn}. See similar checked used cars for sale at Ground Zero Cars, Golaghat.`
+  : fit(
+      160,
+      `Used ${d.title} in Golaghat: ${specLine}. ${emiLine}${checked}`,
+      `Used ${d.title} in Golaghat: ${specLine}. ${emiLine}`,
+      `${d.title}: ${specLine}. ${emiLine}`,
+    );
+
+const base = product({
+  name: d.title,
+  url: carUrl(car),
+  description: d.summary,
+  image: ogImage,
+  sku: d.stockId,
+  brand: d.make,
+  offer: { price: d.price, priceCurrency: "INR", availability: sold ? "OutOfStock" : "InStock" },
+});
+const schema = {
+  ...base,
+  "@type": ["Product", "Car"],
+  model: carName(car),
+  vehicleModelDate: String(d.mfgYear),
+  productionDate: String(d.mfgYear),
+  itemCondition: "https://schema.org/UsedCondition",
+  bodyType: d.bodyType,
+  color: d.colour,
+  fuelType: FUEL_LABEL[d.fuel],
+  vehicleTransmission: TRANSMISSION_LABEL[d.transmission],
+  numberOfPreviousOwners: d.owners,
+  seatingCapacity: d.seats,
+  mileageFromOdometer: { "@type": "QuantitativeValue", value: d.km, unitCode: "KMT" },
+  vehicleEngine: d.engineCc
+    ? { "@type": "EngineSpecification", engineDisplacement: { "@type": "QuantitativeValue", value: d.engineCc, unitCode: "CMQ" } }
+    : undefined,
+  offers: {
+    ...(base.offers as object),
+    itemCondition: "https://schema.org/UsedCondition",
+    ...(status === "booked" && { availability: "https://schema.org/Reserved" }),
+    seller: { "@type": "AutoDealer", name: settings.businessName, telephone: `+91${settings.phone}` },
+  },
+};
+
+const actionBar = sold
+  ? {
+      title: "Sold",
+      caption: `${d.stockId} · delivered`,
+      message: `Hi Ground Zero Cars, I saw the ${d.title} (${d.stockId}) has been sold. Please find me a similar car, around ${price}.`,
+      whatsappLabel: "Find similar",
+    }
+  : {
+      title: price,
+      caption: `EMI ₹${formatNumber(facts.monthly)}/month`,
+      message,
+      whatsappLabel: status === "booked" ? "Waitlist" : "WhatsApp",
+    };
+---
+
+<Layout title={title} description={description} image={ogImage} schema={schema} actionBar={actionBar}>
+  {/* Breadcrumbs, photos, price panel and the car's details */}
+  <Section paddingTop="xsmall" paddingBottom="small" gap="4">
+    <Breadcrumbs
+      class="text-style-small"
+      items={[
+        { label: "Home", href: "/" },
+        { label: "Used cars", href: "/cars" },
+        { label: d.make, href: `/cars?brand=${encodeURIComponent(d.make)}` },
+        { label: carName(car) },
+      ]}
+    />
+    <CarDetailLayout panelLabel={sold ? "About this sale" : "Price and enquiry"}>
+      <CarDetailGallery slot="gallery" photos={photos} name={d.title} bodyType={d.bodyType} status={status} score={d.inspectionScore} />
+      <CarDetailSummary slot="panel" car={car} monthly={facts.monthly} priceDrop={facts.priceDrop} message={message} url={url} />
+
+      <CarDetailBlock id="overview" heading="Car overview">
+        <CarDetailKeySpecs car={car} />
+      </CarDetailBlock>
+
+      {
+        sold && (
+          <CarDetailBlock id="why" heading="About this delivery">
+            <CarDetailFounder highlights={d.highlights} note={d.founderNote} />
+          </CarDetailBlock>
+        )
+      }
+
+      {
+        !sold && d.inspectionScore && (
+          <CarDetailBlock
+            id="inspection"
+            heading="Ground Zero Checked report"
+            intro="Every car is inspected by us before it is listed. We tell you what we found, including the small flaws."
+          >
+            <CarDetailInspection car={car} />
+          </CarDetailBlock>
+        )
+      }
+
+      {
+        !sold && (
+          <CarDetailBlock id="why" heading="Why we like this car">
+            <CarDetailFounder highlights={d.highlights} note={d.founderNote} />
+          </CarDetailBlock>
+        )
+      }
+
+      {
+        !sold && (
+          <CarDetailBlock
+            id="documents"
+            heading="Documents & paperwork"
+            intro="Paperwork is where used-car deals go wrong. Here is where this car stands; we handle the RC transfer for you."
+          >
+            <CarDetailTable caption={`Documents for the ${d.title}`} columns={["Document", "Status"]} rows={documents} />
+          </CarDetailBlock>
+        )
+      }
+
+      {
+        !sold && (
+          <CarDetailBlock
+            id="emi"
+            heading="EMI calculator"
+            intro="Most of our buyers finance their car. Move the sliders to see a monthly figure that suits you."
+          >
+            <EmiCalculator price={d.price} carLabel={`${d.title} (${d.stockId})`} url={url} variant="column" />
+          </CarDetailBlock>
+        )
+      }
+
+      <CarDetailBlock id="specifications" heading="Full specifications" note="Specs: manufacturer data">
+        <Accordion openFirst>
+          {
+            specs.map((group) => (
+              <AccordionItem heading={group.title}>
+                <CarDetailTable caption={group.title} columns={["Specification", "Value"]} rows={group.rows} />
+              </AccordionItem>
+            ))
+          }
+        </Accordion>
+      </CarDetailBlock>
+
+      {
+        features.length > 0 && (
+          <CarDetailBlock id="features" heading="Features" intro={`${features.length} features we checked are working on this car.`}>
+            <CarDetailFeatures features={features} />
+          </CarDetailBlock>
+        )
+      }
+
+      {status === "available" && <CarDetailEnquiry car={car} />}
+
+      {
+        faqs.length > 0 && (
+          <CarDetailBlock id="questions" heading="Questions buyers ask">
+            <Accordion>
+              {faqs.map(({ faq, Content }) => (
+                <AccordionItem heading={faq.data.title}>
+                  <Content />
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </CarDetailBlock>
+        )
+      }
+    </CarDetailLayout>
+  </Section>
+
+  {/* Similar cars */}
+  {
+    similar.length > 0 && (
+      <Section id="similar" paddingTop="small" gap="6">
+        <SectionIntro
+          heading={sold ? "Cars like this one, for sale now" : "Similar cars"}
+          subheading={`Same body type or within ₹1.5 Lakh of ${price}, all Ground Zero Checked.`}
+          size="h3"
+        />
+        <Slider label="Similar cars" xsmall={1.15} small={2} medium={2.5} large={4} markers={false} loop={false}>
+          {similar.map((other) => (
+            <CarCard car={other} sizes="(min-width: 62rem) 25vw, (min-width: 30rem) 50vw, 85vw" />
+          ))}
+        </Slider>
+        <ButtonWrapper marginTop="0">
+          <Button element="link" emphasis="secondary" href="/cars">
+            Browse all used cars <Icon name="arrow-right" weight="bold" />
+          </Button>
+        </ButtonWrapper>
+      </Section>
+    )
+  }
+</Layout>

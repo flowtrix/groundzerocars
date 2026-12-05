@@ -1,0 +1,128 @@
+---
+/**
+ * An Indian mobile number field with a fixed +91 in front: the phone keypad,
+ * national-number autofill, a 10-digit check and a message that says what
+ * went wrong. LeadForm's script spaces it 98765 43210 and drops a pasted +91.
+ * Uses the shared field classes, so it sits in a form like any Input.
+ */
+import Icon from "@/components/media/Icon.astro";
+import { uid } from "@/utils/unique-id.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** Label text. */
+  label?: string;
+  /** Form-data key for this field. */
+  name?: string;
+  /** A line under the field saying why we ask. */
+  hint?: string;
+  /** Blocks sending until it has an answer, and puts an asterisk after the label. */
+  required?: boolean;
+}
+
+const {
+  render = true,
+  label = "Mobile number",
+  name = "phone",
+  hint,
+  required = true,
+} = Astro.props;
+
+const id = uid("phone");
+const errorId = `${id}-error`;
+const hintId = hint ? `${id}-hint` : undefined;
+---
+
+{
+  render && (
+    <div class="lead-phone_wrap">
+      <div class="field lead-phone_field">
+        <label for={id} class="field-label text-style-main">
+          <span>{label}</span>
+          {required && (
+            <span aria-hidden="true" class="field-star">
+              *
+            </span>
+          )}
+        </label>
+        <div class="lead-phone_control">
+          <span class="lead-phone_prefix" aria-hidden="true">
+            +91
+          </span>
+          <input
+            type="tel"
+            id={id}
+            name={name}
+            inputmode="tel"
+            autocomplete="tel-national"
+            placeholder="10-digit number"
+            pattern="[6-9][0-9]{4} ?[0-9]{5}"
+            minlength="10"
+            maxlength="16"
+            required={required}
+            aria-describedby={hintId}
+            data-error={errorId}
+            data-lead-phone
+            data-lead-label="Mobile"
+            class="field-control lead-phone_input text-style-main"
+          />
+        </div>
+        <p id={errorId} class="field-error text-style-small">
+          <Icon name="warning-circle" variant="small" aria-label="Error" />
+          Enter a 10-digit mobile number, like 98765 43210.
+        </p>
+      </div>
+      {hint && (
+        <p id={hintId} class="lead-phone_hint">
+          {hint}
+        </p>
+      )}
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .lead-phone_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .lead-phone_control {
+      position: relative;
+      display: block;
+    }
+
+    .lead-phone_prefix {
+      position: absolute;
+      inset-block: var(--border-width);
+      inset-inline-start: var(--border-width);
+      display: flex;
+      align-items: center;
+      padding-inline: 1em 0.75em;
+      border-inline-end: var(--border-width) solid var(--border);
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      pointer-events: none;
+    }
+
+    .lead-phone_input {
+      padding-inline-start: 4.25em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lead-phone_hint {
+      margin: 0;
+      font-size: var(--text-xsmall);
+      line-height: 1.5;
+      color: var(--text-2);
+
+      .lead-phone_wrap:has(:user-invalid) > & {
+        display: none;
+      }
+    }
+  }
+</style>

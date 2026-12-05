@@ -1,0 +1,174 @@
+---
+/**
+ * The facts a buyer checks first, each with its icon: year, kilometres,
+ * fuel, gearbox, owners, registration, insurance and colour; then the
+ * manufacturer figures worth a glance (airbags, crash rating, emission norm,
+ * drivetrain, boot, ground clearance) as small chips when known.
+ */
+import Icon from "@/components/media/Icon.astro";
+import type { Car } from "@/utils/content.ts";
+import { formatKm, formatMonthYear, ownerLabel, FUEL_LABEL, TRANSMISSION_LABEL, formatNumber } from "@/utils/inr.ts";
+import { emissionLabel, drivetrainShort } from "@/utils/car-detail.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The car. */
+  car: Car;
+}
+
+const { render = true, car } = Astro.props;
+const d = car.data;
+
+const regDiffers = d.regYear && d.regYear !== d.mfgYear;
+const insurance =
+  d.insuranceType === "expired"
+    ? "Expired"
+    : d.insuranceValidTill
+      ? `${d.insuranceType === "third-party" ? "Third party" : "Comprehensive"} · ${formatMonthYear(d.insuranceValidTill)}`
+      : undefined;
+
+const items = [
+  {
+    icon: "calendar-blank",
+    label: regDiffers ? "Mfg / Reg year" : "Year",
+    value: regDiffers ? `${d.mfgYear} / ${d.regYear}` : String(d.mfgYear),
+    sub: d.regYear ? `Registered ${[d.regMonth?.slice(0, 3), d.regYear].filter(Boolean).join(" ")}` : undefined,
+  },
+  { icon: "gauge", label: "Kilometres", value: formatKm(d.km) },
+  { icon: "gas-pump", label: "Fuel", value: FUEL_LABEL[d.fuel] },
+  {
+    icon: "steering-wheel",
+    label: "Transmission",
+    value: `${TRANSMISSION_LABEL[d.transmission]}${d.gears ? `, ${d.gears}-speed` : ""}`,
+  },
+  { icon: "user", label: "Ownership", value: ownerLabel(d.owners) },
+  {
+    icon: "map-pin",
+    label: "RTO",
+    value: d.rto ?? (d.registrationState === "assam" ? "Assam" : "Other state"),
+    sub: d.rtoCity,
+  },
+  { icon: "shield-check", label: "Insurance", value: insurance?.split(" · ")[0], sub: insurance?.split(" · ")[1] && `Valid till ${insurance.split(" · ")[1]}` },
+  { icon: "palette", label: "Colour", value: d.colour },
+].filter((item): item is { icon: string; label: string; value: string; sub?: string } => Boolean(item.value));
+
+const chips = [
+  d.airbags ? `${d.airbags} airbags` : undefined,
+  d.safetyRating ? `${d.safetyRating} safety` : undefined,
+  emissionLabel(d.emissionNorm),
+  drivetrainShort(d.drivetrain),
+  d.bootLitres ? `${formatNumber(d.bootLitres)} L boot` : undefined,
+  d.groundClearanceMm ? `${formatNumber(d.groundClearanceMm)} mm ground clearance` : undefined,
+  d.registrationState === "assam" ? "Assam registered, no NOC needed" : undefined,
+].filter(Boolean);
+---
+
+{
+  render && (
+    <div class="key-specs_wrap">
+      <dl class="key-specs_list">
+        {items.map((item) => (
+          <div class="key-specs_item">
+            <Icon name={item.icon} weight="regular" />
+            <dt class="key-specs_label">{item.label}</dt>
+            <dd class="key-specs_value">
+              {item.value}
+              {item.sub && <span class="key-specs_sub">{item.sub}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {chips.length > 0 && (
+        <ul class="key-specs_chips" aria-label="More at a glance">
+          {chips.map((chip) => (
+            <li>{chip}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .key-specs_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .key-specs_list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4) var(--space-3);
+      margin: 0;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      @media (width >= 62rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .key-specs_item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: var(--space-2);
+      align-items: start;
+
+      & .icon {
+        grid-row: 1 / span 2;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0.55rem;
+        border-radius: var(--radius-small);
+        background-color: var(--background-3);
+        color: var(--text);
+      }
+    }
+
+    .key-specs_label {
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+      line-height: 1.4;
+    }
+
+    .key-specs_value {
+      margin: 0;
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+      line-height: 1.35;
+    }
+
+    .key-specs_sub {
+      display: block;
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-regular);
+      color: var(--text-2);
+    }
+
+    .key-specs_chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0;
+      padding: var(--space-4) 0 0;
+      border-top: var(--border-width) dashed var(--border);
+      list-style: none;
+
+      & li {
+        padding: 0.3em 0.7em;
+        border: var(--border-width) solid var(--border);
+        border-radius: var(--radius-round);
+        font-size: var(--text-xsmall);
+        font-weight: var(--primary-medium);
+        color: var(--text-2);
+        line-height: 1.3;
+      }
+    }
+  }
+</style>

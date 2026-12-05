@@ -1,0 +1,121 @@
+---
+/**
+ * A car's features, grouped as buyers compare them (safety, comfort,
+ * technology, exterior), each with its icon.
+ */
+import Icon from "@/components/media/Icon.astro";
+import type { Feature } from "@/utils/content.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The car's features, from `getFeatures`. */
+  features: Feature[];
+}
+
+const { render = true, features } = Astro.props;
+const GROUPS = [
+  { id: "safety", label: "Safety" },
+  { id: "comfort", label: "Comfort & convenience" },
+  { id: "technology", label: "Technology & entertainment" },
+  { id: "exterior", label: "Exterior" },
+] as const;
+const groups = GROUPS.map((g) => ({ ...g, items: features.filter((f) => f.data.group === g.id) })).filter(
+  (g) => g.items.length > 0,
+);
+---
+
+{
+  render && groups.length > 0 && (
+    <div class="car-features_wrap">
+      {groups.map((group) => (
+        <div class="car-features_group">
+          <h3 class="car-features_title">
+            {group.label} <span class="car-features_count">{group.items.length}</span>
+          </h3>
+          <ul class="car-features_list">
+            {group.items.map((feature) => (
+              <li class="car-features_item">
+                <Icon name={feature.data.icon || "check"} weight="regular" />
+                <span>{feature.data.title}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .car-features_wrap {
+      display: grid;
+      gap: var(--space-5);
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--space-6);
+      }
+    }
+
+    .car-features_group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .car-features_title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      margin: 0;
+      font-family: var(--primary-family);
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+      letter-spacing: 0;
+      color: var(--text-2);
+    }
+
+    .car-features_count {
+      padding: 0 0.5em;
+      border-radius: var(--radius-round);
+      background-color: var(--background-3);
+      font-size: var(--text-xsmall);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .car-features_list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .car-features_item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-small);
+      font-weight: var(--primary-medium);
+
+      & .icon {
+        flex: none;
+        width: 2rem;
+        height: 2rem;
+        padding: 0.4rem;
+        border-radius: var(--radius-xsmall);
+        background-color: var(--accent-soft-background);
+        color: var(--accent-soft-text);
+      }
+    }
+
+    /* Flex rows: the text-trim boxes would join them as items. */
+    .car-features_title::before,
+    .car-features_title::after {
+      content: none;
+    }
+  }
+</style>

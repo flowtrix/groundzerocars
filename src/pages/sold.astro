@@ -1,0 +1,153 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Row from "@/components/wrapper/Row.astro";
+import Col from "@/components/wrapper/Col.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import CarCard from "@/components/content/CarCard.astro";
+import SoldSpotlight from "@/components/content/SoldSpotlight.astro";
+import SoldTestimonials from "@/components/content/SoldTestimonials.astro";
+import { getSettings, getSold, getTestimonials, carUrl, whatsappHref } from "@/utils/content.ts";
+
+const s = await getSettings();
+const sold = await getSold();
+const testimonials = await getTestimonials();
+
+// The spotlight: a testimonial that comes with a hand-over photo.
+const story = testimonials.find((t) => t.data.photo);
+const storyCar = story?.data.car ? sold.find((c) => c.id === story.data.car!.id) : undefined;
+const others = testimonials.filter((t) => t !== story);
+const towns = [...new Set(sold.map((c) => c.data.soldToCity).filter(Boolean))];
+
+const findMessage =
+  "Hi Ground Zero Cars, I saw your recently delivered cars. Please find me a car like this. My budget is ₹";
+---
+
+<Layout
+  title={`Recently sold used cars in ${s.city ?? "Golaghat"}`}
+  description={`${s.deliveriesCount}+ cars delivered by ${s.businessName} to buyers in ${s.city}, Jorhat, Dergaon and across Upper Assam. See the cars, the hand-overs and what buyers said.`}
+>
+  {/* Header */}
+  <Section paddingTop="small" paddingBottom="small">
+    <Row rowGap="6" align="end">
+      <Col span={7}>
+        <ContentWrapper>
+          <Eyebrow>Recently delivered</Eyebrow>
+          <Heading tag="h1" maxWidth={16}>Happy drivers across <em>Upper Assam.</em></Heading>
+          <Paragraph variant="large" maxWidth={48} class="color-text-2">
+            Every car here was inspected, priced fairly and handed over with the papers done. These are the
+            people who drove them home.
+          </Paragraph>
+        </ContentWrapper>
+      </Col>
+      <Col span={4} offset={1}>
+        <ButtonWrapper>
+          <Button
+            element="link"
+            emphasis="whatsapp"
+            size="large"
+            href={whatsappHref(s.whatsapp, findMessage)}
+            target="_blank"
+            rel="noopener"
+          >
+            <Icon name="whatsapp-logo" weight="fill" /> Find me a car like this
+          </Button>
+        </ButtonWrapper>
+        <Paragraph variant="small" class="color-text-2">
+          ★ {s.ratingValue} from {s.ratingCount} reviews · {s.deliveriesCount}+ cars delivered
+        </Paragraph>
+      </Col>
+    </Row>
+  </Section>
+
+  {/* One hand-over, told big */}
+  <Section paddingTop="none" paddingBottom="small" render={!!story?.data.photo}>
+    {
+      story?.data.photo && (
+        <SoldSpotlight
+          image={story.data.photo}
+          label={`Delivered in ${story.data.city ?? s.city}`}
+          quote={story.data.quote}
+          name={story.data.name}
+          car={story.data.carLabel}
+          href={storyCar ? carUrl(storyCar) : undefined}
+        />
+      )
+    }
+  </Section>
+
+  {/* The delivered cars */}
+  <Section gap="6" paddingTop="small" paddingBottom="small" render={sold.length > 0}>
+    <Row rowGap="3" align="end">
+      <Col span={8}>
+        <ContentWrapper>
+          <Eyebrow>The cars</Eyebrow>
+          <Heading tag="h2" maxWidth={20}>{sold.length} cars, now in new driveways</Heading>
+          {
+            towns.length > 0 && (
+              <Paragraph class="color-text-2">Delivered to {towns.join(", ")} and nearby.</Paragraph>
+            )
+          }
+        </ContentWrapper>
+      </Col>
+      <Col span={4}>
+        <ButtonWrapper>
+          <Button element="link" variant="link" href="/cars">See cars for sale now</Button>
+        </ButtonWrapper>
+      </Col>
+    </Row>
+    <Grid medium={3}>
+      {sold.map((car) => <CarCard car={car} variant="sold" sizes="(min-width: 62rem) 30vw, (min-width: 30rem) 50vw, 100vw" />)}
+    </Grid>
+  </Section>
+
+  {/* What buyers said */}
+  <Section gap="6" paddingTop="small" render={others.length > 0}>
+    <ContentWrapper>
+      <Eyebrow>In their words</Eyebrow>
+      <Heading tag="h2" maxWidth={20}>What buyers told us after</Heading>
+    </ContentWrapper>
+    <SoldTestimonials
+      items={others}
+      shareHref={whatsappHref(s.whatsapp, "Hi Ground Zero Cars, I bought my car from you. Here's my story:")}
+    />
+  </Section>
+
+  {/* Find me a car like this */}
+  <Section theme="dark" paddingBottom="large">
+    <Row rowGap="6" align="end">
+      <Col span={7}>
+        <ContentWrapper>
+          <Eyebrow>Your turn</Eyebrow>
+          <Heading tag="h2" maxWidth={18}>Want one like these? Tell us what you need.</Heading>
+          <Paragraph variant="large" maxWidth={46} class="color-text-2">
+            Share your budget and the kind of car you want. If it isn't in stock, we'll find it, check it and
+            bring it to you.
+          </Paragraph>
+        </ContentWrapper>
+      </Col>
+      <Col span={5}>
+        <ButtonWrapper>
+          <Button
+            element="link"
+            emphasis="whatsapp"
+            size="large"
+            href={whatsappHref(s.whatsapp, findMessage)}
+            target="_blank"
+            rel="noopener"
+          >
+            <Icon name="whatsapp-logo" weight="fill" /> Find me a car like this
+          </Button>
+          <Button element="link" emphasis="secondary" size="large" href="/cars">Browse cars for sale</Button>
+        </ButtonWrapper>
+      </Col>
+    </Row>
+  </Section>
+</Layout>

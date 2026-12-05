@@ -1,0 +1,274 @@
+---
+/**
+ * The new-car partner offer, from the partner named in the section's
+ * `filter` (default `maruti-suzuki`): the member benefit "up to ₹…", the
+ * section's two actions, and the popular models with ex-showroom "from"
+ * prices and each model's member benefit. Text only — never a maker's logo.
+ * Variants: `brand` (the default, meant for the brand theme) and `compact`
+ * (no model list).
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import Row from "@/components/wrapper/Row.astro";
+import Col from "@/components/wrapper/Col.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import SectionBodyIcon from "@/components/content/SectionBodyIcon.astro";
+import { getPartner, getNewCars, getSettings, type Section as SectionEntry } from "@/utils/content.ts";
+import { formatINR, formatLakh, formatMonthYear, BODY_LABEL } from "@/utils/inr.ts";
+import { accentHtml } from "@/utils/sections.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry; `filter` names the partner, `limit` caps the models. */
+  section: SectionEntry;
+  /** How the offer is laid out. */
+  variant?: string;
+  /** Colour theme of the section. */
+  theme?: ComponentProps<typeof Section>["theme"];
+};
+
+const { render = true, section, variant = "brand", theme = "brand", paddingTop, paddingBottom } = Astro.props;
+const d = section.data;
+const partnerId = d.filter?.split(",")[0]?.trim() || "maruti-suzuki";
+const [partner, settings] = await Promise.all([getPartner(partnerId), getSettings()]);
+const live = partner && partner.data.active !== false;
+const all = live ? await getNewCars(partnerId) : [];
+const models = [...all.filter((m) => m.data.popular), ...all.filter((m) => !m.data.popular)].slice(0, d.limit ?? 4);
+const p = partner?.data;
+const href = d.buttonHref ?? `/new-cars/${partnerId}`;
+---
+
+<Section render={render && Boolean(live)} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} id={d.anchor} class="overflow-clip" animate>
+  <Row align="center" rowGap="8">
+    <Col medium={12} large={variant === "compact" ? 12 : 5}>
+      <div class="partner-offer_copy">
+        {d.eyebrow && <Eyebrow>{d.eyebrow}</Eyebrow>}
+        {d.heading && <h2 class="partner-offer_title text-style-h2" set:html={accentHtml(d.heading)} />}
+        {d.subheading && <p class="partner-offer_lede">{d.subheading}</p>}
+        {p?.benefitUpTo && (
+          <p class="partner-offer_benefit">
+            <span class="partner-offer_benefit-kicker">Member benefit up to</span>
+            <span class="partner-offer_benefit-value">{formatINR(p.benefitUpTo)}</span>
+            <span class="partner-offer_benefit-note">extra, on top of showroom offers</span>
+          </p>
+        )}
+        <ButtonWrapper marginTop="0">
+          {d.buttonLabel && (
+            <Button element="link" href={href} emphasis="primary">
+              {d.buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
+            </Button>
+          )}
+          {d.button2Label && d.button2Href && (
+            <Button element="link" href={d.button2Href} emphasis="secondary">
+              <Icon name="identification-card" weight="bold" /> {d.button2Label}
+            </Button>
+          )}
+        </ButtonWrapper>
+        <p class="partner-offer_fine">
+          {p?.dealerName && <>With our partner, {p.dealerName}. </>}
+          {p?.validTill && <>Valid till {formatMonthYear(p.validTill)}. </>}
+          T&amp;C apply. {settings.businessName} is an independent referral partner.
+        </p>
+      </div>
+    </Col>
+    {
+      variant !== "compact" && models.length > 0 && (
+        <Col medium={12} large={6} offset={1}>
+          <ul class="partner-offer_models" aria-label="Popular models">
+            {models.map((m) => (
+              <li>
+                <a class="partner-offer_model" href={href}>
+                  <span class="partner-offer_art">
+                    <SectionBodyIcon type={m.data.bodyType} />
+                  </span>
+                  <span class="partner-offer_model-body">
+                    <span class="partner-offer_model-type">{BODY_LABEL[m.data.bodyType] ?? m.data.bodyType}</span>
+                    <span class="partner-offer_model-name">{m.data.model}</span>
+                    <span class="partner-offer_model-price">
+                      Ex-showroom from <strong>{formatLakh(m.data.priceFrom)}</strong>
+                    </span>
+                    {m.data.memberBenefit && (
+                      <span class="partner-offer_model-benefit">
+                        <Icon name="tag" weight="bold" /> Member saves {formatINR(m.data.memberBenefit)}
+                      </span>
+                    )}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Col>
+      )
+    }
+  </Row>
+</Section>
+
+<style is:global>
+  @layer components {
+    .partner-offer_copy {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-4);
+    }
+
+    .partner-offer_title {
+      margin: 0;
+      max-width: 20ch;
+
+      & em {
+        font-style: italic;
+        color: var(--heading-accent);
+      }
+    }
+
+    .partner-offer_lede {
+      margin: 0;
+      max-width: 46ch;
+      font-size: var(--text-large);
+      line-height: var(--line-height-huge);
+      color: var(--text-2);
+    }
+
+    .partner-offer_benefit {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin: var(--space-2) 0;
+      padding: var(--space-2) 0 var(--space-2) var(--space-4);
+      border-left: 0.25rem solid var(--accent-background);
+    }
+
+    .partner-offer_benefit-kicker,
+    .partner-offer_benefit-note {
+      font-size: var(--text-small);
+      color: var(--text-2);
+    }
+
+    .partner-offer_benefit-value {
+      font-family: var(--secondary-family);
+      font-size: var(--h1);
+      font-weight: var(--secondary-black);
+      line-height: 1;
+      letter-spacing: var(--letter-spacing-tighter);
+      color: var(--heading-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .partner-offer_fine {
+      margin: 0;
+      max-width: 52ch;
+      font-size: var(--text-xsmall);
+      line-height: 1.5;
+      color: var(--text-2);
+    }
+
+    .partner-offer_models {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 30rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-3);
+      }
+    }
+
+    .partner-offer_model {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-3);
+      height: 100%;
+      padding: var(--space-3);
+      border-radius: var(--radius-large);
+      background-color: var(--surface);
+      border: var(--border-width) solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color var(--hover-duration) var(--hover-ease);
+
+      @media (width >= 30rem) {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--space-4);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--border-strong);
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: var(--focus-offset);
+      }
+    }
+
+    .partner-offer_art {
+      flex-shrink: 0;
+      width: 6.5rem;
+      padding: var(--space-2);
+      border-radius: var(--radius-main);
+      background-color: var(--background-2);
+      color: var(--accent-soft-text);
+
+      @media (width >= 30rem) {
+        width: auto;
+        padding: var(--space-3) var(--space-5);
+      }
+    }
+
+    .partner-offer_model-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 0;
+    }
+
+    .partner-offer_model-type {
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+    }
+
+    .partner-offer_model-name {
+      font-family: var(--secondary-family);
+      font-size: var(--h5);
+      font-weight: var(--secondary-bold);
+      line-height: 1.15;
+    }
+
+    .partner-offer_model-price {
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+
+      & strong {
+        color: var(--text);
+        font-weight: var(--primary-bold);
+      }
+    }
+
+    .partner-offer_model-benefit {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      align-self: start;
+      margin-top: 0.35rem;
+      padding: 0.3em 0.65em;
+      border-radius: var(--radius-round);
+      background-color: color-mix(in lab, var(--accent-background) 20%, transparent);
+      color: var(--text);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-bold);
+      line-height: 1.2;
+    }
+  }
+</style>

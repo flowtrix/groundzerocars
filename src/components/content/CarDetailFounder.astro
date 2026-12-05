@@ -1,0 +1,163 @@
+---
+/**
+ * Why this car: its highlights as a ticked list, and the founder's own note
+ * on it with his photo and name. In a small town people buy from people.
+ */
+import Img from "@/components/media/Img.astro";
+import Icon from "@/components/media/Icon.astro";
+import { getSettings } from "@/utils/content.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** Highlights, one per line. */
+  highlights?: string;
+  /** The founder's note on this car. */
+  note?: string;
+}
+
+const { render = true, highlights, note } = Astro.props;
+const settings = await getSettings();
+const points = (highlights ?? "")
+  .split("\n")
+  .map((line) => line.trim())
+  .filter(Boolean);
+const named = settings.founderName && !/^founder name$/i.test(settings.founderName);
+---
+
+{
+  render && (points.length > 0 || note) && (
+    <div class="car-founder_wrap">
+      {points.length > 0 && (
+        <ul class="car-founder_points">
+          {points.map((point) => (
+            <li>
+              <Icon name="check-circle" weight="fill" />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {note && (
+        <figure class="car-founder_note">
+          <Icon name="quotes" weight="fill" class="car-founder_quote-mark" />
+          <blockquote class="car-founder_quote">
+            <p>{note}</p>
+          </blockquote>
+          <figcaption class="car-founder_by">
+            {settings.founderPhoto && (
+              <span class="car-founder_photo">
+                <Img src={settings.founderPhoto.src} alt="" variant="constrained" width={112} sizes="3.5rem" />
+              </span>
+            )}
+            <span class="car-founder_name">
+              <strong>{named ? settings.founderName : "From the founder"}</strong>
+              <span>{settings.founderRole}</span>
+            </span>
+          </figcaption>
+        </figure>
+      )}
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .car-founder_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .car-founder_points {
+      display: grid;
+      gap: var(--space-2) var(--space-5);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      & li {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-2);
+        font-weight: var(--primary-medium);
+      }
+
+      & .icon {
+        flex: none;
+        margin-top: 0.2em;
+        color: var(--positive-text);
+      }
+    }
+
+    .car-founder_note {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      margin: 0;
+      padding: var(--space-5);
+      border-radius: var(--radius-main);
+      background-color: var(--accent-soft-background);
+      color: var(--text);
+    }
+
+    .car-founder_quote-mark {
+      font-size: 2rem;
+      color: var(--accent-soft-text);
+    }
+
+    .car-founder_quote {
+      margin: 0;
+
+      & p {
+        margin: 0;
+        font-family: var(--secondary-family);
+        font-size: var(--h5);
+        font-weight: var(--secondary-bold);
+        line-height: 1.4;
+        letter-spacing: var(--letter-spacing-tight);
+        text-wrap: pretty;
+      }
+    }
+
+    .car-founder_by {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .car-founder_photo {
+      flex: none;
+      width: 3.5rem;
+      height: 3.5rem;
+      overflow: hidden;
+      border-radius: var(--radius-round);
+      background-color: var(--background-3);
+
+      & img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .car-founder_name {
+      display: flex;
+      flex-direction: column;
+      font-size: var(--text-small);
+
+      & strong {
+        font-weight: var(--primary-semibold);
+      }
+
+      & span {
+        color: var(--text-2);
+      }
+    }
+  }
+</style>

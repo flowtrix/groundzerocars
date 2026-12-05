@@ -1,0 +1,272 @@
+---
+/**
+ * The partner offer's opening band: the headline, the member benefit as the
+ * biggest figure on the page, validity, the two actions, the showroom and the
+ * referral-partner disclaimer, with the member card beside it. Brand theme.
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import Row from "@/components/wrapper/Row.astro";
+import Col from "@/components/wrapper/Col.astro";
+import Heading from "@/components/typography/Heading.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import Breadcrumbs from "@/components/global/Breadcrumbs.astro";
+import MembershipCard from "@/components/content/MembershipCard.astro";
+import MembershipTicks from "@/components/content/MembershipTicks.astro";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "theme" | "paddingTop" | "paddingBottom"> & {
+  /** The trail from the home page to this one. */
+  breadcrumbs?: { label: string; href?: string }[];
+  /** The small line above the headline. */
+  eyebrow?: string;
+  /** The headline. A word containing "member" is picked out in the accent colour. */
+  heading: string;
+  /** The benefit figure, such as `₹15,000`. */
+  benefit?: string;
+  /** The line under the benefit figure. */
+  benefitNote?: string;
+  /** One or two sentences under the figure. */
+  summary?: string;
+  /** When the offer ends, such as `31 Jan 2027`. */
+  validTill?: string;
+  /** Shown while the partner has not yet confirmed the terms in writing. */
+  provisional?: boolean;
+  /** The showroom, such as `Authorised Maruti Suzuki Arena dealer, Golaghat`. */
+  dealer?: string;
+  /** The referral-partner disclaimer. */
+  legal?: string;
+  /** Where the main button goes. */
+  formHref?: string;
+  /** The prefilled WhatsApp link. */
+  whatsappHref: string;
+  /** Reassurances listed at the foot of the band. */
+  ticks?: string[];
+};
+
+const {
+  render = true,
+  breadcrumbs = [],
+  eyebrow,
+  heading,
+  benefit,
+  benefitNote = "on top of the showroom's own offers",
+  summary,
+  validTill,
+  provisional = false,
+  dealer,
+  legal,
+  formHref = "#member-price",
+  whatsappHref,
+  ticks = [],
+  theme = "brand",
+  paddingTop = "small",
+  paddingBottom = "medium",
+} = Astro.props;
+
+// The member word takes the accent; the rest of the headline stays as written.
+const parts = heading.split(/(member[-\s]only|members?)/i);
+---
+
+<Section render={render} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6">
+  <Breadcrumbs items={breadcrumbs} render={breadcrumbs.length > 0} />
+  <Row align="center" rowGap="8">
+    <Col span={7}>
+      <div class="new-car-hero_copy">
+        {eyebrow && (
+          <p class="new-car-hero_eyebrow">
+            <Icon name="seal-percent" weight="fill" />
+            {eyebrow}
+          </p>
+        )}
+        <Heading tag="h1" variant="h1">
+          {parts.map((part, i) => (i % 2 ? <em class="new-car-hero_accent">{part}</em> : part))}
+        </Heading>
+        {benefit && (
+          <p class="new-car-hero_benefit">
+            <span class="new-car-hero_benefit-label">Extra member benefit, up to</span>
+            <span class="new-car-hero_benefit-figure">{benefit}</span>
+            <span class="new-car-hero_benefit-note">{benefitNote}</span>
+          </p>
+        )}
+        {summary && (
+          <p class="new-car-hero_summary text-style-large">{summary}</p>
+        )}
+        {validTill && (
+          <p class="new-car-hero_valid">
+            <Icon name="calendar-check" weight="bold" />
+            <span>
+              Valid till <strong>{validTill}</strong> · T&amp;C apply
+            </span>
+          </p>
+        )}
+        <ButtonWrapper marginTop="0">
+          <Button element="link" href={formHref} size="large" data-member-jump>
+            Get my free Member ID
+          </Button>
+          <Button element="link" href={whatsappHref} emphasis="whatsapp" size="large" target="_blank" rel="noopener">
+            <Icon name="whatsapp-logo" weight="fill" /> Ask on WhatsApp
+          </Button>
+        </ButtonWrapper>
+        <div class="new-car-hero_fine">
+          {dealer && (
+            <p class="new-car-hero_dealer">
+              <Icon name="storefront" weight="bold" />
+              <span>{dealer}</span>
+            </p>
+          )}
+          {legal && <p class="new-car-hero_legal">{legal}</p>}
+          {provisional && (
+            <p class="new-car-hero_legal">
+              Benefit amounts are being finalised with the showroom. Yours is confirmed in writing before you book.
+            </p>
+          )}
+        </div>
+      </div>
+    </Col>
+    <Col span={5}>
+      <MembershipCard variant="hero" benefit={benefit} validTill={validTill} memberId="GZ-M-0042" />
+    </Col>
+  </Row>
+  {ticks.length > 0 && (
+    <div class="new-car-hero_ticks">
+      <MembershipTicks items={ticks} label="Why book through Ground Zero" spread />
+    </div>
+  )}
+</Section>
+
+<style is:global>
+  @layer components {
+    .new-car-hero_copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+
+      & > * {
+        margin: 0;
+      }
+    }
+
+    .new-car-hero_eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 0.4em 0.9em 0.4em 0.6em;
+      border: var(--border-width) solid var(--border-strong);
+      border-radius: var(--radius-round);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      letter-spacing: 0.02em;
+
+      & .icon {
+        color: var(--heading-accent);
+        font-size: 1.3em;
+      }
+    }
+
+    .new-car-hero_accent {
+      color: var(--heading-accent);
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    .new-car-hero_benefit {
+      display: grid;
+      gap: 0.1rem;
+      padding-inline-start: var(--space-4);
+      border-inline-start: 0.25rem solid var(--accent-background);
+    }
+
+    .new-car-hero_benefit-label,
+    .new-car-hero_benefit-note {
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+      color: var(--text-2);
+    }
+
+    .new-car-hero_benefit-label {
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .new-car-hero_benefit-figure {
+      font-family: var(--secondary-family);
+      font-size: var(--display);
+      font-weight: var(--secondary-black);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      letter-spacing: var(--letter-spacing-tight);
+      color: var(--heading-accent);
+    }
+
+    .new-car-hero_summary {
+      max-width: 52ch;
+      color: var(--text-2);
+    }
+
+    .new-car-hero_valid {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      font-size: var(--text-small);
+
+      & .icon {
+        color: var(--heading-accent);
+        font-size: 1.2em;
+      }
+    }
+
+    .new-car-hero_fine {
+      display: grid;
+      gap: var(--space-2);
+      padding-top: var(--space-4);
+      border-top: var(--border-width) solid var(--border);
+
+      & p {
+        margin: 0;
+      }
+    }
+
+    .new-car-hero_dealer {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+
+      & .icon {
+        flex: none;
+        color: var(--heading-accent);
+        font-size: 1.2em;
+      }
+    }
+
+    .new-car-hero_legal {
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .new-car-hero_ticks {
+      width: 100%;
+      padding: var(--space-4) var(--space-5);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-main);
+      background-color: color-mix(in lab, var(--background-2) 60%, transparent);
+    }
+
+    /* Flex and grid text: the text-trim boxes would join them as items. */
+    .new-car-hero_eyebrow::before,
+    .new-car-hero_eyebrow::after,
+    .new-car-hero_benefit::before,
+    .new-car-hero_benefit::after,
+    .new-car-hero_valid::before,
+    .new-car-hero_valid::after,
+    .new-car-hero_dealer::before,
+    .new-car-hero_dealer::after {
+      content: none;
+    }
+  }
+</style>

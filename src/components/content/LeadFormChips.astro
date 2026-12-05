@@ -1,0 +1,183 @@
+---
+/**
+ * A short question as a row of pills (fuel, owners, time to call): native
+ * radios in a fieldset, or checkboxes with `multiple`, each pill at least
+ * 44px tall, outlined at rest and inked when chosen. A required group shows
+ * its message under the pills when it is left empty.
+ */
+import Icon from "@/components/media/Icon.astro";
+import { uid } from "@/utils/unique-id.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The question, shown above the pills. */
+  legend: string;
+  /** Form-data key the radios share. */
+  name: string;
+  /** The answers. */
+  options: { value: string; label: string }[];
+  /** Value of the answer picked at first. */
+  value?: string;
+  /** Lets the visitor pick several, as checkboxes. */
+  multiple?: boolean;
+  /** Message shown when the group is left without a pick. */
+  error?: string;
+  /** Blocks sending until one is picked, and puts an asterisk after the question. */
+  required?: boolean;
+}
+
+const {
+  render = true,
+  legend,
+  name,
+  options,
+  value,
+  multiple = false,
+  error = "Please pick one.",
+  required = false,
+} = Astro.props;
+
+const id = uid("chips");
+---
+
+{
+  render && options.length > 0 && (
+    <fieldset class="lead-chips_wrap" data-lead-required={required ? "" : undefined}>
+      <legend class="field-label text-style-main lead-chips_legend">
+        <span>{legend}</span>
+        {required && (
+          <span aria-hidden="true" class="field-star">
+            *
+          </span>
+        )}
+      </legend>
+      <div class="lead-chips_list">
+        {options.map((o, i) => (
+          <label class="lead-chips_item" for={`${id}-${i}`}>
+            <input
+              type={multiple ? "checkbox" : "radio"}
+              class="lead-chips_input"
+              id={`${id}-${i}`}
+              name={name}
+              value={o.value}
+              checked={o.value === value}
+              required={required && !multiple}
+            />
+            <Icon name="check" weight="bold" class="lead-chips_tick" />
+            <span class="lead-chips_label">{o.label}</span>
+          </label>
+        ))}
+      </div>
+      {required && (
+        <p class="lead-chips_error text-style-small">
+          <Icon name="warning-circle" variant="small" aria-label="Error" />
+          {error}
+        </p>
+      )}
+    </fieldset>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .lead-chips_wrap {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .lead-chips_legend {
+      padding: 0;
+      margin-bottom: var(--space-2);
+    }
+
+    .lead-chips_list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+    }
+
+    .lead-chips_item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      min-height: 2.75rem;
+      padding: 0.5em 1.1em;
+      border: var(--border-width) solid var(--border-strong);
+      border-radius: var(--radius-round);
+      background-color: var(--background-2);
+      color: var(--text);
+      font-size: var(--text-small);
+      font-weight: var(--primary-medium);
+      line-height: 1.2;
+      cursor: pointer;
+      user-select: none;
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease),
+        color var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover:not(:has(:checked)) {
+          border-color: var(--text);
+        }
+      }
+
+      &:has(:checked) {
+        border-color: var(--text);
+        background-color: var(--text);
+        color: var(--background-2);
+      }
+
+      &:has(:focus-visible) {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: var(--focus-offset);
+      }
+
+      [data-lead-missing] &,
+      .lead-chips_wrap:has(:user-invalid) & {
+        border-color: var(--danger-text);
+      }
+    }
+
+    /* Hidden but focusable; the arrow keys move between the pills. */
+    .lead-chips_input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .lead-chips_tick {
+      display: none;
+
+      :checked ~ & {
+        display: inline-block;
+      }
+    }
+
+    .lead-chips_error {
+      display: none;
+      align-items: center;
+      gap: 0.5em;
+      margin: var(--space-2) 0 0;
+      color: var(--danger-text);
+
+      &::before,
+      &::after {
+        content: none;
+      }
+
+      [data-lead-missing] > &,
+      .lead-chips_wrap:has(:user-invalid) > & {
+        display: flex;
+      }
+    }
+  }
+</style>

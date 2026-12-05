@@ -1,0 +1,105 @@
+---
+/**
+ * Questions and answers from the FAQ collection (the section's `filter`
+ * lists categories, `limit` caps them) in an accordion, with FAQPage
+ * structured data. Variants: `split` (heading and action beside the list,
+ * the default) and `centered` (heading above).
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import Row from "@/components/wrapper/Row.astro";
+import Col from "@/components/wrapper/Col.astro";
+import Accordion from "@/components/interactive/Accordion.astro";
+import AccordionItem from "@/components/interactive/AccordionItem.astro";
+import JsonLd from "@/components/utility/JsonLd.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import SectionIntro from "@/components/content/SectionIntro.astro";
+import { getFaqs, getSettings, whatsappHref, type Section as SectionEntry } from "@/utils/content.ts";
+import { faqPage } from "@/utils/schema.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry. */
+  section: SectionEntry;
+  /** How the questions are laid out. */
+  variant?: string;
+  /** Colour theme of the section. */
+  theme?: ComponentProps<typeof Section>["theme"];
+  /** Emits the FAQPage structured data; turn off when the page already has it. */
+  schema?: boolean;
+};
+
+const { render = true, section, variant = "split", theme = "inherit", paddingTop, paddingBottom, schema = true } = Astro.props;
+const d = section.data;
+const [faqs, settings] = await Promise.all([getFaqs(d.filter, d.limit), getSettings()]);
+const items = faqs.map((f) => ({ question: f.data.title, html: f.rendered?.html ?? f.body ?? "" }));
+const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const centered = variant === "centered";
+// A label that names WhatsApp opens the chat itself, with a question started.
+const isWhatsapp = /whatsapp/i.test(d.buttonLabel ?? "");
+const href = isWhatsapp ? whatsappHref(settings.whatsapp, "Hi Ground Zero Cars, I have a question: ") : d.buttonHref;
+---
+
+<Section render={render && items.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} id={d.anchor} animate>
+  <Row rowGap="7">
+    <Col medium={12} large={centered ? 8 : 4} offset={centered ? "center" : 0}>
+      <div class:list={["faq-block_head", centered && "centered"]}>
+        <SectionIntro eyebrow={d.eyebrow} heading={d.heading} subheading={d.subheading} variant={centered ? "centered" : "stack"} />
+        {
+          d.buttonLabel && (
+            <Button
+              element="link"
+              href={href}
+              emphasis={isWhatsapp ? "whatsapp" : "secondary"}
+              target={isWhatsapp ? "_blank" : undefined}
+              rel={isWhatsapp ? "noopener" : undefined}
+            >
+              {isWhatsapp && <Icon name="whatsapp-logo" weight="fill" />} {d.buttonLabel}
+            </Button>
+          )
+        }
+      </div>
+    </Col>
+    <Col medium={12} large={centered ? 8 : 7} offset={centered ? "center" : 1}>
+      <div class="faq-block_list">
+      <Accordion single openFirst>
+        {
+          items.map((item) => (
+            <AccordionItem heading={item.question}>
+              <Fragment set:html={item.html} />
+            </AccordionItem>
+          ))
+        }
+      </Accordion>
+      </div>
+    </Col>
+  </Row>
+  {schema && <JsonLd data={faqPage(items.map((i) => ({ question: i.question, answer: plain(i.html) })))} />}
+</Section>
+
+
+<style is:global>
+  @layer components {
+    .faq-block_list {
+      width: 100%;
+    }
+
+    .faq-block_head {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-5);
+
+      @media (width >= 62rem) {
+        position: sticky;
+        top: calc(var(--nav-height) + var(--space-6));
+      }
+
+      &.centered {
+        align-items: center;
+        text-align: center;
+      }
+    }
+  }
+</style>

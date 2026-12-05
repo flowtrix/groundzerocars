@@ -1,0 +1,157 @@
+---
+/**
+ * The thumb-zone bar fixed to the bottom of phone and tablet screens:
+ * Call and WhatsApp everywhere, and on a car's page the car's price beside
+ * them. Hidden from 62rem, where the nav carries the same actions.
+ */
+import Icon from "@/components/media/Icon.astro";
+import { getSettings, whatsappHref, telHref, displayPhone } from "@/utils/content.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** Text the WhatsApp chat opens with. */
+  message?: string;
+  /** A headline figure shown at the start of the bar, such as the car's price. */
+  title?: string;
+  /** A short line under the title, such as the EMI. */
+  caption?: string;
+  /** Label of the WhatsApp button. */
+  whatsappLabel?: string;
+}
+
+const {
+  render = true,
+  message = "Hi Ground Zero Cars, I'd like to know more about your cars.",
+  title,
+  caption,
+  whatsappLabel = "WhatsApp",
+} = Astro.props;
+
+const settings = render ? await getSettings() : undefined;
+---
+
+{
+  render && settings && (
+    <>
+      <div class="action-bar_spacer" aria-hidden="true" />
+      <div class:list={["action-bar_wrap", title && "priced"]} role="region" aria-label="Quick contact">
+        {title && (
+          <div class="action-bar_info">
+            <p class="action-bar_title">{title}</p>
+            {caption && <p class="action-bar_caption">{caption}</p>}
+          </div>
+        )}
+        <a class="action-bar_call" href={telHref(settings.phone)} aria-label={`Call ${displayPhone(settings.phone)}`}>
+          <Icon name="phone" weight="bold" />
+          {!title && <span>Call</span>}
+        </a>
+        <a
+          class="action-bar_whatsapp"
+          href={whatsappHref(settings.whatsapp, message)}
+          target="_blank"
+          rel="noopener"
+        >
+          <Icon name="whatsapp-logo" weight="fill" />
+          <span>{whatsappLabel}</span>
+        </a>
+      </div>
+    </>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .action-bar_spacer {
+      height: calc(4.5rem + env(safe-area-inset-bottom));
+
+      @media (width >= 62rem) {
+        display: none;
+      }
+    }
+
+    .action-bar_wrap {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--site-margin) calc(var(--space-2) + env(safe-area-inset-bottom));
+      background-color: color-mix(in lab, var(--background-2) 94%, transparent);
+      color: var(--text);
+      border-top: var(--border-width) solid var(--border);
+      box-shadow: 0 -0.75rem 2rem -1.25rem var(--shadow-color);
+      backdrop-filter: blur(1rem);
+      -webkit-backdrop-filter: blur(1rem);
+
+      @media (width >= 62rem) {
+        display: none;
+      }
+    }
+
+    .action-bar_info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .action-bar_title {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-weight: var(--secondary-black);
+      font-size: var(--h5);
+      line-height: 1.1;
+      letter-spacing: var(--letter-spacing-tight);
+      white-space: nowrap;
+    }
+
+    .action-bar_caption {
+      margin: 0.15rem 0 0;
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .action-bar_call,
+    .action-bar_whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      min-height: 3rem;
+      padding-inline: var(--space-4);
+      border-radius: var(--radius-round);
+      font-weight: var(--primary-semibold);
+      font-size: var(--text-main);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+    }
+
+    .action-bar_call {
+      flex: 1;
+      border: var(--border-width) solid var(--border-strong);
+      color: var(--text);
+      background-color: var(--surface);
+    }
+
+    .action-bar_whatsapp {
+      flex: 2;
+      background-color: var(--whatsapp-background);
+      color: var(--whatsapp-text);
+    }
+
+    .action-bar_wrap.priced .action-bar_call {
+      flex: none;
+      width: 3rem;
+      padding: 0;
+    }
+
+    .action-bar_wrap.priced .action-bar_whatsapp {
+      flex: none;
+    }
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+/**
+ * The head of a page section: eyebrow, heading (with its brand-italic
+ * accent), a lede and an optional action. `split` sets the action at the
+ * right from 48rem; `centered` centres everything.
+ */
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import { accentHtml } from "@/utils/sections.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The small label above the heading. */
+  eyebrow?: string;
+  /** The heading; mark its accent phrase with asterisks (`*get*`). */
+  heading?: string;
+  /** The line under the heading. */
+  subheading?: string;
+  /** Label of the action. */
+  buttonLabel?: string;
+  /** Where the action goes. */
+  buttonHref?: string;
+  /** How the parts are arranged. */
+  variant?: "stack" | "split" | "centered";
+  /** HTML tag of the heading. */
+  headingTag?: "h1" | "h2" | "h3";
+  /** The text style of the heading. */
+  size?: "h1" | "h2" | "h3";
+  /** Shows the action on phones too; off, the section shows its own below. */
+  mobileAction?: boolean;
+}
+
+const {
+  render = true,
+  eyebrow,
+  heading,
+  subheading,
+  buttonLabel,
+  buttonHref,
+  variant = "stack",
+  headingTag: H = "h2",
+  size = "h2",
+  mobileAction = true,
+} = Astro.props;
+
+const hasAction = Boolean(buttonLabel && buttonHref);
+---
+
+{
+  render && (heading || eyebrow) && (
+    <div class:list={["section-intro_wrap", variant !== "stack" && variant]}>
+      <div class="section-intro_text">
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+        {heading && <H class:list={["section-intro_title", `text-style-${size}`]} set:html={accentHtml(heading)} />}
+        {subheading && <p class="section-intro_lede">{subheading}</p>}
+      </div>
+      {hasAction && (
+        <div class:list={["section-intro_action", !mobileAction && "desktop-only"]}>
+          <Button element="link" href={buttonHref} emphasis="secondary">
+            {buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
+          </Button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .section-intro_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      width: 100%;
+
+      &.split {
+        @media (width >= 48rem) {
+          flex-direction: row;
+          align-items: end;
+          justify-content: space-between;
+        }
+      }
+
+      &.centered {
+        align-items: center;
+        text-align: center;
+
+        & .section-intro_text {
+          align-items: center;
+        }
+      }
+    }
+
+    .section-intro_text {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-3);
+      max-width: 44rem;
+    }
+
+    .section-intro_title {
+      margin: 0;
+      max-width: 22ch;
+
+      & em {
+        font-style: italic;
+        color: var(--heading-accent);
+        padding-right: 0.04em;
+      }
+    }
+
+    .section-intro_lede {
+      margin: 0;
+      max-width: 52ch;
+      font-size: var(--text-large);
+      line-height: var(--line-height-large);
+      color: var(--text-2);
+      text-wrap: pretty;
+    }
+
+    .section-intro_action {
+      flex-shrink: 0;
+
+      &.desktop-only {
+        display: none;
+
+        @media (width >= 48rem) {
+          display: block;
+        }
+      }
+    }
+  }
+</style>

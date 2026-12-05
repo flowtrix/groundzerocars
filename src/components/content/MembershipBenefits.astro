@@ -1,0 +1,171 @@
+---
+/**
+ * What a member gets, as cards: an icon, the benefit, a line of detail, and
+ * where it applies a highlighted figure, a "coming soon" tag or a link.
+ */
+import Icon from "@/components/media/Icon.astro";
+
+type Benefit = {
+  title: string;
+  text: string;
+  icon: string;
+  /** A figure picked out on the card, such as `Up to ₹15,000`. */
+  value?: string;
+  /** A small tag, such as `Coming soon`. */
+  tag?: string;
+  href?: string;
+  linkLabel?: string;
+};
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The benefits, in order; the first is drawn as the lead card. */
+  items: Benefit[];
+  /** HTML tag for each benefit's title. */
+  headingTag?: "h2" | "h3";
+}
+
+const { render = true, items, headingTag: H = "h3" } = Astro.props;
+---
+
+{
+  render && items.length > 0 && (
+    <ul class="member-benefits_wrap" role="list">
+      {items.map((b, i) => (
+        <li class:list={["member-benefits_item", i === 0 && "lead theme-brand"]}>
+          <div class="member-benefits_top">
+            <span class="member-benefits_icon" aria-hidden="true">
+              <Icon name={b.icon} weight="duotone" />
+            </span>
+            {b.tag && <span class="member-benefits_tag">{b.tag}</span>}
+          </div>
+          <H class="member-benefits_title">{b.title}</H>
+          {b.value && <p class="member-benefits_value">{b.value}</p>}
+          <p class="member-benefits_text">{b.text}</p>
+          {b.href && (
+            <a class="member-benefits_link" href={b.href}>
+              {b.linkLabel ?? "Find out more"} <Icon name="arrow-right" weight="bold" />
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .member-benefits_wrap {
+      display: grid;
+      gap: var(--space-3);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--site-gutter);
+      }
+
+      @media (width >= 62rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .member-benefits_item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin: 0;
+      padding: var(--space-5);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--card-radius);
+      background-color: var(--surface);
+      color: var(--text);
+
+      &::before {
+        content: none;
+      }
+
+      & > p {
+        margin: 0;
+      }
+
+      &.lead {
+        border-color: transparent;
+        background-color: var(--background);
+      }
+    }
+
+    .member-benefits_top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+    }
+
+    .member-benefits_icon {
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-main);
+      background-color: var(--accent-soft-background);
+      color: var(--accent-soft-text);
+      font-size: 1.5rem;
+    }
+
+    .member-benefits_tag {
+      padding: 0.25em 0.7em;
+      border-radius: var(--radius-round);
+      background-color: var(--background-3);
+      color: var(--text-2);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+    }
+
+    .member-benefits_title {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h5);
+      font-weight: var(--secondary-bold);
+      line-height: 1.2;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .member-benefits_value {
+      font-family: var(--secondary-family);
+      font-size: var(--h3);
+      font-weight: var(--secondary-black);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      color: var(--heading-accent);
+    }
+
+    .member-benefits_text {
+      font-size: var(--text-small);
+      color: var(--text-2);
+    }
+
+    .member-benefits_link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      margin-top: auto;
+      padding-top: var(--space-2);
+      min-height: 2.75rem;
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+      color: var(--link-text);
+      text-decoration: none;
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--link-text-hover);
+        }
+      }
+    }
+  }
+</style>

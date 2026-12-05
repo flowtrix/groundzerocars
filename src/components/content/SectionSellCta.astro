@@ -1,0 +1,166 @@
+---
+/**
+ * Sell your car: a bold rounded panel in the section's theme (dark by
+ * default) with a WhatsApp button (a prefilled "I want to sell" message)
+ * and the section's link to the form, beside a large drawn SUV. Being a
+ * panel, it stands apart in dark mode too. Variants: `dark` (the default)
+ * and `centered` (no drawing, text centred).
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import SectionBodyIcon from "@/components/content/SectionBodyIcon.astro";
+import { getSettings, whatsappHref, type Section as SectionEntry } from "@/utils/content.ts";
+import { accentHtml } from "@/utils/sections.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry. */
+  section: SectionEntry;
+  /** How the band is drawn. */
+  variant?: string;
+  /** Colour theme of the section. */
+  theme?: ComponentProps<typeof Section>["theme"];
+};
+
+const { render = true, section, variant = "dark", theme = "dark", paddingTop, paddingBottom } = Astro.props;
+const d = section.data;
+const settings = await getSettings();
+const message = "Hi Ground Zero Cars, I'd like to sell my car. Model: , Year: , Km: ";
+const panelTheme = `theme-${theme === "inherit" ? "dark" : theme}`;
+const centered = variant === "centered";
+---
+
+<Section render={render} paddingTop={paddingTop} paddingBottom={paddingBottom} id={d.anchor} animate>
+  <div class:list={["sell-cta_wrap", panelTheme, centered && "centered"]}>
+    <div class="sell-cta_copy">
+      {d.eyebrow && <Eyebrow>{d.eyebrow}</Eyebrow>}
+      {d.heading && <h2 class="sell-cta_title text-style-h2" set:html={accentHtml(d.heading)} />}
+      {d.subheading && <p class="sell-cta_lede">{d.subheading}</p>}
+      <ButtonWrapper marginTop="0">
+        <Button element="link" href={whatsappHref(settings.whatsapp, message)} emphasis="whatsapp" target="_blank" rel="noopener">
+          <Icon name="whatsapp-logo" weight="fill" /> Send photos on WhatsApp
+        </Button>
+        {d.buttonLabel && d.buttonHref && (
+          <Button element="link" href={d.buttonHref} emphasis="secondary">
+            {d.buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
+          </Button>
+        )}
+      </ButtonWrapper>
+      {settings.responseTime && (
+        <p class="sell-cta_note">
+          <Icon name="clock" weight="bold" /> {settings.responseTime}
+        </p>
+      )}
+    </div>
+    {!centered && (
+      <div class="sell-cta_art" aria-hidden="true">
+        <SectionBodyIcon type="suv" />
+      </div>
+    )}
+  </div>
+</Section>
+
+<style is:global>
+  @layer components {
+    .sell-cta_wrap {
+      position: relative;
+      display: grid;
+      gap: var(--space-6);
+      width: 100%;
+      padding: var(--space-8) var(--space-5) 0;
+      overflow: hidden;
+      border-radius: var(--radius-xlarge);
+      background-color: var(--background-2);
+      border: var(--border-width) solid var(--border);
+
+      @media (width >= 62rem) {
+        grid-template-columns: 7fr 5fr;
+        align-items: center;
+        padding: var(--space-10) 0 var(--space-10) var(--space-10);
+      }
+
+      &.centered {
+        justify-items: center;
+        padding-bottom: var(--space-8);
+        text-align: center;
+
+        @media (width >= 62rem) {
+          grid-template-columns: 1fr;
+          padding: var(--space-10);
+        }
+
+        & .sell-cta_copy {
+          align-items: center;
+        }
+      }
+    }
+
+    .sell-cta_copy {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: var(--space-4);
+    }
+
+    .sell-cta_title {
+      margin: 0;
+      max-width: 18ch;
+
+      & em {
+        font-style: italic;
+        color: var(--heading-accent);
+      }
+    }
+
+    .sell-cta_lede {
+      margin: 0;
+      max-width: 44ch;
+      font-size: var(--text-large);
+      line-height: var(--line-height-huge);
+      color: var(--text-2);
+    }
+
+    .sell-cta_note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0;
+      font-size: var(--text-small);
+      color: var(--text-2);
+    }
+
+    .sell-cta_art {
+      color: var(--accent-background);
+      margin: 0 calc(var(--space-5) * -2) calc(var(--space-2) * -1) var(--space-6);
+
+      @media (width >= 62rem) {
+        margin: 0 calc(var(--space-6) * -1) 0 0;
+      }
+
+      & .body-icon_body {
+        stroke-width: 2.5;
+        fill: color-mix(in lab, currentcolor 6%, transparent);
+      }
+
+      & .body-icon_tyre {
+        fill: none;
+        stroke: currentcolor;
+        stroke-width: 2.5;
+      }
+
+      & .body-icon_rim {
+        fill: none;
+        stroke-width: 2;
+      }
+
+      & .body-icon_shadow {
+        fill: color-mix(in lab, currentcolor 10%, transparent);
+      }
+    }
+  }
+</style>

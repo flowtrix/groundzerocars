@@ -1,0 +1,152 @@
+---
+/**
+ * Recently delivered: sold cars as compact CarCards ("Delivered to …") in
+ * a swiping row, with the delivery count and the towns delivered to as
+ * proof. Variant: `default`.
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import Icon from "@/components/media/Icon.astro";
+import CarCard from "@/components/content/CarCard.astro";
+import SectionIntro from "@/components/content/SectionIntro.astro";
+import SectionRail from "@/components/content/SectionRail.astro";
+import { getSold, getSettings, type Car, type Section as SectionEntry } from "@/utils/content.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry; `limit` caps the cars shown. */
+  section: SectionEntry;
+  /** How the cars are laid out. */
+  variant?: string;
+  /** Colour theme of the section. */
+  theme?: ComponentProps<typeof Section>["theme"];
+};
+
+const { render = true, section, theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const d = section.data;
+const [sold, settings] = await Promise.all([getSold(), getSettings()]);
+const cars = sold.slice(0, d.limit ?? 8);
+const towns = [...new Set(sold.map((c) => c.data.soldToCity || settings.city).filter(Boolean))];
+// A closing tile with the delivery count, linking to every delivery.
+const more = d.buttonLabel && d.buttonHref ? { more: true as const } : undefined;
+const tiles: (Car | { more: true })[] = more ? [...cars, more] : cars;
+const columns = Math.min(4, Math.max(3, tiles.length));
+---
+
+<Section render={render && cars.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6" id={d.anchor} animate>
+  <SectionIntro
+    eyebrow={d.eyebrow}
+    heading={d.heading}
+    subheading={d.subheading}
+  />
+  {
+    towns.length > 0 && (
+      <ul class="sold-strip_towns" aria-label="Delivered to">
+        {towns.map((town) => (
+          <li>
+            <Icon name="map-pin" weight="fill" /> {town}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <SectionRail items={tiles} label={d.heading} medium={3} large={columns} itemWidth="medium">
+    {
+      (tile: Car | { more: true }) =>
+        "more" in tile ? (
+          <a class="sold-strip_tile" href={d.buttonHref}>
+            <Icon name="key" weight="bold" class="sold-strip_tile-icon" />
+            {settings.deliveriesCount ? (
+              <span class="sold-strip_tile-count">
+                <strong>{settings.deliveriesCount}+</strong> cars handed over
+              </span>
+            ) : null}
+            <span class="sold-strip_tile-link">
+              {d.buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
+            </span>
+          </a>
+        ) : (
+          <CarCard car={tile} variant="sold" headingTag="h3" sizes="(min-width: 62rem) 22vw, (min-width: 48rem) 30vw, 64vw" />
+        )
+    }
+  </SectionRail>
+</Section>
+
+<style is:global>
+  @layer components {
+    .sold-strip_tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-5);
+      height: 100%;
+      min-height: 14rem;
+      padding: var(--space-5);
+      border-radius: var(--card-radius);
+      background-color: var(--text);
+      color: var(--background);
+      text-decoration: none;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover .sold-strip_tile-link {
+          text-decoration: underline;
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: var(--focus-offset);
+      }
+    }
+
+    .sold-strip_tile-icon {
+      font-size: 1.75rem;
+    }
+
+    .sold-strip_tile-count {
+      display: flex;
+      flex-direction: column;
+      font-size: var(--text-small);
+      color: color-mix(in lab, currentcolor 75%, transparent);
+
+      & strong {
+        font-family: var(--secondary-family);
+        font-size: var(--display);
+        font-weight: var(--secondary-black);
+        line-height: 1;
+        letter-spacing: var(--letter-spacing-tighter);
+        color: var(--background);
+      }
+    }
+
+    .sold-strip_tile-link {
+      font-weight: var(--primary-semibold);
+    }
+
+    .sold-strip_towns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3em;
+        padding: 0.35em 0.75em;
+        border-radius: var(--radius-round);
+        background-color: var(--background-2);
+        border: var(--border-width) solid var(--border);
+        font-size: var(--text-xsmall);
+        font-weight: var(--primary-semibold);
+      }
+
+      & .icon {
+        color: var(--positive-text);
+      }
+    }
+
+  }
+</style>

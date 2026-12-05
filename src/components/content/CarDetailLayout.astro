@@ -1,0 +1,93 @@
+---
+/**
+ * The frame of a car's page. Phones read it top to bottom: photos, then the
+ * price and actions, then the details. From 62rem the photos and details
+ * share the left seven columns and the price panel takes the right five,
+ * running the full height beside them, its price box staying in view while
+ * the details scroll — something Row and Col cannot do, since the panel
+ * spans both of the left column's rows.
+ */
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** What screen readers call the price panel. */
+  panelLabel?: string;
+}
+
+const { render = true, panelLabel = "Price and enquiry" } = Astro.props;
+---
+
+{
+  render && (
+    <div class="car-detail_wrap">
+      <div class="car-detail_gallery">
+        <slot name="gallery" />
+      </div>
+      <aside class="car-detail_panel" aria-label={panelLabel}>
+        <div class="car-detail_sticky">
+          <slot name="panel" />
+        </div>
+      </aside>
+      <div class="car-detail_content">
+        <slot />
+      </div>
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .car-detail_wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+      width: 100%;
+
+      @media (width >= 62rem) {
+        grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+        grid-template-rows: auto 1fr;
+        column-gap: var(--site-gutter);
+        row-gap: var(--space-5);
+      }
+    }
+
+    .car-detail_gallery,
+    .car-detail_panel,
+    .car-detail_content {
+      min-width: 0;
+    }
+
+    .car-detail_gallery {
+      @media (width >= 62rem) {
+        grid-column: 1 / span 7;
+        grid-row: 1;
+      }
+    }
+
+    .car-detail_panel {
+      @media (width >= 62rem) {
+        grid-column: 8 / -1;
+        grid-row: 1 / span 2;
+      }
+    }
+
+    /* The panel's full height, inside which its own box sticks (see
+       CarDetailSummary), so a tall panel never hides its actions. */
+    .car-detail_sticky {
+      @media (width >= 62rem) {
+        height: 100%;
+      }
+    }
+
+    .car-detail_content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+
+      @media (width >= 62rem) {
+        grid-column: 1 / span 7;
+        grid-row: 2;
+      }
+    }
+  }
+</style>

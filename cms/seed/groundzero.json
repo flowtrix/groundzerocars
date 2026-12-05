@@ -1,0 +1,4941 @@
+{
+  "source": "groundzero:seed",
+  "warnings": [],
+  "collections": [
+    {
+      "key": "settings",
+      "folder": "settings",
+      "label": "Settings",
+      "source": "groundzero:settings",
+      "fields": [
+        {
+          "key": "businessName",
+          "label": "Business name",
+          "source": "businessName",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "tagline",
+          "label": "Tagline",
+          "source": "tagline",
+          "type": "text"
+        },
+        {
+          "key": "phone",
+          "label": "Phone (10 digits)",
+          "source": "phone",
+          "type": "phone",
+          "required": true
+        },
+        {
+          "key": "whatsapp",
+          "label": "WhatsApp number (with 91)",
+          "source": "whatsapp",
+          "type": "phone",
+          "required": true
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "source": "email",
+          "type": "email"
+        },
+        {
+          "key": "addressLine",
+          "label": "Address line",
+          "source": "addressLine",
+          "type": "text"
+        },
+        {
+          "key": "city",
+          "label": "City",
+          "source": "city",
+          "type": "text"
+        },
+        {
+          "key": "district",
+          "label": "District",
+          "source": "district",
+          "type": "text"
+        },
+        {
+          "key": "state",
+          "label": "State",
+          "source": "state",
+          "type": "text"
+        },
+        {
+          "key": "pincode",
+          "label": "PIN code",
+          "source": "pincode",
+          "type": "text"
+        },
+        {
+          "key": "mapUrl",
+          "label": "Google Maps link",
+          "source": "mapUrl",
+          "type": "link"
+        },
+        {
+          "key": "hoursWeekdays",
+          "label": "Opening hours",
+          "source": "hoursWeekdays",
+          "type": "text"
+        },
+        {
+          "key": "responseTime",
+          "label": "Typical reply time",
+          "source": "responseTime",
+          "type": "text"
+        },
+        {
+          "key": "instagram",
+          "label": "Instagram URL",
+          "source": "instagram",
+          "type": "link"
+        },
+        {
+          "key": "facebook",
+          "label": "Facebook URL",
+          "source": "facebook",
+          "type": "link"
+        },
+        {
+          "key": "youtube",
+          "label": "YouTube URL",
+          "source": "youtube",
+          "type": "link"
+        },
+        {
+          "key": "announcementActive",
+          "label": "Show announcement bar",
+          "source": "announcementActive",
+          "type": "boolean"
+        },
+        {
+          "key": "announcementText",
+          "label": "Announcement text",
+          "source": "announcementText",
+          "type": "text"
+        },
+        {
+          "key": "announcementShort",
+          "label": "Announcement text (mobile)",
+          "source": "announcementShort",
+          "type": "text"
+        },
+        {
+          "key": "announcementHref",
+          "label": "Announcement link",
+          "source": "announcementHref",
+          "type": "link"
+        },
+        {
+          "key": "emiRate",
+          "label": "EMI interest rate % (indicative)",
+          "source": "emiRate",
+          "type": "number"
+        },
+        {
+          "key": "emiTenureMonths",
+          "label": "EMI default tenure (months)",
+          "source": "emiTenureMonths",
+          "type": "number"
+        },
+        {
+          "key": "emiDownPaymentPct",
+          "label": "EMI default down payment %",
+          "source": "emiDownPaymentPct",
+          "type": "number"
+        },
+        {
+          "key": "tokenAmount",
+          "label": "Refundable booking token (₹)",
+          "source": "tokenAmount",
+          "type": "number"
+        },
+        {
+          "key": "homeTestDriveArea",
+          "label": "Home test drive area",
+          "source": "homeTestDriveArea",
+          "type": "text"
+        },
+        {
+          "key": "founderName",
+          "label": "Founder name",
+          "source": "founderName",
+          "type": "text"
+        },
+        {
+          "key": "founderRole",
+          "label": "Founder title",
+          "source": "founderRole",
+          "type": "text"
+        },
+        {
+          "key": "founderPhoto",
+          "label": "Founder photo",
+          "source": "founderPhoto",
+          "type": "image"
+        },
+        {
+          "key": "deliveriesCount",
+          "label": "Cars delivered (number)",
+          "source": "deliveriesCount",
+          "type": "number"
+        },
+        {
+          "key": "ratingValue",
+          "label": "Google rating",
+          "source": "ratingValue",
+          "type": "number"
+        },
+        {
+          "key": "ratingCount",
+          "label": "Google review count",
+          "source": "ratingCount",
+          "type": "number"
+        }
+      ],
+      "items": [
+        {
+          "id": "site",
+          "slug": "site",
+          "title": "Site settings",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "businessName": "Ground Zero Cars",
+            "tagline": "The car you wish, the car you get.",
+            "phone": "8638773037",
+            "whatsapp": "918638773037",
+            "email": "hello@groundzerocars.in",
+            "addressLine": "Golaghat town",
+            "city": "Golaghat",
+            "district": "Golaghat",
+            "state": "Assam",
+            "pincode": "785621",
+            "mapUrl": "https://maps.google.com/?q=Golaghat,Assam",
+            "hoursWeekdays": "Open all days, 9 AM – 8 PM",
+            "responseTime": "Usually replies within 10 minutes",
+            "instagram": "https://www.instagram.com/ground0cars/",
+            "facebook": "",
+            "youtube": "",
+            "announcementActive": true,
+            "announcementText": "Ground Zero × Maruti Suzuki, Golaghat — extra member-only discount on new cars",
+            "announcementShort": "Extra member discount on new Maruti Suzuki cars",
+            "announcementHref": "/new-cars/maruti-suzuki",
+            "emiRate": 12.5,
+            "emiTenureMonths": 60,
+            "emiDownPaymentPct": 20,
+            "tokenAmount": 5000,
+            "homeTestDriveArea": "Golaghat, Dergaon, Bokakhat and Numaligarh",
+            "founderName": "",
+            "founderRole": "Founder, Ground Zero Cars",
+            "founderPhoto": {
+              "url": "http://127.0.0.1:8787/founder-greeting-beside-car.jpg",
+              "alt": "The founder of Ground Zero Cars greeting with folded hands beside a white SUV"
+            },
+            "deliveriesCount": 120,
+            "ratingValue": 4.9,
+            "ratingCount": 86
+          },
+          "seo": {
+            "title": "Checked Used Cars in Golaghat, Assam",
+            "description": "Buy checked, flood-free second-hand cars in Golaghat with RC transfer handled and easy EMI. Swift, Dzire, Creta, Hector Plus and more — WhatsApp 86387 73037."
+          }
+        }
+      ]
+    },
+    {
+      "key": "navLinks",
+      "folder": "nav-links",
+      "label": "Navigation",
+      "source": "groundzero:navLinks",
+      "fields": [
+        {
+          "key": "href",
+          "label": "Link",
+          "source": "href",
+          "type": "link",
+          "required": true
+        },
+        {
+          "key": "location",
+          "label": "Where it shows",
+          "source": "location",
+          "type": "option",
+          "options": [
+            "header",
+            "footer-buy",
+            "footer-company",
+            "footer-help"
+          ],
+          "required": true
+        },
+        {
+          "key": "order",
+          "label": "Order",
+          "source": "order",
+          "type": "number"
+        },
+        {
+          "key": "highlight",
+          "label": "Highlight (badge)",
+          "source": "highlight",
+          "type": "text"
+        }
+      ],
+      "items": [
+        {
+          "id": "buy-used-cars",
+          "slug": "buy-used-cars",
+          "title": "Buy a car",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/cars",
+            "location": "header",
+            "order": 1,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "new-cars",
+          "slug": "new-cars",
+          "title": "New cars",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/new-cars/maruti-suzuki",
+            "location": "header",
+            "order": 2,
+            "highlight": "Offer"
+          }
+        },
+        {
+          "id": "sell",
+          "slug": "sell",
+          "title": "Sell your car",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/sell-your-car",
+            "location": "header",
+            "order": 3,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "finance",
+          "slug": "finance",
+          "title": "Finance",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/finance",
+            "location": "header",
+            "order": 4,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "about",
+          "slug": "about",
+          "title": "About",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/about",
+            "location": "header",
+            "order": 5,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-all",
+          "slug": "f-all",
+          "title": "All cars",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/cars",
+            "location": "footer-buy",
+            "order": 1,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-under-3",
+          "slug": "f-under-3",
+          "title": "Cars under ₹3 Lakh",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/used-cars-under-3-lakh",
+            "location": "footer-buy",
+            "order": 2,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-under-5",
+          "slug": "f-under-5",
+          "title": "Cars under ₹5 Lakh",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/used-cars-under-5-lakh",
+            "location": "footer-buy",
+            "order": 3,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-golaghat",
+          "slug": "f-golaghat",
+          "title": "Used cars in Golaghat",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/used-cars-in-golaghat",
+            "location": "footer-buy",
+            "order": 4,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-sold",
+          "slug": "f-sold",
+          "title": "Recently delivered",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/sold",
+            "location": "footer-buy",
+            "order": 5,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-about",
+          "slug": "f-about",
+          "title": "About us",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/about",
+            "location": "footer-company",
+            "order": 1,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-new",
+          "slug": "f-new",
+          "title": "Maruti Suzuki offers",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/new-cars/maruti-suzuki",
+            "location": "footer-company",
+            "order": 2,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-member",
+          "slug": "f-member",
+          "title": "Become a member",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/membership",
+            "location": "footer-company",
+            "order": 3,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-sell",
+          "slug": "f-sell",
+          "title": "Sell your car",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/sell-your-car",
+            "location": "footer-company",
+            "order": 4,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-contact",
+          "slug": "f-contact",
+          "title": "Contact",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/contact",
+            "location": "footer-help",
+            "order": 1,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-finance",
+          "slug": "f-finance",
+          "title": "EMI calculator",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/finance",
+            "location": "footer-help",
+            "order": 2,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-privacy",
+          "slug": "f-privacy",
+          "title": "Privacy policy",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/privacy",
+            "location": "footer-help",
+            "order": 3,
+            "highlight": ""
+          }
+        },
+        {
+          "id": "f-terms",
+          "slug": "f-terms",
+          "title": "Terms",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "href": "/terms",
+            "location": "footer-help",
+            "order": 4,
+            "highlight": ""
+          }
+        }
+      ]
+    },
+    {
+      "key": "features",
+      "folder": "features",
+      "label": "Car features",
+      "source": "groundzero:features",
+      "fields": [
+        {
+          "key": "group",
+          "label": "Group",
+          "source": "group",
+          "type": "option",
+          "options": [
+            "safety",
+            "comfort",
+            "technology",
+            "exterior"
+          ],
+          "required": true
+        },
+        {
+          "key": "icon",
+          "label": "Icon (Phosphor name)",
+          "source": "icon",
+          "type": "text"
+        },
+        {
+          "key": "order",
+          "label": "Order",
+          "source": "order",
+          "type": "number"
+        }
+      ],
+      "items": [
+        {
+          "id": "dual-airbags",
+          "slug": "dual-airbags",
+          "title": "Dual front airbags",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "safety",
+            "icon": "shield-check",
+            "order": 1
+          }
+        },
+        {
+          "id": "six-airbags",
+          "slug": "six-airbags",
+          "title": "6 airbags",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "safety",
+            "icon": "shield-check",
+            "order": 2
+          }
+        },
+        {
+          "id": "abs-ebd",
+          "slug": "abs-ebd",
+          "title": "ABS with EBD",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "safety",
+            "icon": "disc",
+            "order": 3
+          }
+        },
+        {
+          "id": "rear-parking-sensors",
+          "slug": "rear-parking-sensors",
+          "title": "Rear parking sensors",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "safety",
+            "icon": "broadcast",
+            "order": 4
+          }
+        },
+        {
+          "id": "rear-camera",
+          "slug": "rear-camera",
+          "title": "Rear parking camera",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "safety",
+            "icon": "camera",
+            "order": 5
+          }
+        },
+        {
+          "id": "isofix",
+          "slug": "isofix",
+          "title": "ISOFIX child-seat mounts",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "safety",
+            "icon": "baby",
+            "order": 6
+          }
+        },
+        {
+          "id": "central-locking",
+          "slug": "central-locking",
+          "title": "Central locking",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "safety",
+            "icon": "lock-key",
+            "order": 7
+          }
+        },
+        {
+          "id": "manual-ac",
+          "slug": "manual-ac",
+          "title": "Air conditioning",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "comfort",
+            "icon": "snowflake",
+            "order": 10
+          }
+        },
+        {
+          "id": "climate-control",
+          "slug": "climate-control",
+          "title": "Automatic climate control",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "comfort",
+            "icon": "thermometer",
+            "order": 11
+          }
+        },
+        {
+          "id": "rear-ac-vents",
+          "slug": "rear-ac-vents",
+          "title": "Rear AC vents",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "comfort",
+            "icon": "wind",
+            "order": 12
+          }
+        },
+        {
+          "id": "power-windows",
+          "slug": "power-windows",
+          "title": "Power windows",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "comfort",
+            "icon": "arrows-down-up",
+            "order": 13
+          }
+        },
+        {
+          "id": "electric-orvm",
+          "slug": "electric-orvm",
+          "title": "Electric ORVMs",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "comfort",
+            "icon": "arrows-out-cardinal",
+            "order": 14
+          }
+        },
+        {
+          "id": "captain-seats",
+          "slug": "captain-seats",
+          "title": "Captain seats (2nd row)",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "comfort",
+            "icon": "armchair",
+            "order": 15
+          }
+        },
+        {
+          "id": "leather-seats",
+          "slug": "leather-seats",
+          "title": "Leatherette seats",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "comfort",
+            "icon": "armchair",
+            "order": 16
+          }
+        },
+        {
+          "id": "sunroof",
+          "slug": "sunroof",
+          "title": "Sunroof",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "comfort",
+            "icon": "sun",
+            "order": 17
+          }
+        },
+        {
+          "id": "keyless-entry",
+          "slug": "keyless-entry",
+          "title": "Keyless entry",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "comfort",
+            "icon": "key",
+            "order": 18
+          }
+        },
+        {
+          "id": "push-start",
+          "slug": "push-start",
+          "title": "Push-button start",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "comfort",
+            "icon": "power",
+            "order": 19
+          }
+        },
+        {
+          "id": "cruise-control",
+          "slug": "cruise-control",
+          "title": "Cruise control",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "comfort",
+            "icon": "gauge",
+            "order": 20
+          }
+        },
+        {
+          "id": "touchscreen",
+          "slug": "touchscreen",
+          "title": "Touchscreen infotainment",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "technology",
+            "icon": "device-tablet",
+            "order": 30
+          }
+        },
+        {
+          "id": "android-auto",
+          "slug": "android-auto",
+          "title": "Android Auto & Apple CarPlay",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "technology",
+            "icon": "device-mobile",
+            "order": 31
+          }
+        },
+        {
+          "id": "music-system",
+          "slug": "music-system",
+          "title": "Music system (AUX/USB/Bluetooth)",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "technology",
+            "icon": "music-notes",
+            "order": 32
+          }
+        },
+        {
+          "id": "steering-controls",
+          "slug": "steering-controls",
+          "title": "Steering-mounted controls",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "technology",
+            "icon": "steering-wheel",
+            "order": 33
+          }
+        },
+        {
+          "id": "connected-car",
+          "slug": "connected-car",
+          "title": "Connected-car tech",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "technology",
+            "icon": "wifi-high",
+            "order": 34
+          }
+        },
+        {
+          "id": "alloy-wheels",
+          "slug": "alloy-wheels",
+          "title": "Alloy wheels",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "exterior",
+            "icon": "circle-dashed",
+            "order": 40
+          }
+        },
+        {
+          "id": "led-lamps",
+          "slug": "led-lamps",
+          "title": "LED headlamps / DRLs",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "exterior",
+            "icon": "lightbulb",
+            "order": 41
+          }
+        },
+        {
+          "id": "fog-lamps",
+          "slug": "fog-lamps",
+          "title": "Fog lamps",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "exterior",
+            "icon": "cloud-fog",
+            "order": 42
+          }
+        },
+        {
+          "id": "roof-rails",
+          "slug": "roof-rails",
+          "title": "Roof rails",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "group": "exterior",
+            "icon": "car-profile",
+            "order": 43
+          }
+        }
+      ]
+    },
+    {
+      "key": "cars",
+      "folder": "cars",
+      "label": "Cars",
+      "source": "groundzero:cars",
+      "fields": [
+        {
+          "key": "stockId",
+          "label": "Stock ID",
+          "source": "stockId",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "source": "status",
+          "type": "option",
+          "options": [
+            "available",
+            "booked",
+            "sold"
+          ],
+          "required": true
+        },
+        {
+          "key": "make",
+          "label": "Make",
+          "source": "make",
+          "type": "option",
+          "options": [
+            "Maruti Suzuki",
+            "Hyundai",
+            "Tata",
+            "Mahindra",
+            "Honda",
+            "Toyota",
+            "MG",
+            "Kia",
+            "Renault"
+          ],
+          "required": true
+        },
+        {
+          "key": "model",
+          "label": "Model",
+          "source": "model",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "variant",
+          "label": "Variant / trim",
+          "source": "variant",
+          "type": "text"
+        },
+        {
+          "key": "mfgYear",
+          "label": "Manufacturing year",
+          "source": "mfgYear",
+          "type": "number",
+          "required": true
+        },
+        {
+          "key": "regYear",
+          "label": "Registration year",
+          "source": "regYear",
+          "type": "number"
+        },
+        {
+          "key": "regMonth",
+          "label": "Registration month",
+          "source": "regMonth",
+          "type": "text"
+        },
+        {
+          "key": "price",
+          "label": "Price (₹)",
+          "source": "price",
+          "type": "number",
+          "required": true
+        },
+        {
+          "key": "originalPrice",
+          "label": "Previous price (₹), for a price-drop badge",
+          "source": "originalPrice",
+          "type": "number"
+        },
+        {
+          "key": "priceConfirmed",
+          "label": "Price confirmed by owner",
+          "source": "priceConfirmed",
+          "type": "boolean"
+        },
+        {
+          "key": "km",
+          "label": "Kilometres driven",
+          "source": "km",
+          "type": "number",
+          "required": true
+        },
+        {
+          "key": "fuel",
+          "label": "Fuel",
+          "source": "fuel",
+          "type": "option",
+          "options": [
+            "petrol",
+            "diesel",
+            "cng",
+            "electric",
+            "hybrid"
+          ],
+          "required": true
+        },
+        {
+          "key": "transmission",
+          "label": "Transmission",
+          "source": "transmission",
+          "type": "option",
+          "options": [
+            "manual",
+            "amt",
+            "automatic"
+          ],
+          "required": true
+        },
+        {
+          "key": "owners",
+          "label": "Number of owners",
+          "source": "owners",
+          "type": "number",
+          "required": true
+        },
+        {
+          "key": "bodyType",
+          "label": "Body type",
+          "source": "bodyType",
+          "type": "option",
+          "options": [
+            "hatchback",
+            "sedan",
+            "suv",
+            "muv",
+            "compact-suv"
+          ],
+          "required": true
+        },
+        {
+          "key": "seats",
+          "label": "Seats",
+          "source": "seats",
+          "type": "number"
+        },
+        {
+          "key": "colour",
+          "label": "Colour",
+          "source": "colour",
+          "type": "text"
+        },
+        {
+          "key": "colourFamily",
+          "label": "Colour family (for the filter)",
+          "source": "colourFamily",
+          "type": "option",
+          "options": [
+            "white",
+            "silver",
+            "grey",
+            "black",
+            "red",
+            "blue",
+            "brown",
+            "yellow",
+            "green",
+            "orange",
+            "other"
+          ],
+          "required": false
+        },
+        {
+          "key": "engineCc",
+          "label": "Engine (cc)",
+          "source": "engineCc",
+          "type": "number"
+        },
+        {
+          "key": "powerPs",
+          "label": "Power (PS)",
+          "source": "powerPs",
+          "type": "number"
+        },
+        {
+          "key": "mileageKmpl",
+          "label": "ARAI mileage (km/l, km/kg for CNG)",
+          "source": "mileageKmpl",
+          "type": "number"
+        },
+        {
+          "key": "cylinders",
+          "label": "Cylinders",
+          "source": "cylinders",
+          "type": "number"
+        },
+        {
+          "key": "torqueNm",
+          "label": "Torque (Nm)",
+          "source": "torqueNm",
+          "type": "number"
+        },
+        {
+          "key": "gears",
+          "label": "Gears",
+          "source": "gears",
+          "type": "number"
+        },
+        {
+          "key": "drivetrain",
+          "label": "Drivetrain",
+          "source": "drivetrain",
+          "type": "option",
+          "options": [
+            "fwd",
+            "rwd",
+            "awd",
+            "4wd"
+          ],
+          "required": false
+        },
+        {
+          "key": "emissionNorm",
+          "label": "Emission norm",
+          "source": "emissionNorm",
+          "type": "option",
+          "options": [
+            "bs3",
+            "bs4",
+            "bs6",
+            "bs6-2"
+          ],
+          "required": false
+        },
+        {
+          "key": "fuelTankL",
+          "label": "Fuel tank (litres)",
+          "source": "fuelTankL",
+          "type": "number"
+        },
+        {
+          "key": "bootLitres",
+          "label": "Boot space (litres)",
+          "source": "bootLitres",
+          "type": "number"
+        },
+        {
+          "key": "groundClearanceMm",
+          "label": "Ground clearance (mm)",
+          "source": "groundClearanceMm",
+          "type": "number"
+        },
+        {
+          "key": "lengthMm",
+          "label": "Length (mm)",
+          "source": "lengthMm",
+          "type": "number"
+        },
+        {
+          "key": "widthMm",
+          "label": "Width (mm)",
+          "source": "widthMm",
+          "type": "number"
+        },
+        {
+          "key": "heightMm",
+          "label": "Height (mm)",
+          "source": "heightMm",
+          "type": "number"
+        },
+        {
+          "key": "wheelbaseMm",
+          "label": "Wheelbase (mm)",
+          "source": "wheelbaseMm",
+          "type": "number"
+        },
+        {
+          "key": "kerbWeightKg",
+          "label": "Kerb weight (kg)",
+          "source": "kerbWeightKg",
+          "type": "number"
+        },
+        {
+          "key": "tyreSize",
+          "label": "Tyre size",
+          "source": "tyreSize",
+          "type": "text"
+        },
+        {
+          "key": "wheelType",
+          "label": "Wheels",
+          "source": "wheelType",
+          "type": "option",
+          "options": [
+            "alloy",
+            "steel"
+          ],
+          "required": false
+        },
+        {
+          "key": "airbags",
+          "label": "Airbags",
+          "source": "airbags",
+          "type": "number"
+        },
+        {
+          "key": "abs",
+          "label": "ABS",
+          "source": "abs",
+          "type": "boolean"
+        },
+        {
+          "key": "safetyRating",
+          "label": "Crash-test rating",
+          "source": "safetyRating",
+          "type": "text"
+        },
+        {
+          "key": "serviceHistory",
+          "label": "Service history",
+          "source": "serviceHistory",
+          "type": "option",
+          "options": [
+            "authorised",
+            "mixed",
+            "none"
+          ],
+          "required": false
+        },
+        {
+          "key": "homeTestDrive",
+          "label": "Home test drive available",
+          "source": "homeTestDrive",
+          "type": "boolean"
+        },
+        {
+          "key": "warranty",
+          "label": "Ground Zero warranty (if any)",
+          "source": "warranty",
+          "type": "text"
+        },
+        {
+          "key": "specSources",
+          "label": "Spec sources (internal)",
+          "source": "specSources",
+          "type": "text"
+        },
+        {
+          "key": "rto",
+          "label": "RTO code",
+          "source": "rto",
+          "type": "text"
+        },
+        {
+          "key": "rtoCity",
+          "label": "RTO city",
+          "source": "rtoCity",
+          "type": "text"
+        },
+        {
+          "key": "registrationState",
+          "label": "Registered in",
+          "source": "registrationState",
+          "type": "option",
+          "options": [
+            "assam",
+            "other-state"
+          ],
+          "required": true
+        },
+        {
+          "key": "insuranceType",
+          "label": "Insurance",
+          "source": "insuranceType",
+          "type": "option",
+          "options": [
+            "comprehensive",
+            "third-party",
+            "expired"
+          ],
+          "required": false
+        },
+        {
+          "key": "insuranceValidTill",
+          "label": "Insurance valid till",
+          "source": "insuranceValidTill",
+          "type": "date"
+        },
+        {
+          "key": "ncbTransferable",
+          "label": "No-claim bonus transferable",
+          "source": "ncbTransferable",
+          "type": "boolean"
+        },
+        {
+          "key": "hypothecationCleared",
+          "label": "Loan / hypothecation cleared",
+          "source": "hypothecationCleared",
+          "type": "boolean"
+        },
+        {
+          "key": "floodFree",
+          "label": "Not flood-affected",
+          "source": "floodFree",
+          "type": "boolean"
+        },
+        {
+          "key": "accidentFree",
+          "label": "No major accident",
+          "source": "accidentFree",
+          "type": "boolean"
+        },
+        {
+          "key": "odometerVerified",
+          "label": "Odometer verified",
+          "source": "odometerVerified",
+          "type": "boolean"
+        },
+        {
+          "key": "serviceRecords",
+          "label": "Service records available",
+          "source": "serviceRecords",
+          "type": "boolean"
+        },
+        {
+          "key": "spareKey",
+          "label": "Spare key available",
+          "source": "spareKey",
+          "type": "boolean"
+        },
+        {
+          "key": "inspectionScore",
+          "label": "Inspection score (out of 10)",
+          "source": "inspectionScore",
+          "type": "number"
+        },
+        {
+          "key": "inspectionEngine",
+          "label": "Engine & transmission (out of 10)",
+          "source": "inspectionEngine",
+          "type": "number"
+        },
+        {
+          "key": "inspectionBody",
+          "label": "Body & paint (out of 10)",
+          "source": "inspectionBody",
+          "type": "number"
+        },
+        {
+          "key": "inspectionElectricals",
+          "label": "Electricals & AC (out of 10)",
+          "source": "inspectionElectricals",
+          "type": "number"
+        },
+        {
+          "key": "inspectionTyres",
+          "label": "Tyres & brakes (out of 10)",
+          "source": "inspectionTyres",
+          "type": "number"
+        },
+        {
+          "key": "inspectionInterior",
+          "label": "Interior (out of 10)",
+          "source": "inspectionInterior",
+          "type": "number"
+        },
+        {
+          "key": "inspectionNotes",
+          "label": "Inspection notes (honest flaws)",
+          "source": "inspectionNotes",
+          "type": "text"
+        },
+        {
+          "key": "features",
+          "label": "Features",
+          "source": "features",
+          "type": "references",
+          "collection": "features"
+        },
+        {
+          "key": "highlights",
+          "label": "Highlights (one per line)",
+          "source": "highlights",
+          "type": "text"
+        },
+        {
+          "key": "founderNote",
+          "label": "Founder's note",
+          "source": "founderNote",
+          "type": "text"
+        },
+        {
+          "key": "cover",
+          "label": "Cover photo",
+          "source": "cover",
+          "type": "image"
+        },
+        {
+          "key": "photos",
+          "label": "Gallery photos",
+          "source": "photos",
+          "type": "images"
+        },
+        {
+          "key": "videoUrl",
+          "label": "Walkaround video URL",
+          "source": "videoUrl",
+          "type": "video"
+        },
+        {
+          "key": "featured",
+          "label": "Feature on home page",
+          "source": "featured",
+          "type": "boolean"
+        },
+        {
+          "key": "listedOn",
+          "label": "Listed on",
+          "source": "listedOn",
+          "type": "date"
+        },
+        {
+          "key": "soldOn",
+          "label": "Sold on",
+          "source": "soldOn",
+          "type": "date"
+        },
+        {
+          "key": "soldToCity",
+          "label": "Delivered to (town)",
+          "source": "soldToCity",
+          "type": "text"
+        },
+        {
+          "key": "demo",
+          "label": "Demo listing (placeholder)",
+          "source": "demo",
+          "type": "boolean"
+        },
+        {
+          "key": "summary",
+          "label": "Short description",
+          "source": "summary",
+          "type": "text"
+        }
+      ],
+      "items": [
+        {
+          "id": "2019-maruti-suzuki-swift-lxi-gz0101",
+          "slug": "2019-maruti-suzuki-swift-lxi-gz0101",
+          "title": "2019 Maruti Suzuki Swift LXI",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": true,
+            "demo": false,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0101",
+            "status": "available",
+            "make": "Maruti Suzuki",
+            "model": "Swift",
+            "variant": "LXI",
+            "mfgYear": 2019,
+            "regYear": 2019,
+            "regMonth": "August",
+            "price": 425000,
+            "km": 109000,
+            "fuel": "petrol",
+            "transmission": "manual",
+            "owners": 2,
+            "bodyType": "hatchback",
+            "seats": 5,
+            "colour": "Pearl Arctic White",
+            "engineCc": 1197,
+            "powerPs": 83,
+            "mileageKmpl": 22,
+            "insuranceValidTill": "2027-08-14",
+            "inspectionScore": 8.4,
+            "inspectionEngine": 9,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Minor stone chips on the bonnet edge. Driver seat fabric shows light wear. Engine, clutch and gearbox are smooth; AC cools fast.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "manual-ac",
+              "power-windows",
+              "music-system",
+              "central-locking",
+              "isofix"
+            ],
+            "highlights": "Ice-cold AC\nGood tyres and brakes\nMusic system (AUX/USB)\nPower windows and mirrors",
+            "founderNote": "Honest, easy-to-run Swift. The 1.2 K-series petrol is one of the most reliable small engines in India, and spares are available in every town.",
+            "cover": {
+              "url": "http://127.0.0.1:8787/swift-2019-lxi-white-front-three-quarter.jpg",
+              "alt": "White 2019 Maruti Suzuki Swift LXI, front three-quarter view on a tree-lined road"
+            },
+            "photos": [
+              {
+                "url": "http://127.0.0.1:8787/swift-2019-lxi-white-front.jpg",
+                "alt": "Front view of the white Swift with the Ground Zero Cars number plate frame"
+              },
+              {
+                "url": "http://127.0.0.1:8787/swift-2019-lxi-white-rear-three-quarter.jpg",
+                "alt": "Rear three-quarter view of the white Swift"
+              },
+              {
+                "url": "http://127.0.0.1:8787/swift-2019-lxi-white-rear.jpg",
+                "alt": "Rear view of the white Swift"
+              },
+              {
+                "url": "http://127.0.0.1:8787/swift-2019-lxi-dashboard.jpg",
+                "alt": "Dashboard and steering wheel of the Swift LXI, manual gearbox"
+              }
+            ],
+            "listedOn": "2026-11-28",
+            "summary": "Second-owner Swift LXI, 1.2 petrol manual, well maintained and ready to drive.",
+            "colourFamily": "white",
+            "serviceHistory": "authorised",
+            "homeTestDrive": true,
+            "cylinders": 4,
+            "torqueNm": 113,
+            "gears": 5,
+            "fuelTankL": 37,
+            "bootLitres": 268,
+            "groundClearanceMm": 163,
+            "lengthMm": 3840,
+            "widthMm": 1735,
+            "heightMm": 1530,
+            "wheelbaseMm": 2450,
+            "kerbWeightKg": 855,
+            "tyreSize": "165/80 R14",
+            "wheelType": "steel",
+            "airbags": 2,
+            "abs": true,
+            "emissionNorm": "bs4",
+            "drivetrain": "fwd",
+            "safetyRating": "Global NCAP 2-star (2018)",
+            "specSources": "https://www.cardekho.com/overview/Maruti_Swift/Maruti_Swift_LXI_2018.htm\nhttps://www.autocarindia.com/car-reviews/2018-maruti-suzuki-swift-review-road-test-407881/features\nhttps://www.cardekho.com/india-car-news/2018-maruti-suzuki-swift-variants-explained-21313.htm"
+          },
+          "seo": {
+            "description": "Second-owner Swift LXI, 1.2 petrol manual, well maintained and ready to drive."
+          }
+        },
+        {
+          "id": "2013-maruti-suzuki-swift-dzire-vxi-gz0102",
+          "slug": "2013-maruti-suzuki-swift-dzire-vxi-gz0102",
+          "title": "2013 Maruti Suzuki Swift Dzire VXi",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": true,
+            "demo": false,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0102",
+            "status": "available",
+            "make": "Maruti Suzuki",
+            "model": "Swift Dzire",
+            "variant": "VXi",
+            "mfgYear": 2013,
+            "regYear": 2013,
+            "regMonth": "March",
+            "price": 315000,
+            "km": 78000,
+            "fuel": "petrol",
+            "transmission": "manual",
+            "owners": 2,
+            "bodyType": "sedan",
+            "seats": 5,
+            "colour": "Breeze Blue",
+            "engineCc": 1197,
+            "powerPs": 87,
+            "mileageKmpl": 19.1,
+            "insuranceValidTill": "2027-03-02",
+            "inspectionScore": 7.6,
+            "inspectionEngine": 8,
+            "inspectionBody": 7,
+            "inspectionElectricals": 8,
+            "inspectionTyres": 7,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Small scuff on the rear bumper. Beige seats cleaned and in good shape. Two tyres are due within 8,000 km — priced in.",
+            "features": [
+              "manual-ac",
+              "power-windows",
+              "music-system",
+              "central-locking",
+              "electric-orvm",
+              "keyless-entry"
+            ],
+            "highlights": "Reliable sedan\nBig 316-litre boot\nAfter-market touchscreen stereo",
+            "founderNote": "A family sedan that has been looked after. Comfortable on the highway to Jorhat and cheap to maintain.",
+            "cover": {
+              "url": "http://127.0.0.1:8787/swift-dzire-2013-vxi-blue-front.jpg",
+              "alt": "Blue 2013 Maruti Suzuki Swift Dzire VXi, front view in a lane"
+            },
+            "photos": [
+              {
+                "url": "http://127.0.0.1:8787/swift-dzire-2013-vxi-blue-rear.jpg",
+                "alt": "Rear view of the blue Swift Dzire with VXi badge"
+              },
+              {
+                "url": "http://127.0.0.1:8787/swift-dzire-2013-vxi-dashboard.jpg",
+                "alt": "Beige interior and dashboard of the Swift Dzire"
+              }
+            ],
+            "listedOn": "2026-11-20",
+            "summary": "Second-owner Dzire VXi, petrol manual. A reliable family sedan.",
+            "colourFamily": "blue",
+            "serviceHistory": "authorised",
+            "homeTestDrive": true,
+            "cylinders": 4,
+            "torqueNm": 114,
+            "gears": 5,
+            "fuelTankL": 42,
+            "bootLitres": 316,
+            "groundClearanceMm": 170,
+            "lengthMm": 3995,
+            "widthMm": 1695,
+            "heightMm": 1555,
+            "wheelbaseMm": 2430,
+            "kerbWeightKg": 970,
+            "tyreSize": "165/80 R14",
+            "wheelType": "steel",
+            "airbags": 0,
+            "abs": false,
+            "emissionNorm": "bs4",
+            "drivetrain": "fwd",
+            "specSources": "https://www.cardekho.com/overview/Maruti_Swift_Dzire_2011-2014/Maruti_Swift_Dzire_2011-2014_VXI.htm\nhttps://www.marutisuzuki.com/corporate/media/press-releases/2012/february/maruti-suzuki-unveils-the-new-swift-dzire\nhttps://cartrade.com/marutisuzuki-cars/swift-dzire/swift-dzire-expert-reviews/115972.html"
+          },
+          "seo": {
+            "description": "Second-owner Dzire VXi, petrol manual. A reliable family sedan."
+          }
+        },
+        {
+          "id": "2023-mg-hector-plus-sharp-pro-diesel-gz0103",
+          "slug": "2023-mg-hector-plus-sharp-pro-diesel-gz0103",
+          "title": "2023 MG Hector Plus Sharp Pro Diesel",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": true,
+            "demo": false,
+            "videoUrl": "",
+            "originalPrice": 1625000,
+            "soldToCity": "",
+            "stockId": "GZ-0103",
+            "status": "available",
+            "make": "MG",
+            "model": "Hector Plus",
+            "variant": "Sharp Pro 2.0 Diesel 6-Seater",
+            "mfgYear": 2023,
+            "regYear": 2023,
+            "regMonth": "February",
+            "price": 1575000,
+            "km": 65000,
+            "fuel": "diesel",
+            "transmission": "manual",
+            "owners": 1,
+            "bodyType": "suv",
+            "seats": 6,
+            "colour": "Starry Black",
+            "engineCc": 1956,
+            "powerPs": 170,
+            "mileageKmpl": 15.58,
+            "insuranceValidTill": "2027-02-10",
+            "inspectionScore": 9.1,
+            "inspectionEngine": 9,
+            "inspectionBody": 9,
+            "inspectionElectricals": 10,
+            "inspectionTyres": 9,
+            "inspectionInterior": 9,
+            "inspectionNotes": "Light swirl marks on the black paint (polishable). Tan leatherette seats clean, no tears. Serviced at the authorised MG workshop.",
+            "features": [
+              "six-airbags",
+              "abs-ebd",
+              "rear-camera",
+              "rear-parking-sensors",
+              "isofix",
+              "climate-control",
+              "rear-ac-vents",
+              "captain-seats",
+              "leather-seats",
+              "sunroof",
+              "keyless-entry",
+              "push-start",
+              "cruise-control",
+              "touchscreen",
+              "android-auto",
+              "connected-car",
+              "steering-controls",
+              "alloy-wheels",
+              "led-lamps",
+              "roof-rails",
+              "central-locking",
+              "power-windows",
+              "electric-orvm",
+              "music-system",
+              "fog-lamps"
+            ],
+            "highlights": "First owner\n6-seater with captain seats\n14-inch portrait touchscreen\nPanoramic sunroof",
+            "founderNote": "One of the best-kept Hector Pluses I have seen. First owner, full service history, and the captain seats make long family trips easy.",
+            "cover": {
+              "url": "http://127.0.0.1:8787/hector-plus-black-front-three-quarter.jpg",
+              "alt": "Black 2023 MG Hector Plus, front three-quarter view on a forest road"
+            },
+            "photos": [
+              {
+                "url": "http://127.0.0.1:8787/hector-plus-dashboard-touchscreen.jpg",
+                "alt": "Hector Plus dashboard with the 14-inch portrait touchscreen and tan trim"
+              },
+              {
+                "url": "http://127.0.0.1:8787/hector-plus-tan-captain-seats.jpg",
+                "alt": "Tan leatherette captain seats in the second row of the Hector Plus"
+              }
+            ],
+            "listedOn": "2026-12-01",
+            "summary": "First-owner 6-seater diesel SUV with captain seats and a panoramic sunroof.",
+            "colourFamily": "black",
+            "serviceHistory": "authorised",
+            "homeTestDrive": true,
+            "cylinders": 4,
+            "torqueNm": 350,
+            "gears": 6,
+            "fuelTankL": 60,
+            "bootLitres": 155,
+            "groundClearanceMm": 192,
+            "lengthMm": 4699,
+            "widthMm": 1835,
+            "heightMm": 1760,
+            "wheelbaseMm": 2750,
+            "tyreSize": "215/55 R18",
+            "wheelType": "alloy",
+            "airbags": 6,
+            "abs": true,
+            "emissionNorm": "bs6-2",
+            "drivetrain": "fwd",
+            "specSources": "https://www.cardekho.com/overview/MG_Hector_Plus/MG_Hector_Plus_Sharp_Pro_Diesel_2023-2025.htm\nhttps://www.91wheels.com/cars/mg/hector-plus-2023-2025/2-0l-diesel-sharp-pro-mt-6-str\nhttps://www.smartprix.com/cars/mg-hector-plus-sharp-pro-diesel-ppd1pxqvs9x0"
+          },
+          "seo": {
+            "description": "First-owner 6-seater diesel SUV with captain seats and a panoramic sunroof."
+          }
+        },
+        {
+          "id": "2021-hyundai-creta-ex-petrol-gz0090",
+          "slug": "2021-hyundai-creta-ex-petrol-gz0090",
+          "title": "2021 Hyundai Creta EX 1.5 Petrol",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": false,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldOn": "2026-11-15",
+            "soldToCity": "Golaghat",
+            "stockId": "GZ-0090",
+            "status": "sold",
+            "make": "Hyundai",
+            "model": "Creta",
+            "variant": "EX 1.5 Petrol",
+            "mfgYear": 2021,
+            "regYear": 2021,
+            "regMonth": "January",
+            "price": 1085000,
+            "km": 38000,
+            "fuel": "petrol",
+            "transmission": "manual",
+            "owners": 1,
+            "bodyType": "suv",
+            "seats": 5,
+            "colour": "Polar White",
+            "engineCc": 1497,
+            "powerPs": 115,
+            "mileageKmpl": 16.8,
+            "insuranceValidTill": "2027-01-18",
+            "inspectionScore": 8.9,
+            "inspectionEngine": 9,
+            "inspectionBody": 9,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 9,
+            "inspectionNotes": "Delivered.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "rear-parking-sensors",
+              "manual-ac",
+              "rear-ac-vents",
+              "power-windows",
+              "steering-controls",
+              "music-system",
+              "led-lamps",
+              "central-locking",
+              "electric-orvm",
+              "keyless-entry",
+              "touchscreen",
+              "android-auto"
+            ],
+            "highlights": "First owner\nAS-05 Golaghat registration",
+            "founderNote": "Delivered to a happy family in Golaghat.",
+            "cover": {
+              "url": "http://127.0.0.1:8787/creta-2021-white-front-three-quarter.jpg",
+              "alt": "White 2021 Hyundai Creta, front three-quarter view beside paddy fields"
+            },
+            "photos": [
+              {
+                "url": "http://127.0.0.1:8787/creta-2021-white-side.jpg",
+                "alt": "Side view of the white Creta on a village road"
+              },
+              {
+                "url": "http://127.0.0.1:8787/creta-2021-white-rear-three-quarter.jpg",
+                "alt": "Rear three-quarter view of the white Creta"
+              },
+              {
+                "url": "http://127.0.0.1:8787/creta-2021-steering-wheel.jpg",
+                "alt": "Hyundai Creta steering wheel with mounted controls"
+              },
+              {
+                "url": "http://127.0.0.1:8787/creta-handover-to-customer-golaghat.jpg",
+                "alt": "The founder handing over the white Creta to a customer wearing a gamosa"
+              }
+            ],
+            "listedOn": "2026-10-02",
+            "summary": "Delivered to a family in Golaghat.",
+            "colourFamily": "white",
+            "serviceHistory": "authorised",
+            "homeTestDrive": true,
+            "cylinders": 4,
+            "torqueNm": 144,
+            "gears": 6,
+            "fuelTankL": 50,
+            "bootLitres": 433,
+            "groundClearanceMm": 190,
+            "lengthMm": 4300,
+            "widthMm": 1790,
+            "heightMm": 1635,
+            "wheelbaseMm": 2610,
+            "tyreSize": "205/65 R16",
+            "wheelType": "steel",
+            "airbags": 2,
+            "abs": true,
+            "emissionNorm": "bs6",
+            "drivetrain": "fwd",
+            "specSources": "https://autocarindia.com/car-news/2020-hyundai-creta-price-variants-explained-416564\nhttps://cardekho.com/overview/Hyundai_Creta_2020-2024/Hyundai_Creta_2020-2024_EX.htm\nhttps://rushlane.com/new-hyundai-creta-launch-12356212.html"
+          },
+          "seo": {
+            "description": "Delivered to a family in Golaghat."
+          }
+        },
+        {
+          "id": "2018-maruti-suzuki-alto-800-lxi-gz0104",
+          "slug": "2018-maruti-suzuki-alto-800-lxi-gz0104",
+          "title": "2018 Maruti Suzuki Alto 800 LXi",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0104",
+            "status": "available",
+            "make": "Maruti Suzuki",
+            "model": "Alto 800",
+            "variant": "LXi",
+            "mfgYear": 2018,
+            "regYear": 2018,
+            "regMonth": "",
+            "price": 235000,
+            "km": 42000,
+            "fuel": "petrol",
+            "transmission": "manual",
+            "owners": 1,
+            "bodyType": "hatchback",
+            "seats": 5,
+            "colour": "Uptown Red",
+            "engineCc": 796,
+            "powerPs": 48,
+            "mileageKmpl": 24.7,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 8.1,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "manual-ac"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "First-owner Alto 800 LXi, petrol manual.",
+            "colourFamily": "red",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 3,
+            "torqueNm": 69,
+            "gears": 5,
+            "fuelTankL": 35,
+            "bootLitres": 177,
+            "groundClearanceMm": 160,
+            "lengthMm": 3430,
+            "widthMm": 1490,
+            "heightMm": 1475,
+            "wheelbaseMm": 2360,
+            "kerbWeightKg": 720,
+            "tyreSize": "145/80 R12",
+            "wheelType": "steel",
+            "airbags": 0,
+            "abs": false,
+            "emissionNorm": "bs4",
+            "drivetrain": "fwd",
+            "safetyRating": "Global NCAP 0-star (2014)",
+            "specSources": "https://www.cardekho.com/overview/Maruti_Alto_800_2016-2019/Maruti_Alto_800_2016-2019_LXI.htm\nhttps://autocarindia.com/car-reviews/maruti-alto-800-facelift-review-test-drive-401890/page-2\nhttps://carwale.com/maruti-suzuki-cars/alto-800-2016-2019/lxi"
+          },
+          "seo": {
+            "description": "First-owner Alto 800 LXi, petrol manual."
+          }
+        },
+        {
+          "id": "2017-maruti-suzuki-wagon-r-vxi-gz0105",
+          "slug": "2017-maruti-suzuki-wagon-r-vxi-gz0105",
+          "title": "2017 Maruti Suzuki Wagon R VXi",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-03",
+            "rtoCity": "Jorhat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0105",
+            "status": "available",
+            "make": "Maruti Suzuki",
+            "model": "Wagon R",
+            "variant": "VXi",
+            "mfgYear": 2017,
+            "regYear": 2017,
+            "regMonth": "",
+            "price": 295000,
+            "km": 58000,
+            "fuel": "petrol",
+            "transmission": "manual",
+            "owners": 1,
+            "bodyType": "hatchback",
+            "seats": 5,
+            "colour": "Silky Silver",
+            "engineCc": 998,
+            "powerPs": 68,
+            "mileageKmpl": 20.51,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 8.7,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "central-locking",
+              "manual-ac",
+              "power-windows"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "First-owner Wagon R VXi, petrol manual.",
+            "colourFamily": "silver",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 3,
+            "torqueNm": 90,
+            "gears": 5,
+            "fuelTankL": 35,
+            "bootLitres": 180,
+            "groundClearanceMm": 165,
+            "lengthMm": 3599,
+            "widthMm": 1495,
+            "heightMm": 1700,
+            "wheelbaseMm": 2400,
+            "tyreSize": "145/80 R13",
+            "wheelType": "steel",
+            "airbags": 0,
+            "abs": false,
+            "emissionNorm": "bs4",
+            "drivetrain": "fwd",
+            "specSources": "https://www.cardekho.com/overview/Maruti_Wagon_R/Maruti_Wagon_R_VXI_BS_IV.htm\nhttps://carwale.com/maruti-suzuki-cars/wagon-r-10-2014-2019/vxi\nhttps://www.autocarindia.com/car-news/2017-maruti-wagonr-vxi-launched-at-rs-469-lakh-403971"
+          },
+          "seo": {
+            "description": "First-owner Wagon R VXi, petrol manual."
+          }
+        },
+        {
+          "id": "2020-hyundai-grand-i10-nios-sportz-gz0106",
+          "slug": "2020-hyundai-grand-i10-nios-sportz-gz0106",
+          "title": "2020 Hyundai Grand i10 Nios Sportz 1.2",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0106",
+            "status": "booked",
+            "make": "Hyundai",
+            "model": "Grand i10 Nios",
+            "variant": "Sportz 1.2",
+            "mfgYear": 2020,
+            "regYear": 2020,
+            "regMonth": "",
+            "price": 545000,
+            "km": 36000,
+            "fuel": "petrol",
+            "transmission": "manual",
+            "owners": 1,
+            "bodyType": "hatchback",
+            "seats": 5,
+            "colour": "Aqua Teal",
+            "engineCc": 1197,
+            "powerPs": 83,
+            "mileageKmpl": 20.7,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 7.8,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "rear-parking-sensors",
+              "rear-camera",
+              "central-locking",
+              "climate-control",
+              "rear-ac-vents",
+              "power-windows",
+              "electric-orvm",
+              "keyless-entry",
+              "touchscreen",
+              "android-auto",
+              "music-system",
+              "steering-controls",
+              "alloy-wheels",
+              "led-lamps",
+              "fog-lamps",
+              "roof-rails"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "First-owner Grand i10 Nios Sportz 1.2, petrol manual.",
+            "colourFamily": "blue",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 4,
+            "torqueNm": 114,
+            "gears": 5,
+            "fuelTankL": 37,
+            "bootLitres": 260,
+            "lengthMm": 3805,
+            "widthMm": 1680,
+            "heightMm": 1520,
+            "wheelbaseMm": 2450,
+            "tyreSize": "165/70 R14",
+            "wheelType": "alloy",
+            "airbags": 2,
+            "abs": true,
+            "emissionNorm": "bs6",
+            "drivetrain": "fwd",
+            "safetyRating": "Global NCAP 2-star (2020)",
+            "specSources": "https://www.cardekho.com/overview/Hyundai_Grand_i10_Nios_2019-2023/Hyundai_Grand_i10_Nios_2019-2023_Sportz.htm\nhttps://www.autocarindia.com/car-news/hyundai-grand-i10-nios-price-variants-explained-413836\nhttps://www.cardekho.com/india-car-news/hyundai-grand-i10-nios-variants-explained-which-one-to-buy-24201.htm"
+          },
+          "seo": {
+            "description": "First-owner Grand i10 Nios Sportz 1.2, petrol manual."
+          }
+        },
+        {
+          "id": "2019-tata-tiago-xz-plus-gz0107",
+          "slug": "2019-tata-tiago-xz-plus-gz0107",
+          "title": "2019 Tata Tiago XZ+",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0107",
+            "status": "available",
+            "make": "Tata",
+            "model": "Tiago",
+            "variant": "XZ+",
+            "mfgYear": 2019,
+            "regYear": 2019,
+            "regMonth": "",
+            "price": 435000,
+            "km": 47000,
+            "fuel": "petrol",
+            "transmission": "manual",
+            "owners": 1,
+            "bodyType": "hatchback",
+            "seats": 5,
+            "colour": "Victory Yellow",
+            "engineCc": 1199,
+            "powerPs": 85,
+            "mileageKmpl": 23.84,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 8.4,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "rear-parking-sensors",
+              "central-locking",
+              "climate-control",
+              "power-windows",
+              "electric-orvm",
+              "keyless-entry",
+              "touchscreen",
+              "android-auto",
+              "music-system",
+              "steering-controls",
+              "alloy-wheels",
+              "fog-lamps"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "First-owner Tiago XZ+, petrol manual.",
+            "colourFamily": "yellow",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 3,
+            "torqueNm": 114,
+            "gears": 5,
+            "fuelTankL": 35,
+            "bootLitres": 242,
+            "groundClearanceMm": 170,
+            "lengthMm": 3746,
+            "widthMm": 1647,
+            "heightMm": 1535,
+            "wheelbaseMm": 2400,
+            "kerbWeightKg": 1012,
+            "tyreSize": "175/65 R15",
+            "wheelType": "alloy",
+            "airbags": 2,
+            "abs": true,
+            "emissionNorm": "bs4",
+            "drivetrain": "fwd",
+            "specSources": "https://www.cardekho.com/overview/Tata_Tiago_2015-2019/Tata_Tiago_2015-2019_1.2_Revotron_XZ_Plus.htm\nhttps://autocarindia.com/car-news/tata-tiago-xz-launched-at-rs-557-lakh-410765\nhttps://carwale.com/news/new-tata-tiago-xz-explained-in-detail"
+          },
+          "seo": {
+            "description": "First-owner Tiago XZ+, petrol manual."
+          }
+        },
+        {
+          "id": "2021-tata-nexon-xm-diesel-gz0108",
+          "slug": "2021-tata-nexon-xm-diesel-gz0108",
+          "title": "2021 Tata Nexon XM Diesel",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 795000,
+            "soldToCity": "",
+            "stockId": "GZ-0108",
+            "status": "available",
+            "make": "Tata",
+            "model": "Nexon",
+            "variant": "XM Diesel",
+            "mfgYear": 2021,
+            "regYear": 2021,
+            "regMonth": "",
+            "price": 765000,
+            "km": 52000,
+            "fuel": "diesel",
+            "transmission": "manual",
+            "owners": 1,
+            "bodyType": "compact-suv",
+            "seats": 5,
+            "colour": "Flame Red",
+            "engineCc": 1497,
+            "powerPs": 110,
+            "mileageKmpl": 21.5,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 8.3,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "rear-parking-sensors",
+              "isofix",
+              "central-locking",
+              "manual-ac",
+              "power-windows",
+              "electric-orvm",
+              "keyless-entry",
+              "music-system",
+              "led-lamps",
+              "roof-rails"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "First-owner Nexon XM Diesel, diesel manual.",
+            "colourFamily": "red",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 4,
+            "torqueNm": 260,
+            "gears": 6,
+            "fuelTankL": 44,
+            "bootLitres": 350,
+            "groundClearanceMm": 209,
+            "lengthMm": 3993,
+            "widthMm": 1811,
+            "heightMm": 1606,
+            "wheelbaseMm": 2498,
+            "tyreSize": "195/60 R16",
+            "wheelType": "steel",
+            "airbags": 2,
+            "abs": true,
+            "emissionNorm": "bs6",
+            "drivetrain": "fwd",
+            "safetyRating": "Global NCAP 5-star (2018)",
+            "specSources": "https://autocarindia.com/car-news/tata-nexon-facelift-price-variants-explained-415647\nhttps://cardekho.com/overview/Tata_Nexon_2020-2023/Tata_Nexon_2020-2023_XE_Diesel.htm\nhttps://carwale.com/tata-cars/nexon-2020-2023/xm-diesel-2020-2023"
+          },
+          "seo": {
+            "description": "First-owner Nexon XM Diesel, diesel manual."
+          }
+        },
+        {
+          "id": "2019-maruti-suzuki-ertiga-vxi-gz0109",
+          "slug": "2019-maruti-suzuki-ertiga-vxi-gz0109",
+          "title": "2019 Maruti Suzuki Ertiga VXi",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0109",
+            "status": "available",
+            "make": "Maruti Suzuki",
+            "model": "Ertiga",
+            "variant": "VXi",
+            "mfgYear": 2019,
+            "regYear": 2019,
+            "regMonth": "",
+            "price": 725000,
+            "km": 61000,
+            "fuel": "petrol",
+            "transmission": "manual",
+            "owners": 1,
+            "bodyType": "muv",
+            "seats": 7,
+            "colour": "Magma Grey",
+            "engineCc": 1462,
+            "powerPs": 105,
+            "mileageKmpl": 19.34,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 7.9,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "rear-parking-sensors",
+              "isofix",
+              "central-locking",
+              "manual-ac",
+              "rear-ac-vents",
+              "power-windows",
+              "electric-orvm",
+              "keyless-entry",
+              "music-system",
+              "steering-controls"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "First-owner Ertiga VXi, petrol manual.",
+            "colourFamily": "grey",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 4,
+            "torqueNm": 138,
+            "gears": 5,
+            "fuelTankL": 45,
+            "bootLitres": 209,
+            "groundClearanceMm": 185,
+            "lengthMm": 4395,
+            "widthMm": 1735,
+            "heightMm": 1690,
+            "wheelbaseMm": 2740,
+            "kerbWeightKg": 1135,
+            "tyreSize": "185/65 R15",
+            "wheelType": "steel",
+            "airbags": 2,
+            "abs": true,
+            "emissionNorm": "bs4",
+            "drivetrain": "fwd",
+            "safetyRating": "Global NCAP 3-star (2019)",
+            "specSources": "https://www.cardekho.com/overview/Maruti_Ertiga_2015-2022/Maruti_Ertiga_2015-2022_VXI_Petrol.htm\nhttps://autocarindia.com/car-news/2018-maruti-suzuki-ertiga-price-variants-explained-410527\nhttps://carwale.com/maruti-suzuki-cars/ertiga-2018-2022/vxi"
+          },
+          "seo": {
+            "description": "First-owner Ertiga VXi, petrol manual."
+          }
+        },
+        {
+          "id": "2016-mahindra-bolero-zlx-gz0110",
+          "slug": "2016-mahindra-bolero-zlx-gz0110",
+          "title": "2016 Mahindra Bolero ZLX",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0110",
+            "status": "available",
+            "make": "Mahindra",
+            "model": "Bolero",
+            "variant": "ZLX",
+            "mfgYear": 2016,
+            "regYear": 2016,
+            "regMonth": "",
+            "price": 525000,
+            "km": 98000,
+            "fuel": "diesel",
+            "transmission": "manual",
+            "owners": 2,
+            "bodyType": "suv",
+            "seats": 7,
+            "colour": "Diamond White",
+            "engineCc": 1493,
+            "powerPs": 71,
+            "mileageKmpl": 16.5,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 7.6,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "central-locking",
+              "manual-ac",
+              "power-windows",
+              "keyless-entry",
+              "music-system"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "Second-owner Bolero ZLX, diesel manual.",
+            "colourFamily": "white",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 3,
+            "torqueNm": 195,
+            "gears": 5,
+            "fuelTankL": 60,
+            "groundClearanceMm": 180,
+            "lengthMm": 3995,
+            "widthMm": 1745,
+            "heightMm": 1880,
+            "wheelbaseMm": 2680,
+            "tyreSize": "215/75 R15",
+            "wheelType": "steel",
+            "airbags": 0,
+            "abs": false,
+            "emissionNorm": "bs4",
+            "drivetrain": "rwd",
+            "specSources": "https://www.cardekho.com/overview/Mahindra_Bolero_2011-2019/Mahindra_Bolero_2011-2019_mHAWK_D70_ZLX.htm\nhttps://www.carwale.com/mahindra-cars/bolero-2011-2020/power-plus-zlx-2016-2019/\nhttps://www.motorbeam.com/?p=180866"
+          },
+          "seo": {
+            "description": "Second-owner Bolero ZLX, diesel manual."
+          }
+        },
+        {
+          "id": "2020-maruti-suzuki-baleno-delta-cvt-gz0111",
+          "slug": "2020-maruti-suzuki-baleno-delta-cvt-gz0111",
+          "title": "2020 Maruti Suzuki Baleno Delta CVT",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0111",
+            "status": "available",
+            "make": "Maruti Suzuki",
+            "model": "Baleno",
+            "variant": "Delta CVT",
+            "mfgYear": 2020,
+            "regYear": 2020,
+            "regMonth": "",
+            "price": 645000,
+            "km": 31000,
+            "fuel": "petrol",
+            "transmission": "automatic",
+            "owners": 1,
+            "bodyType": "hatchback",
+            "seats": 5,
+            "colour": "Magma Grey",
+            "engineCc": 1197,
+            "powerPs": 83,
+            "mileageKmpl": 19.56,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 8.8,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "rear-parking-sensors",
+              "isofix",
+              "central-locking",
+              "manual-ac",
+              "power-windows",
+              "electric-orvm",
+              "keyless-entry",
+              "music-system",
+              "steering-controls"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "First-owner Baleno Delta CVT, petrol AUTOMATIC.",
+            "colourFamily": "grey",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 4,
+            "torqueNm": 113,
+            "fuelTankL": 37,
+            "bootLitres": 339,
+            "groundClearanceMm": 170,
+            "lengthMm": 3995,
+            "widthMm": 1745,
+            "heightMm": 1510,
+            "wheelbaseMm": 2520,
+            "kerbWeightKg": 910,
+            "tyreSize": "185/65 R15",
+            "wheelType": "steel",
+            "airbags": 2,
+            "abs": true,
+            "emissionNorm": "bs6",
+            "drivetrain": "fwd",
+            "specSources": "https://www.cardekho.com/overview/Maruti_Baleno_2015-2022/Maruti_Baleno_2015-2022_1.2_CVT_Delta.htm\nhttps://www.91wheels.com/cars/maruti/baleno-2016-2021/12-delta-cvt\nhttps://www.carwale.com/news/maruti-baleno-facelift-variants-explained/"
+          },
+          "seo": {
+            "description": "First-owner Baleno Delta CVT, petrol AUTOMATIC."
+          }
+        },
+        {
+          "id": "2015-honda-city-vx-diesel-gz0112",
+          "slug": "2015-honda-city-vx-diesel-gz0112",
+          "title": "2015 Honda City VX i-DTEC",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "other-state",
+            "rto": "WB-02",
+            "rtoCity": "Kolkata",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0112",
+            "status": "available",
+            "make": "Honda",
+            "model": "City",
+            "variant": "VX i-DTEC",
+            "mfgYear": 2015,
+            "regYear": 2015,
+            "regMonth": "",
+            "price": 495000,
+            "km": 112000,
+            "fuel": "diesel",
+            "transmission": "manual",
+            "owners": 2,
+            "bodyType": "sedan",
+            "seats": 5,
+            "colour": "White Orchid Pearl",
+            "engineCc": 1498,
+            "powerPs": 100,
+            "mileageKmpl": 26,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 9,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "rear-camera",
+              "central-locking",
+              "climate-control",
+              "rear-ac-vents",
+              "power-windows",
+              "electric-orvm",
+              "leather-seats",
+              "sunroof",
+              "keyless-entry",
+              "push-start",
+              "cruise-control",
+              "music-system",
+              "steering-controls",
+              "alloy-wheels",
+              "fog-lamps"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "Second-owner City VX i-DTEC, diesel manual.",
+            "colourFamily": "white",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 4,
+            "torqueNm": 200,
+            "gears": 6,
+            "fuelTankL": 40,
+            "bootLitres": 510,
+            "groundClearanceMm": 165,
+            "lengthMm": 4440,
+            "widthMm": 1695,
+            "heightMm": 1495,
+            "wheelbaseMm": 2600,
+            "kerbWeightKg": 1165,
+            "tyreSize": "175/65 R15",
+            "wheelType": "alloy",
+            "airbags": 2,
+            "abs": true,
+            "emissionNorm": "bs4",
+            "drivetrain": "fwd",
+            "specSources": "https://www.cardekho.com/overview/Honda_City_2015-2017/Honda_City_2015-2017_i_DTec_VX.htm\nhttps://autocarindia.com/car-news/new-honda-city-diesel-and-petrol-variant-details-368922\nhttps://www.autocarindia.com/car-reviews/new-2014-honda-city-review-test-drive-372317"
+          },
+          "seo": {
+            "description": "Second-owner City VX i-DTEC, diesel manual."
+          }
+        },
+        {
+          "id": "2021-hyundai-venue-sx-plus-turbo-dct-gz0113",
+          "slug": "2021-hyundai-venue-sx-plus-turbo-dct-gz0113",
+          "title": "2021 Hyundai Venue SX+ 1.0 Turbo DCT",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0113",
+            "status": "available",
+            "make": "Hyundai",
+            "model": "Venue",
+            "variant": "SX+ 1.0 Turbo DCT",
+            "mfgYear": 2021,
+            "regYear": 2021,
+            "regMonth": "",
+            "price": 845000,
+            "km": 34000,
+            "fuel": "petrol",
+            "transmission": "automatic",
+            "owners": 1,
+            "bodyType": "compact-suv",
+            "seats": 5,
+            "colour": "Denim Blue",
+            "engineCc": 998,
+            "powerPs": 120,
+            "mileageKmpl": 18.15,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 9.1,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "rear-parking-sensors",
+              "rear-camera",
+              "central-locking",
+              "climate-control",
+              "rear-ac-vents",
+              "power-windows",
+              "electric-orvm",
+              "sunroof",
+              "keyless-entry",
+              "push-start",
+              "cruise-control",
+              "touchscreen",
+              "android-auto",
+              "music-system",
+              "steering-controls",
+              "connected-car",
+              "alloy-wheels",
+              "led-lamps",
+              "fog-lamps",
+              "roof-rails"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "First-owner Venue SX+ 1.0 Turbo DCT, petrol AUTOMATIC.",
+            "colourFamily": "blue",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 3,
+            "torqueNm": 172,
+            "gears": 7,
+            "fuelTankL": 45,
+            "bootLitres": 350,
+            "groundClearanceMm": 190,
+            "lengthMm": 3995,
+            "widthMm": 1770,
+            "heightMm": 1605,
+            "wheelbaseMm": 2500,
+            "tyreSize": "215/60 R16",
+            "wheelType": "alloy",
+            "airbags": 2,
+            "abs": true,
+            "emissionNorm": "bs6",
+            "drivetrain": "fwd",
+            "specSources": "https://www.cardekho.com/overview/Hyundai_Venue_2019-2022/Hyundai_Venue_2019-2022_SX_Plus_Turbo_DCT.htm\nhttps://autocarindia.com/car-news/bs6-hyundai-venue-price-variants-explained-416647\nhttps://www.autocarindia.com/car-news/hyundai-venue-so-sxo-executive-variants-introduced-421296"
+          },
+          "seo": {
+            "description": "First-owner Venue SX+ 1.0 Turbo DCT, petrol AUTOMATIC."
+          }
+        },
+        {
+          "id": "2019-toyota-innova-crysta-gx-diesel-gz0114",
+          "slug": "2019-toyota-innova-crysta-gx-diesel-gz0114",
+          "title": "2019 Toyota Innova Crysta 2.4 GX 7-Seater",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0114",
+            "status": "available",
+            "make": "Toyota",
+            "model": "Innova Crysta",
+            "variant": "2.4 GX 7-Seater",
+            "mfgYear": 2019,
+            "regYear": 2019,
+            "regMonth": "",
+            "price": 1590000,
+            "km": 105000,
+            "fuel": "diesel",
+            "transmission": "manual",
+            "owners": 1,
+            "bodyType": "muv",
+            "seats": 7,
+            "colour": "Silver Metallic",
+            "engineCc": 2393,
+            "powerPs": 150,
+            "mileageKmpl": 13.68,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 8,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "central-locking",
+              "manual-ac",
+              "rear-ac-vents",
+              "power-windows",
+              "electric-orvm",
+              "captain-seats",
+              "keyless-entry",
+              "music-system",
+              "alloy-wheels"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "First-owner Innova Crysta 2.4 GX 7-Seater, diesel manual.",
+            "colourFamily": "silver",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 4,
+            "torqueNm": 343,
+            "gears": 5,
+            "fuelTankL": 55,
+            "bootLitres": 300,
+            "groundClearanceMm": 178,
+            "lengthMm": 4735,
+            "widthMm": 1830,
+            "heightMm": 1795,
+            "wheelbaseMm": 2750,
+            "kerbWeightKg": 1855,
+            "tyreSize": "205/65 R16",
+            "wheelType": "alloy",
+            "airbags": 3,
+            "abs": true,
+            "emissionNorm": "bs4",
+            "drivetrain": "rwd",
+            "specSources": "https://www.cardekho.com/overview/Toyota_Innova_Crysta_2016-2020/Toyota_Innova_Crysta_2016-2020_2.4_GX_MT.htm\nhttps://autocarindia.com/car-news/toyota-innova-crysta-variants-revealed-401633\nhttps://www.zigwheels.com/toyota-cars/innova-crysta/specifications"
+          },
+          "seo": {
+            "description": "First-owner Innova Crysta 2.4 GX 7-Seater, diesel manual."
+          }
+        },
+        {
+          "id": "2022-maruti-suzuki-celerio-vxi-cng-gz0115",
+          "slug": "2022-maruti-suzuki-celerio-vxi-cng-gz0115",
+          "title": "2022 Maruti Suzuki Celerio VXi CNG",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldToCity": "",
+            "stockId": "GZ-0115",
+            "status": "available",
+            "make": "Maruti Suzuki",
+            "model": "Celerio",
+            "variant": "VXi CNG",
+            "mfgYear": 2022,
+            "regYear": 2022,
+            "regMonth": "",
+            "price": 560000,
+            "km": 28000,
+            "fuel": "cng",
+            "transmission": "manual",
+            "owners": 1,
+            "bodyType": "hatchback",
+            "seats": 5,
+            "colour": "Speedy Blue",
+            "engineCc": 998,
+            "powerPs": 57,
+            "mileageKmpl": 35.6,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 7.9,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "rear-parking-sensors",
+              "central-locking",
+              "manual-ac",
+              "power-windows",
+              "electric-orvm"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "First-owner Celerio VXi CNG, cng manual.",
+            "colourFamily": "blue",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 3,
+            "torqueNm": 82,
+            "gears": 5,
+            "fuelTankL": 32,
+            "groundClearanceMm": 170,
+            "lengthMm": 3695,
+            "widthMm": 1655,
+            "heightMm": 1555,
+            "wheelbaseMm": 2435,
+            "kerbWeightKg": 915,
+            "tyreSize": "165/70 R14",
+            "wheelType": "steel",
+            "airbags": 2,
+            "abs": true,
+            "emissionNorm": "bs6",
+            "drivetrain": "fwd",
+            "specSources": "https://www.carwale.com/news/maruti-suzuki-celerio-cng-launched-all-you-need-to-know/\nhttps://www.autocarindia.com/car-news/2021-maruti-suzuki-celerio-price-variants-explained-422577\nhttps://www.autocarindia.com/cars/maruti-suzuki/celerio/10-cng-vxi"
+          },
+          "seo": {
+            "description": "First-owner Celerio VXi CNG, cng manual."
+          }
+        },
+        {
+          "id": "2018-maruti-suzuki-vitara-brezza-zdi-gz0086",
+          "slug": "2018-maruti-suzuki-vitara-brezza-zdi-gz0086",
+          "title": "2018 Maruti Suzuki Vitara Brezza ZDi",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldOn": "2026-10-28",
+            "soldToCity": "Jorhat",
+            "stockId": "GZ-0086",
+            "status": "sold",
+            "make": "Maruti Suzuki",
+            "model": "Vitara Brezza",
+            "variant": "ZDi",
+            "mfgYear": 2018,
+            "regYear": 2018,
+            "regMonth": "",
+            "price": 740000,
+            "km": 67000,
+            "fuel": "diesel",
+            "transmission": "manual",
+            "owners": 1,
+            "bodyType": "compact-suv",
+            "seats": 5,
+            "colour": "Granite Grey",
+            "engineCc": 1248,
+            "powerPs": 90,
+            "mileageKmpl": 24.3,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 8,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "rear-parking-sensors",
+              "central-locking",
+              "climate-control",
+              "power-windows",
+              "electric-orvm",
+              "keyless-entry",
+              "music-system",
+              "steering-controls",
+              "alloy-wheels",
+              "led-lamps",
+              "fog-lamps",
+              "roof-rails"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "First-owner Vitara Brezza ZDi, diesel manual.",
+            "colourFamily": "grey",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 4,
+            "torqueNm": 200,
+            "gears": 5,
+            "fuelTankL": 48,
+            "bootLitres": 328,
+            "groundClearanceMm": 198,
+            "lengthMm": 3995,
+            "widthMm": 1790,
+            "heightMm": 1640,
+            "wheelbaseMm": 2500,
+            "kerbWeightKg": 1190,
+            "tyreSize": "215/60 R16",
+            "wheelType": "alloy",
+            "airbags": 2,
+            "abs": true,
+            "emissionNorm": "bs4",
+            "drivetrain": "fwd",
+            "safetyRating": "Global NCAP 4-star (2018)",
+            "specSources": "https://www.cardekho.com/overview/Maruti_Vitara_Brezza_2016-2020/Maruti_Vitara_Brezza_2016-2020_ZDi.htm\nhttps://autocarindia.com/car-news/maruti-vitara-brezza-variants-explained-400606\nhttps://carwale.com/news/maruti-vitara-brezza-variants-explained"
+          },
+          "seo": {
+            "description": "First-owner Vitara Brezza ZDi, diesel manual."
+          }
+        },
+        {
+          "id": "2017-hyundai-elite-i20-asta-gz0081",
+          "slug": "2017-hyundai-elite-i20-asta-gz0081",
+          "title": "2017 Hyundai Elite i20 Asta 1.2",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "priceConfirmed": false,
+            "ncbTransferable": true,
+            "hypothecationCleared": true,
+            "floodFree": true,
+            "accidentFree": true,
+            "odometerVerified": true,
+            "serviceRecords": true,
+            "spareKey": true,
+            "registrationState": "assam",
+            "rto": "AS-05",
+            "rtoCity": "Golaghat",
+            "insuranceType": "comprehensive",
+            "featured": false,
+            "demo": true,
+            "videoUrl": "",
+            "originalPrice": 0,
+            "soldOn": "2026-09-30",
+            "soldToCity": "Dergaon",
+            "stockId": "GZ-0081",
+            "status": "sold",
+            "make": "Hyundai",
+            "model": "Elite i20",
+            "variant": "Asta 1.2",
+            "mfgYear": 2017,
+            "regYear": 2017,
+            "regMonth": "",
+            "price": 515000,
+            "km": 54000,
+            "fuel": "petrol",
+            "transmission": "manual",
+            "owners": 1,
+            "bodyType": "hatchback",
+            "seats": 5,
+            "colour": "Fiery Red",
+            "engineCc": 1197,
+            "powerPs": 83,
+            "mileageKmpl": 18.6,
+            "insuranceValidTill": "2027-06-30",
+            "inspectionScore": 7.5,
+            "inspectionEngine": 8,
+            "inspectionBody": 8,
+            "inspectionElectricals": 9,
+            "inspectionTyres": 8,
+            "inspectionInterior": 8,
+            "inspectionNotes": "Demo listing — inspection notes to be added.",
+            "features": [
+              "dual-airbags",
+              "abs-ebd",
+              "rear-parking-sensors",
+              "rear-camera",
+              "central-locking",
+              "climate-control",
+              "rear-ac-vents",
+              "power-windows",
+              "electric-orvm",
+              "keyless-entry",
+              "push-start",
+              "touchscreen",
+              "android-auto",
+              "music-system",
+              "steering-controls",
+              "alloy-wheels",
+              "led-lamps",
+              "fog-lamps"
+            ],
+            "highlights": "",
+            "founderNote": "",
+            "photos": [],
+            "listedOn": "2026-11-10",
+            "summary": "First-owner Elite i20 Asta 1.2, petrol manual.",
+            "colourFamily": "red",
+            "serviceHistory": "mixed",
+            "homeTestDrive": true,
+            "cylinders": 4,
+            "torqueNm": 115,
+            "gears": 5,
+            "fuelTankL": 45,
+            "bootLitres": 285,
+            "groundClearanceMm": 170,
+            "lengthMm": 3985,
+            "widthMm": 1734,
+            "heightMm": 1505,
+            "wheelbaseMm": 2570,
+            "kerbWeightKg": 1066,
+            "tyreSize": "195/55 R16",
+            "wheelType": "alloy",
+            "airbags": 2,
+            "abs": true,
+            "emissionNorm": "bs4",
+            "drivetrain": "fwd",
+            "specSources": "https://www.cardekho.com/overview/Hyundai_Elite_i20_2017-2020/Hyundai_Elite_i20_2017-2020_1.2_Asta.htm\nhttps://www.carwale.com/news/2017-hyundai-elite-i20-launched-for-rs-536-lakh-28530/\nhttps://www.autocarindia.com/car-news/hyundai-elite-i20-variants-389824"
+          },
+          "seo": {
+            "description": "First-owner Elite i20 Asta 1.2, petrol manual."
+          }
+        }
+      ],
+      "route": "/cars",
+      "bodyField": "description"
+    },
+    {
+      "key": "partners",
+      "folder": "partners",
+      "label": "New-car partners",
+      "source": "groundzero:partners",
+      "fields": [
+        {
+          "key": "brand",
+          "label": "Brand",
+          "source": "brand",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "channel",
+          "label": "Channel",
+          "source": "channel",
+          "type": "option",
+          "options": [
+            "arena",
+            "nexa",
+            "other"
+          ],
+          "required": true
+        },
+        {
+          "key": "dealerName",
+          "label": "Dealer name",
+          "source": "dealerName",
+          "type": "text"
+        },
+        {
+          "key": "dealerAddress",
+          "label": "Dealer address",
+          "source": "dealerAddress",
+          "type": "text"
+        },
+        {
+          "key": "offerHeadline",
+          "label": "Offer headline",
+          "source": "offerHeadline",
+          "type": "text"
+        },
+        {
+          "key": "offerSummary",
+          "label": "Offer summary",
+          "source": "offerSummary",
+          "type": "text"
+        },
+        {
+          "key": "benefitUpTo",
+          "label": "Member benefit up to (₹)",
+          "source": "benefitUpTo",
+          "type": "number"
+        },
+        {
+          "key": "validTill",
+          "label": "Offer valid till",
+          "source": "validTill",
+          "type": "date"
+        },
+        {
+          "key": "termsConfirmed",
+          "label": "Terms confirmed in writing",
+          "source": "termsConfirmed",
+          "type": "boolean"
+        },
+        {
+          "key": "active",
+          "label": "Active",
+          "source": "active",
+          "type": "boolean"
+        },
+        {
+          "key": "heroImage",
+          "label": "Hero image",
+          "source": "heroImage",
+          "type": "image"
+        }
+      ],
+      "items": [
+        {
+          "id": "maruti-suzuki",
+          "slug": "maruti-suzuki",
+          "title": "Maruti Suzuki",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "brand": "Maruti Suzuki",
+            "channel": "arena",
+            "dealerName": "Authorised Maruti Suzuki Arena dealer, Golaghat",
+            "dealerAddress": "Golaghat, Assam",
+            "offerHeadline": "New Maruti Suzuki, with an extra member-only discount",
+            "offerSummary": "Buy any new Maruti Suzuki through Ground Zero and get an exclusive Ground Zero member benefit on top of the showroom's own offers.",
+            "benefitUpTo": 15000,
+            "validTill": "2027-01-31",
+            "termsConfirmed": false,
+            "active": true
+          },
+          "body": "<p>The member benefit is in addition to the dealer's current consumer offers and is applied on the final invoice. Valid for Ground Zero members with a valid Member ID, on new cars booked through Ground Zero at our partner showroom. One benefit per car. Benefit amounts vary by model and variant and are confirmed in writing before booking. Ground Zero Cars is an independent referral partner and is not owned by Maruti Suzuki India Limited.</p>"
+        }
+      ],
+      "route": "/new-cars",
+      "bodyField": "terms"
+    },
+    {
+      "key": "newCars",
+      "folder": "new-cars",
+      "label": "New car models",
+      "source": "groundzero:newCars",
+      "fields": [
+        {
+          "key": "partner",
+          "label": "Partner",
+          "source": "partner",
+          "type": "reference",
+          "collection": "partners",
+          "required": true
+        },
+        {
+          "key": "model",
+          "label": "Model",
+          "source": "model",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "channel",
+          "label": "Showroom",
+          "source": "channel",
+          "type": "option",
+          "options": [
+            "arena",
+            "nexa"
+          ],
+          "required": true
+        },
+        {
+          "key": "bodyType",
+          "label": "Body type",
+          "source": "bodyType",
+          "type": "option",
+          "options": [
+            "hatchback",
+            "sedan",
+            "suv",
+            "muv",
+            "compact-suv",
+            "van"
+          ],
+          "required": true
+        },
+        {
+          "key": "priceFrom",
+          "label": "Ex-showroom from (₹)",
+          "source": "priceFrom",
+          "type": "number",
+          "required": true
+        },
+        {
+          "key": "priceTo",
+          "label": "Ex-showroom to (₹)",
+          "source": "priceTo",
+          "type": "number"
+        },
+        {
+          "key": "fuels",
+          "label": "Fuel options",
+          "source": "fuels",
+          "type": "text"
+        },
+        {
+          "key": "transmissions",
+          "label": "Transmissions",
+          "source": "transmissions",
+          "type": "text"
+        },
+        {
+          "key": "seats",
+          "label": "Seats",
+          "source": "seats",
+          "type": "text"
+        },
+        {
+          "key": "memberBenefit",
+          "label": "Member benefit (₹)",
+          "source": "memberBenefit",
+          "type": "number"
+        },
+        {
+          "key": "tagline",
+          "label": "One-line pitch",
+          "source": "tagline",
+          "type": "text"
+        },
+        {
+          "key": "image",
+          "label": "Image",
+          "source": "image",
+          "type": "image"
+        },
+        {
+          "key": "popular",
+          "label": "Popular",
+          "source": "popular",
+          "type": "boolean"
+        },
+        {
+          "key": "order",
+          "label": "Order",
+          "source": "order",
+          "type": "number"
+        }
+      ],
+      "items": [
+        {
+          "id": "alto-k10",
+          "slug": "alto-k10",
+          "title": "Alto K10",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "partner": "maruti-suzuki",
+            "model": "Alto K10",
+            "channel": "arena",
+            "bodyType": "hatchback",
+            "priceFrom": 370000,
+            "priceTo": 545000,
+            "fuels": "Petrol, CNG",
+            "transmissions": "Manual, AMT",
+            "seats": "4–5",
+            "memberBenefit": 5000,
+            "tagline": "India's easiest first car.",
+            "order": 1,
+            "popular": false
+          }
+        },
+        {
+          "id": "s-presso",
+          "slug": "s-presso",
+          "title": "S-Presso",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "partner": "maruti-suzuki",
+            "model": "S-Presso",
+            "channel": "arena",
+            "bodyType": "hatchback",
+            "priceFrom": 350000,
+            "priceTo": 525000,
+            "fuels": "Petrol, CNG",
+            "transmissions": "Manual, AMT",
+            "seats": "4–5",
+            "memberBenefit": 5000,
+            "tagline": "High seating, small footprint.",
+            "order": 2,
+            "popular": false
+          }
+        },
+        {
+          "id": "celerio",
+          "slug": "celerio",
+          "title": "Celerio",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "partner": "maruti-suzuki",
+            "model": "Celerio",
+            "channel": "arena",
+            "bodyType": "hatchback",
+            "priceFrom": 470000,
+            "priceTo": 673000,
+            "fuels": "Petrol, CNG",
+            "transmissions": "Manual, AMT",
+            "seats": "5",
+            "memberBenefit": 5000,
+            "tagline": "Best-in-class mileage for the daily run.",
+            "order": 3,
+            "popular": false
+          }
+        },
+        {
+          "id": "wagon-r",
+          "slug": "wagon-r",
+          "title": "Wagon R",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "partner": "maruti-suzuki",
+            "model": "Wagon R",
+            "channel": "arena",
+            "bodyType": "hatchback",
+            "priceFrom": 499000,
+            "priceTo": 695000,
+            "fuels": "Petrol, CNG",
+            "transmissions": "Manual, AMT",
+            "seats": "5",
+            "memberBenefit": 7500,
+            "tagline": "Tall-boy space for the whole family.",
+            "order": 4,
+            "popular": true
+          }
+        },
+        {
+          "id": "swift",
+          "slug": "swift",
+          "title": "Swift",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "partner": "maruti-suzuki",
+            "model": "Swift",
+            "channel": "arena",
+            "bodyType": "hatchback",
+            "priceFrom": 579000,
+            "priceTo": 880000,
+            "fuels": "Petrol, CNG",
+            "transmissions": "Manual, AMT",
+            "seats": "5",
+            "memberBenefit": 10000,
+            "tagline": "The new Z-series Swift. Sporty and frugal.",
+            "order": 5,
+            "popular": true
+          }
+        },
+        {
+          "id": "dzire",
+          "slug": "dzire",
+          "title": "Dzire",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "partner": "maruti-suzuki",
+            "model": "Dzire",
+            "channel": "arena",
+            "bodyType": "sedan",
+            "priceFrom": 626000,
+            "priceTo": 931000,
+            "fuels": "Petrol, CNG",
+            "transmissions": "Manual, AMT",
+            "seats": "5",
+            "memberBenefit": 10000,
+            "tagline": "5-star safety rated compact sedan.",
+            "order": 6,
+            "popular": true
+          }
+        },
+        {
+          "id": "brezza",
+          "slug": "brezza",
+          "title": "Brezza",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "partner": "maruti-suzuki",
+            "model": "Brezza",
+            "channel": "arena",
+            "bodyType": "compact-suv",
+            "priceFrom": 826000,
+            "priceTo": 1301000,
+            "fuels": "Petrol, CNG",
+            "transmissions": "Manual, Automatic",
+            "seats": "5",
+            "memberBenefit": 15000,
+            "tagline": "The compact SUV Assam loves.",
+            "order": 7,
+            "popular": true
+          }
+        },
+        {
+          "id": "ertiga",
+          "slug": "ertiga",
+          "title": "Ertiga",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "partner": "maruti-suzuki",
+            "model": "Ertiga",
+            "channel": "arena",
+            "bodyType": "muv",
+            "priceFrom": 880000,
+            "priceTo": 1294000,
+            "fuels": "Petrol, CNG",
+            "transmissions": "Manual, Automatic",
+            "seats": "7",
+            "memberBenefit": 15000,
+            "tagline": "Seven seats, family-car comfort.",
+            "order": 8,
+            "popular": true
+          }
+        },
+        {
+          "id": "eeco",
+          "slug": "eeco",
+          "title": "Eeco",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "partner": "maruti-suzuki",
+            "model": "Eeco",
+            "channel": "arena",
+            "bodyType": "van",
+            "priceFrom": 521000,
+            "priceTo": 669000,
+            "fuels": "Petrol, CNG",
+            "transmissions": "Manual",
+            "seats": "5–7",
+            "memberBenefit": 5000,
+            "tagline": "Work van and family mover in one.",
+            "order": 9,
+            "popular": false
+          }
+        },
+        {
+          "id": "baleno",
+          "slug": "baleno",
+          "title": "Baleno",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "partner": "maruti-suzuki",
+            "model": "Baleno",
+            "channel": "nexa",
+            "bodyType": "hatchback",
+            "priceFrom": 599000,
+            "priceTo": 910000,
+            "fuels": "Petrol, CNG",
+            "transmissions": "Manual, AMT",
+            "seats": "5",
+            "memberBenefit": 10000,
+            "tagline": "Premium hatchback with a head-up display.",
+            "order": 10,
+            "popular": false
+          }
+        },
+        {
+          "id": "fronx",
+          "slug": "fronx",
+          "title": "Fronx",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "partner": "maruti-suzuki",
+            "model": "Fronx",
+            "channel": "nexa",
+            "bodyType": "compact-suv",
+            "priceFrom": 685000,
+            "priceTo": 1198000,
+            "fuels": "Petrol, CNG",
+            "transmissions": "Manual, AMT, Automatic",
+            "seats": "5",
+            "memberBenefit": 12500,
+            "tagline": "Coupé-style SUV with a turbo option.",
+            "order": 11,
+            "popular": false
+          }
+        },
+        {
+          "id": "grand-vitara",
+          "slug": "grand-vitara",
+          "title": "Grand Vitara",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "partner": "maruti-suzuki",
+            "model": "Grand Vitara",
+            "channel": "nexa",
+            "bodyType": "suv",
+            "priceFrom": 1077000,
+            "priceTo": 1972000,
+            "fuels": "Petrol, Strong hybrid, CNG",
+            "transmissions": "Manual, Automatic",
+            "seats": "5",
+            "memberBenefit": 15000,
+            "tagline": "Strong-hybrid SUV, up to 27.97 km/l.",
+            "order": 12,
+            "popular": false
+          }
+        }
+      ]
+    },
+    {
+      "key": "testimonials",
+      "folder": "testimonials",
+      "label": "Testimonials",
+      "source": "groundzero:testimonials",
+      "fields": [
+        {
+          "key": "name",
+          "label": "Customer name",
+          "source": "name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "city",
+          "label": "Town",
+          "source": "city",
+          "type": "text"
+        },
+        {
+          "key": "car",
+          "label": "Car bought",
+          "source": "car",
+          "type": "reference",
+          "collection": "cars"
+        },
+        {
+          "key": "carLabel",
+          "label": "Car (text, if not in stock list)",
+          "source": "carLabel",
+          "type": "text"
+        },
+        {
+          "key": "quote",
+          "label": "Quote",
+          "source": "quote",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "rating",
+          "label": "Rating (1–5)",
+          "source": "rating",
+          "type": "number"
+        },
+        {
+          "key": "photo",
+          "label": "Photo",
+          "source": "photo",
+          "type": "image"
+        },
+        {
+          "key": "featured",
+          "label": "Featured",
+          "source": "featured",
+          "type": "boolean"
+        },
+        {
+          "key": "demo",
+          "label": "Demo (placeholder)",
+          "source": "demo",
+          "type": "boolean"
+        }
+      ],
+      "items": [
+        {
+          "id": "creta-golaghat",
+          "slug": "creta-golaghat",
+          "title": "Creta owner, Golaghat",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "name": "Creta owner",
+            "city": "Golaghat",
+            "car": "2021-hyundai-creta-ex-petrol-gz0090",
+            "carLabel": "2021 Hyundai Creta EX",
+            "quote": "He showed us every scratch before we asked. Papers were ready, the RC transfer was done for us, and the car drives like new.",
+            "rating": 5,
+            "photo": {
+              "url": "http://127.0.0.1:8787/creta-handover-to-customer-golaghat.jpg",
+              "alt": "Customer in a gamosa standing with the founder beside the white Creta"
+            },
+            "featured": true,
+            "demo": true
+          }
+        },
+        {
+          "id": "brezza-jorhat",
+          "slug": "brezza-jorhat",
+          "title": "Brezza owner, Jorhat",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "name": "Pranjal D.",
+            "city": "Jorhat",
+            "car": "2018-maruti-suzuki-vitara-brezza-zdi-gz0086",
+            "carLabel": "2018 Maruti Vitara Brezza ZDi",
+            "quote": "I compared prices on three websites. Ground Zero's was fair and there was no pressure. The EMI was sorted in two days.",
+            "rating": 5,
+            "featured": true,
+            "demo": true
+          }
+        },
+        {
+          "id": "i20-dergaon",
+          "slug": "i20-dergaon",
+          "title": "i20 owner, Dergaon",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "name": "Ankita S.",
+            "city": "Dergaon",
+            "car": "2017-hyundai-elite-i20-asta-gz0081",
+            "carLabel": "2017 Hyundai Elite i20 Asta",
+            "quote": "My first car. They brought it home for a test drive and explained every document in Assamese. Very trustworthy.",
+            "rating": 5,
+            "featured": true,
+            "demo": true
+          }
+        }
+      ]
+    },
+    {
+      "key": "faqs",
+      "folder": "faqs",
+      "label": "FAQs",
+      "source": "groundzero:faqs",
+      "fields": [
+        {
+          "key": "category",
+          "label": "Category",
+          "source": "category",
+          "type": "option",
+          "options": [
+            "buying",
+            "paperwork",
+            "finance",
+            "selling",
+            "membership"
+          ],
+          "required": true
+        },
+        {
+          "key": "order",
+          "label": "Order",
+          "source": "order",
+          "type": "number"
+        }
+      ],
+      "items": [
+        {
+          "id": "is-the-price-negotiable",
+          "slug": "is-the-price-negotiable",
+          "title": "Are your prices fixed?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "buying",
+            "order": 1
+          },
+          "body": "<p>We price every car at a fair market value after checking CarDekho, CarWale and OLX for the same model, year and kilometres — so the price you see is already our best price. Talk to us on WhatsApp if something doesn't feel right.</p>"
+        },
+        {
+          "id": "can-i-test-drive",
+          "slug": "can-i-test-drive",
+          "title": "Can I take a test drive at home?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "buying",
+            "order": 2
+          },
+          "body": "<p>Yes. Within Golaghat, Dergaon, Bokakhat and Numaligarh we can bring the car to your home or office. Book a slot on WhatsApp or call us.</p>"
+        },
+        {
+          "id": "what-is-checked",
+          "slug": "what-is-checked",
+          "title": "What does “Ground Zero Checked” mean?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "buying",
+            "order": 3
+          },
+          "body": "<p>Every car goes through our inspection of the engine and gearbox, body and paint, electricals and AC, tyres and brakes, and interior. We publish the scores and the honest flaws on each car's page, and we check every car for flood damage.</p>"
+        },
+        {
+          "id": "flood-damage",
+          "slug": "flood-damage",
+          "title": "How do you know a car is not flood-affected?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "buying",
+            "order": 4
+          },
+          "body": "<p>We check for water lines, silt and rust under the carpets and seat rails, corrosion on wiring and connectors, and the service history. A flood-affected car is never listed.</p>"
+        },
+        {
+          "id": "how-to-book",
+          "slug": "how-to-book",
+          "title": "How do I reserve a car?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "buying",
+            "order": 5
+          },
+          "body": "<p>Pay a refundable token of ₹5,000 by UPI and we hold the car for you for 3 days. If the car or paperwork is not as described, the token is refunded in full.</p>"
+        },
+        {
+          "id": "rc-transfer",
+          "slug": "rc-transfer",
+          "title": "Who handles the RC transfer?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "paperwork",
+            "order": 1
+          },
+          "body": "<p>We do. We prepare Form 29 and Form 30, collect the NOC where needed and file the transfer at the RTO. You receive the new RC at home, usually within 30–45 days.</p>"
+        },
+        {
+          "id": "documents-needed",
+          "slug": "documents-needed",
+          "title": "Which documents do I need to buy a car?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "paperwork",
+            "order": 2
+          },
+          "body": "<p>Aadhaar, PAN and two passport-size photos. For a loan, the bank will also ask for income proof (salary slips or ITR) and 6 months of bank statements.</p>"
+        },
+        {
+          "id": "other-state-car",
+          "slug": "other-state-car",
+          "title": "Can I buy a car registered outside Assam?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "paperwork",
+            "order": 3
+          },
+          "body": "<p>Yes. Such cars carry a NOC (Form 28) from the original RTO and need re-registration in Assam. We tell you the cost up front and handle the process.</p>"
+        },
+        {
+          "id": "car-loan",
+          "slug": "car-loan",
+          "title": "Can I buy on EMI?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "finance",
+            "order": 1
+          },
+          "body": "<p>Yes — more than half of our buyers do. We work with banks and NBFCs for used-car loans of up to 5 years. The EMI on each car page is indicative; the final rate depends on the lender.</p>"
+        },
+        {
+          "id": "down-payment",
+          "slug": "down-payment",
+          "title": "What down payment do I need?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "finance",
+            "order": 2
+          },
+          "body": "<p>Usually 10–20% of the car's price, depending on the lender and your profile.</p>"
+        },
+        {
+          "id": "sell-my-car",
+          "slug": "sell-my-car",
+          "title": "Do you buy cars?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "selling",
+            "order": 1
+          },
+          "body": "<p>Yes. Send the details and a few photos on WhatsApp or through the Sell your car form, and we'll call you with an offer, usually the same day.</p>"
+        },
+        {
+          "id": "how-is-price-decided",
+          "slug": "how-is-price-decided",
+          "title": "How do you decide the price you offer for my car?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "selling",
+            "order": 2
+          },
+          "body": "<p>We look at the model, year, kilometres, ownership, service history and condition, and compare live prices for the same car on CarDekho, CarWale and OLX. You get one clear, fair offer — no hidden deductions later.</p>"
+        },
+        {
+          "id": "when-do-i-get-paid",
+          "slug": "when-do-i-get-paid",
+          "title": "When do I get paid?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "selling",
+            "order": 3
+          },
+          "body": "<p>On the day we take the car, by bank transfer (NEFT/IMPS/UPI). If your car has a loan, we pay the bank directly to close it, collect the NOC and pay you the balance.</p>"
+        },
+        {
+          "id": "documents-to-sell",
+          "slug": "documents-to-sell",
+          "title": "Which documents do I need to sell?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "selling",
+            "order": 4
+          },
+          "body": "<p>The RC, insurance, PUC, your Aadhaar and PAN, both keys and the service book if you have it. If the car had a loan, the bank NOC and Form 35. We fill Form 29 and Form 30 for you.</p>"
+        },
+        {
+          "id": "what-is-membership",
+          "slug": "what-is-membership",
+          "title": "What is a Ground Zero membership?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "membership",
+            "order": 1
+          },
+          "body": "<p>It's free. You get a Member ID by WhatsApp, which unlocks our exclusive extra discount on new cars at our partner showrooms, plus early access to new stock.</p>"
+        },
+        {
+          "id": "how-to-use-member-id",
+          "slug": "how-to-use-member-id",
+          "title": "How do I use my Member ID at the showroom?",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "category": "membership",
+            "order": 2
+          },
+          "body": "<p>Book your new car through us. We register your Member ID with our partner showroom, and the member benefit is applied on your final invoice.</p>"
+        }
+      ],
+      "bodyField": "answer"
+    },
+    {
+      "key": "sections",
+      "folder": "sections",
+      "label": "Page sections",
+      "source": "groundzero:sections",
+      "fields": [
+        {
+          "key": "page",
+          "label": "Page",
+          "source": "page",
+          "type": "option",
+          "options": [
+            "home",
+            "new-cars",
+            "about",
+            "sell",
+            "finance",
+            "membership",
+            "contact"
+          ],
+          "required": true
+        },
+        {
+          "key": "component",
+          "label": "Component",
+          "source": "component",
+          "type": "option",
+          "options": [
+            "hero",
+            "budget-browser",
+            "body-type-browser",
+            "featured-cars",
+            "trust-strip",
+            "why-us",
+            "partner-offer",
+            "how-it-works",
+            "sold-strip",
+            "testimonials",
+            "founder",
+            "sell-cta",
+            "faq",
+            "stats",
+            "cta-banner"
+          ],
+          "required": true
+        },
+        {
+          "key": "variant",
+          "label": "Variant",
+          "source": "variant",
+          "type": "option",
+          "options": [
+            "default",
+            "split",
+            "centered",
+            "compact",
+            "dark",
+            "brand",
+            "cards",
+            "steps"
+          ],
+          "required": false
+        },
+        {
+          "key": "theme",
+          "label": "Colour theme",
+          "source": "theme",
+          "type": "option",
+          "options": [
+            "inherit",
+            "light",
+            "dark",
+            "brand"
+          ],
+          "required": false
+        },
+        {
+          "key": "order",
+          "label": "Order on the page",
+          "source": "order",
+          "type": "number",
+          "required": true
+        },
+        {
+          "key": "enabled",
+          "label": "Show this section",
+          "source": "enabled",
+          "type": "boolean"
+        },
+        {
+          "key": "anchor",
+          "label": "Anchor id",
+          "source": "anchor",
+          "type": "text"
+        },
+        {
+          "key": "eyebrow",
+          "label": "Eyebrow",
+          "source": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "heading",
+          "label": "Heading",
+          "source": "heading",
+          "type": "text"
+        },
+        {
+          "key": "subheading",
+          "label": "Subheading",
+          "source": "subheading",
+          "type": "text"
+        },
+        {
+          "key": "image",
+          "label": "Image",
+          "source": "image",
+          "type": "image"
+        },
+        {
+          "key": "buttonLabel",
+          "label": "Button label",
+          "source": "buttonLabel",
+          "type": "text"
+        },
+        {
+          "key": "buttonHref",
+          "label": "Button link",
+          "source": "buttonHref",
+          "type": "link"
+        },
+        {
+          "key": "button2Label",
+          "label": "Second button label",
+          "source": "button2Label",
+          "type": "text"
+        },
+        {
+          "key": "button2Href",
+          "label": "Second button link",
+          "source": "button2Href",
+          "type": "link"
+        },
+        {
+          "key": "limit",
+          "label": "How many items to show",
+          "source": "limit",
+          "type": "number"
+        },
+        {
+          "key": "filter",
+          "label": "Which items (e.g. a FAQ category)",
+          "source": "filter",
+          "type": "text"
+        }
+      ],
+      "items": [
+        {
+          "id": "home-hero",
+          "slug": "home-hero",
+          "title": "Home — hero",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "split",
+            "page": "home",
+            "component": "hero",
+            "order": 10,
+            "eyebrow": "Golaghat's trusted pre-owned cars",
+            "heading": "The car you wish, the car you get.",
+            "subheading": "Every car checked, flood-free and honestly priced — with RC transfer handled and easy EMI. Buy from people you know, 10 minutes away.",
+            "buttonLabel": "Browse cars",
+            "buttonHref": "/cars",
+            "button2Label": "Sell your car",
+            "button2Href": "/sell-your-car",
+            "image": {
+              "url": "http://127.0.0.1:8787/hector-plus-black-front-three-quarter.jpg",
+              "alt": "Black MG Hector Plus on a forest road"
+            }
+          }
+        },
+        {
+          "id": "home-trust",
+          "slug": "home-trust",
+          "title": "Home — trust strip",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "compact",
+            "page": "home",
+            "component": "trust-strip",
+            "order": 15
+          }
+        },
+        {
+          "id": "home-budget",
+          "slug": "home-budget",
+          "title": "Home — browse by budget",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "default",
+            "page": "home",
+            "component": "budget-browser",
+            "order": 20,
+            "eyebrow": "Shop by budget",
+            "heading": "What's your budget?",
+            "subheading": "Pick a price or a monthly EMI — we'll show what fits."
+          }
+        },
+        {
+          "id": "home-featured",
+          "slug": "home-featured",
+          "title": "Home — fresh arrivals",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "cards",
+            "page": "home",
+            "component": "featured-cars",
+            "order": 30,
+            "eyebrow": "In stock now",
+            "heading": "Fresh arrivals",
+            "subheading": "Checked, photographed honestly and ready to drive home.",
+            "buttonLabel": "See all cars",
+            "buttonHref": "/cars",
+            "limit": 6
+          }
+        },
+        {
+          "id": "home-body",
+          "slug": "home-body",
+          "title": "Home — browse by type",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "default",
+            "page": "home",
+            "component": "body-type-browser",
+            "order": 40,
+            "eyebrow": "Shop by type",
+            "heading": "Browse by type",
+            "subheading": "From city hatchbacks to 7-seaters for the whole family."
+          }
+        },
+        {
+          "id": "home-why",
+          "slug": "home-why",
+          "title": "Home — why Ground Zero",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "cards",
+            "page": "home",
+            "component": "why-us",
+            "order": 50,
+            "eyebrow": "Why Ground Zero",
+            "heading": "Big-platform checks. Small-town care.",
+            "subheading": "We only sell cars we'd give to our own family — and we show you everything."
+          }
+        },
+        {
+          "id": "home-partner",
+          "slug": "home-partner",
+          "title": "Home — Maruti Suzuki offer",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "brand",
+            "variant": "brand",
+            "page": "home",
+            "component": "partner-offer",
+            "order": 60,
+            "eyebrow": "New cars · Partner offer",
+            "heading": "Buying a new Maruti Suzuki? Pay less as a Ground Zero member.",
+            "subheading": "An exclusive extra discount at our partner Arena showroom in Golaghat — on top of the showroom's own offers.",
+            "buttonLabel": "See member prices",
+            "buttonHref": "/new-cars/maruti-suzuki",
+            "button2Label": "Get my free Member ID",
+            "button2Href": "/membership",
+            "filter": "maruti-suzuki"
+          }
+        },
+        {
+          "id": "home-how",
+          "slug": "home-how",
+          "title": "Home — how it works",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "steps",
+            "page": "home",
+            "component": "how-it-works",
+            "order": 70,
+            "eyebrow": "How it works",
+            "heading": "From WhatsApp to your driveway in four steps"
+          }
+        },
+        {
+          "id": "home-sold",
+          "slug": "home-sold",
+          "title": "Home — recently delivered",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "default",
+            "page": "home",
+            "component": "sold-strip",
+            "order": 80,
+            "eyebrow": "Recently delivered",
+            "heading": "Happy keys, happy families",
+            "buttonLabel": "See all deliveries",
+            "buttonHref": "/sold",
+            "limit": 8
+          }
+        },
+        {
+          "id": "home-testimonials",
+          "slug": "home-testimonials",
+          "title": "Home — testimonials",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "default",
+            "page": "home",
+            "component": "testimonials",
+            "order": 90,
+            "eyebrow": "Reviews",
+            "heading": "What our buyers say",
+            "limit": 3
+          }
+        },
+        {
+          "id": "home-founder",
+          "slug": "home-founder",
+          "title": "Home — founder",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "split",
+            "page": "home",
+            "component": "founder",
+            "order": 100,
+            "eyebrow": "Meet the founder",
+            "heading": "“I sell every car as if my own family is buying it.”",
+            "subheading": "Ground Zero started with friends and family asking me to find them a good car. Today every car still goes through my own hands — I inspect it, photograph the flaws, and stay on WhatsApp long after you drive home.",
+            "buttonLabel": "Our story",
+            "buttonHref": "/about",
+            "image": {
+              "url": "http://127.0.0.1:8787/founder-in-front-of-white-creta.jpg",
+              "alt": "The founder standing in front of a white Hyundai Creta"
+            }
+          }
+        },
+        {
+          "id": "home-sell",
+          "slug": "home-sell",
+          "title": "Home — sell your car",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "dark",
+            "variant": "dark",
+            "page": "home",
+            "component": "sell-cta",
+            "order": 110,
+            "eyebrow": "Selling?",
+            "heading": "Get a fair offer for your car — usually the same day.",
+            "subheading": "Send a few photos on WhatsApp. We pay instantly and handle the RC transfer.",
+            "buttonLabel": "Get my offer",
+            "buttonHref": "/sell-your-car"
+          }
+        },
+        {
+          "id": "home-faq",
+          "slug": "home-faq",
+          "title": "Home — FAQ",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "split",
+            "page": "home",
+            "component": "faq",
+            "order": 120,
+            "eyebrow": "Questions",
+            "heading": "Buying a used car, answered",
+            "filter": "buying,paperwork,finance",
+            "limit": 6,
+            "buttonLabel": "Ask us on WhatsApp",
+            "buttonHref": "/contact"
+          }
+        },
+        {
+          "id": "new-how",
+          "slug": "new-how",
+          "title": "New cars — how membership works",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "steps",
+            "page": "new-cars",
+            "component": "how-it-works",
+            "order": 20,
+            "eyebrow": "How it works",
+            "heading": "Your member discount in four steps"
+          }
+        },
+        {
+          "id": "new-faq",
+          "slug": "new-faq",
+          "title": "New cars — FAQ",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "enabled": true,
+            "theme": "inherit",
+            "variant": "split",
+            "page": "new-cars",
+            "component": "faq",
+            "order": 40,
+            "eyebrow": "Questions",
+            "heading": "About the member offer",
+            "filter": "membership"
+          }
+        }
+      ]
+    },
+    {
+      "key": "sectionItems",
+      "folder": "section-items",
+      "label": "Section items",
+      "source": "groundzero:sectionItems",
+      "fields": [
+        {
+          "key": "section",
+          "label": "Section",
+          "source": "section",
+          "type": "reference",
+          "collection": "sections",
+          "required": true
+        },
+        {
+          "key": "order",
+          "label": "Order",
+          "source": "order",
+          "type": "number"
+        },
+        {
+          "key": "icon",
+          "label": "Icon (Phosphor name)",
+          "source": "icon",
+          "type": "text"
+        },
+        {
+          "key": "text",
+          "label": "Text",
+          "source": "text",
+          "type": "text"
+        },
+        {
+          "key": "value",
+          "label": "Value (for stats)",
+          "source": "value",
+          "type": "text"
+        },
+        {
+          "key": "image",
+          "label": "Image",
+          "source": "image",
+          "type": "image"
+        },
+        {
+          "key": "href",
+          "label": "Link",
+          "source": "href",
+          "type": "link"
+        }
+      ],
+      "items": [
+        {
+          "id": "why-checked",
+          "slug": "why-checked",
+          "title": "Ground Zero Checked",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "home-why",
+            "order": 1,
+            "title": "Ground Zero Checked",
+            "text": "Engine, body, electricals, tyres and interior — scored and published for every car, flaws included.",
+            "icon": "seal-check",
+            "value": ""
+          }
+        },
+        {
+          "id": "why-flood",
+          "slug": "why-flood",
+          "title": "Flood-free promise",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "home-why",
+            "order": 2,
+            "title": "Flood-free promise",
+            "text": "Assam floods every year. We check every car for water damage and never list a flood-affected one.",
+            "icon": "drop-slash",
+            "value": ""
+          }
+        },
+        {
+          "id": "why-rc",
+          "slug": "why-rc",
+          "title": "Paperwork handled",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "home-why",
+            "order": 3,
+            "title": "Paperwork handled",
+            "text": "Form 29/30, NOC, insurance transfer and RC — we do it all. You get the new RC at home.",
+            "icon": "files",
+            "value": ""
+          }
+        },
+        {
+          "id": "why-emi",
+          "slug": "why-emi",
+          "title": "Easy EMI",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "home-why",
+            "order": 4,
+            "title": "Easy EMI",
+            "text": "Loans up to 5 years with partner banks. See the monthly EMI on every car before you call.",
+            "icon": "currency-inr",
+            "value": ""
+          }
+        },
+        {
+          "id": "trust-checked",
+          "slug": "trust-checked",
+          "title": "Checked cars",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "home-trust",
+            "order": 1,
+            "title": "Checked cars",
+            "text": "Scored inspection on every car",
+            "icon": "seal-check",
+            "value": ""
+          }
+        },
+        {
+          "id": "trust-flood",
+          "slug": "trust-flood",
+          "title": "Flood-free",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "home-trust",
+            "order": 2,
+            "title": "Flood-free",
+            "text": "Checked for water damage",
+            "icon": "drop-slash",
+            "value": ""
+          }
+        },
+        {
+          "id": "trust-rc",
+          "slug": "trust-rc",
+          "title": "RC transfer done for you",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "home-trust",
+            "order": 3,
+            "title": "RC transfer done for you",
+            "text": "",
+            "icon": "files",
+            "value": ""
+          }
+        },
+        {
+          "id": "trust-drive",
+          "slug": "trust-drive",
+          "title": "Home test drive",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "home-trust",
+            "order": 4,
+            "title": "Home test drive",
+            "text": "Golaghat & nearby",
+            "icon": "steering-wheel",
+            "value": ""
+          }
+        },
+        {
+          "id": "how-1",
+          "slug": "how-1",
+          "title": "Pick a car",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "home-how",
+            "order": 1,
+            "title": "Pick a car",
+            "text": "Browse photos, inspection scores and the EMI. Shortlist or share with family.",
+            "icon": "magnifying-glass",
+            "value": ""
+          }
+        },
+        {
+          "id": "how-2",
+          "slug": "how-2",
+          "title": "WhatsApp or call",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "home-how",
+            "order": 2,
+            "title": "WhatsApp or call",
+            "text": "Ask anything. We reply in minutes, in Assamese, Hindi or English.",
+            "icon": "whatsapp-logo",
+            "value": ""
+          }
+        },
+        {
+          "id": "how-3",
+          "slug": "how-3",
+          "title": "Test drive & reserve",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "home-how",
+            "order": 3,
+            "title": "Test drive & reserve",
+            "text": "Drive it at home. Hold it with a refundable ₹5,000 token.",
+            "icon": "key",
+            "value": ""
+          }
+        },
+        {
+          "id": "how-4",
+          "slug": "how-4",
+          "title": "Drive home",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "home-how",
+            "order": 4,
+            "title": "Drive home",
+            "text": "Pay, sign and take the keys. We file the RC transfer for you.",
+            "icon": "car-simple",
+            "value": ""
+          }
+        },
+        {
+          "id": "new-1",
+          "slug": "new-1",
+          "title": "Join free",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "new-how",
+            "order": 1,
+            "title": "Join free",
+            "text": "Get your Ground Zero Member ID on WhatsApp in a minute.",
+            "icon": "identification-card",
+            "value": ""
+          }
+        },
+        {
+          "id": "new-2",
+          "slug": "new-2",
+          "title": "Choose your car",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "new-how",
+            "order": 2,
+            "title": "Choose your car",
+            "text": "Pick the model and variant. We confirm your member benefit in writing.",
+            "icon": "car-simple",
+            "value": ""
+          }
+        },
+        {
+          "id": "new-3",
+          "slug": "new-3",
+          "title": "Book through us",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "new-how",
+            "order": 3,
+            "title": "Book through us",
+            "text": "We book it at our partner showroom with your Member ID.",
+            "icon": "handshake",
+            "value": ""
+          }
+        },
+        {
+          "id": "new-4",
+          "slug": "new-4",
+          "title": "Save on the invoice",
+          "draft": false,
+          "published": "2026-12-05T00:00:00.000Z",
+          "updated": "2026-12-05T00:00:00.000Z",
+          "data": {
+            "section": "new-how",
+            "order": 4,
+            "title": "Save on the invoice",
+            "text": "The member benefit comes off your final invoice. Drive home.",
+            "icon": "receipt",
+            "value": ""
+          }
+        }
+      ]
+    }
+  ]
+}

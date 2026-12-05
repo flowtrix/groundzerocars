@@ -1,0 +1,145 @@
+---
+/**
+ * Questions about the member offer beside a short "still unsure?" panel with
+ * WhatsApp and call, then the offer's terms in their own accordion. Answers
+ * and terms are CMS HTML.
+ */
+import Accordion from "@/components/interactive/Accordion.astro";
+import AccordionItem from "@/components/interactive/AccordionItem.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import SectionIntro from "@/components/content/SectionIntro.astro";
+import { getSettings, whatsappHref, telHref, displayPhone } from "@/utils/content.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The small line above the heading. */
+  eyebrow?: string;
+  /** The heading. */
+  heading?: string;
+  /** Questions and their HTML answers. */
+  faqs: { question: string; answer: string }[];
+  /** The terms and conditions as HTML, shown as the last item. */
+  terms?: string;
+  /** Extra plain-text terms listed under the CMS ones. */
+  termsNotes?: string[];
+  /** The WhatsApp message the "Ask us" button opens with. */
+  message?: string;
+}
+
+const {
+  render = true,
+  eyebrow = "Questions",
+  heading = "About the member offer",
+  faqs,
+  terms,
+  termsNotes = [],
+  message = "Hi Ground Zero Cars, I have a question about the member offer.",
+} = Astro.props;
+const settings = await getSettings();
+---
+
+{
+  render && (faqs.length > 0 || terms) && (
+    <div class="member-faq_wrap">
+      <div class="member-faq_intro">
+        <SectionIntro eyebrow={eyebrow} heading={heading} />
+        <div class="member-faq_help">
+          <p class="member-faq_help-title">Still unsure?</p>
+          <p class="member-faq_help-text">Ask us anything about the offer. {settings.responseTime}.</p>
+          <div class="member-faq_help-actions">
+            <Button element="link" href={whatsappHref(settings.whatsapp, message)} emphasis="whatsapp" target="_blank" rel="noopener">
+              <Icon name="whatsapp-logo" weight="fill" /> WhatsApp
+            </Button>
+            <Button element="link" href={telHref(settings.phone)} emphasis="secondary">
+              <Icon name="phone" weight="bold" /> {displayPhone(settings.phone)}
+            </Button>
+          </div>
+        </div>
+      </div>
+      <div class="member-faq_list">
+        <Accordion>
+          {faqs.map((f) => (
+            <AccordionItem heading={f.question}>
+              <Fragment set:html={f.answer} />
+            </AccordionItem>
+          ))}
+          {terms && (
+            <AccordionItem heading="Terms & conditions">
+              <Fragment set:html={terms} />
+              {termsNotes.length > 0 && (
+                <ul class="member-faq_terms">
+                  {termsNotes.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ul>
+              )}
+            </AccordionItem>
+          )}
+        </Accordion>
+      </div>
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .member-faq_wrap {
+      display: grid;
+      gap: var(--space-6);
+
+      @media (width >= 62rem) {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: start;
+        gap: var(--site-gutter);
+      }
+    }
+
+    .member-faq_intro {
+      display: grid;
+      gap: var(--space-5);
+
+      @media (width >= 62rem) {
+        position: sticky;
+        top: calc(var(--nav-height) + var(--space-4));
+        padding-inline-end: var(--space-8);
+      }
+    }
+
+    .member-faq_help {
+      display: grid;
+      gap: var(--space-2);
+      padding: var(--space-4);
+      border-radius: var(--radius-main);
+      background-color: var(--background-3);
+
+      & p {
+        margin: 0;
+      }
+    }
+
+    .member-faq_help-title {
+      font-weight: var(--primary-semibold);
+    }
+
+    .member-faq_help-text {
+      font-size: var(--text-small);
+      color: var(--text-2);
+    }
+
+    .member-faq_help-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-1);
+    }
+
+    .member-faq_terms {
+      display: grid;
+      gap: var(--space-2);
+      font-size: var(--text-small);
+      color: var(--text-2);
+    }
+  }
+</style>

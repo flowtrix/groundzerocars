@@ -1,0 +1,243 @@
+---
+/**
+ * The three ways to reach Ground Zero, as big tappable rows on a phone and
+ * three cards from 48rem: WhatsApp (with the reply-time promise), Call (with
+ * the hours) and the request form further down the page.
+ */
+import Icon from "@/components/media/Icon.astro";
+import { getSettings, whatsappHref, telHref, displayPhone } from "@/utils/content.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** Text the WhatsApp chat opens with. */
+  message?: string;
+  /** Where "Send a request" points, usually the form's anchor. */
+  formHref?: string;
+}
+
+const {
+  render = true,
+  message = "Hi Ground Zero Cars, I have a question.",
+  formHref = "#request",
+} = Astro.props;
+
+const s = await getSettings();
+const choices = [
+  {
+    kind: "whatsapp",
+    icon: "whatsapp-logo",
+    weight: "fill" as const,
+    title: "WhatsApp us",
+    text: s.responseTime ?? "Usually replies within minutes",
+    action: "Start a chat",
+    href: whatsappHref(s.whatsapp, message),
+    external: true,
+  },
+  {
+    kind: "call",
+    icon: "phone",
+    weight: "fill" as const,
+    title: `Call ${displayPhone(s.phone)}`,
+    text: s.hoursWeekdays ?? "",
+    action: "Call now",
+    href: telHref(s.phone),
+    external: false,
+  },
+  {
+    kind: "form",
+    icon: "chat-circle-text",
+    weight: "fill" as const,
+    title: "Send a request",
+    text: "Pick a car and a time. We call you back.",
+    action: "Fill the form",
+    href: formHref,
+    external: false,
+  },
+];
+---
+
+{
+  render && (
+    <ul class="contact-choices_wrap" aria-label="Ways to reach us">
+      {choices.map((c) => (
+        <li class:list={["contact-choices_item", c.kind]}>
+          <a
+            class="contact-choices_link"
+            href={c.href}
+            target={c.external ? "_blank" : undefined}
+            rel={c.external ? "noopener" : undefined}
+          >
+            <span class="contact-choices_icon">
+              <Icon name={c.icon} weight={c.weight} />
+            </span>
+            <span class="contact-choices_body">
+              <span class="contact-choices_title">{c.title}</span>
+              <span class="contact-choices_text">{c.text}</span>
+            </span>
+            <span class="contact-choices_action">
+              <span class="contact-choices_action-label">{c.action}</span>
+              <Icon name="arrow-right" weight="bold" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .contact-choices_wrap {
+      display: grid;
+      width: 100%;
+      gap: var(--space-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--site-gutter);
+      }
+    }
+
+    .contact-choices_item {
+      --_bg: var(--surface);
+      --_fg: var(--text);
+      --_soft: var(--text-2);
+      --_chip: var(--background-3);
+      --_chip-fg: var(--text);
+      --_line: var(--border);
+
+      &.whatsapp {
+        --_bg: var(--whatsapp-background);
+        --_fg: var(--whatsapp-text);
+        --_soft: var(--whatsapp-text);
+        --_chip: color-mix(in lab, var(--whatsapp-text) 16%, transparent);
+        --_chip-fg: var(--whatsapp-text);
+        --_line: transparent;
+      }
+    }
+
+    .contact-choices_link {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-3);
+      height: 100%;
+      min-height: 5.5rem;
+      padding: var(--space-3) var(--space-4);
+      border: var(--border-width) solid var(--_line);
+      border-radius: var(--card-radius);
+      background-color: var(--_bg);
+      color: var(--_fg);
+      text-decoration: none;
+      transition:
+        border-color var(--hover-duration) var(--hover-ease),
+        box-shadow var(--hover-duration) var(--hover-ease),
+        background-color var(--hover-duration) var(--hover-ease);
+
+      @media (width >= 48rem) {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+        min-height: 15rem;
+        padding: var(--space-5);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--border-strong);
+          box-shadow: 0 1.25rem 2.5rem -1.75rem var(--shadow-color);
+        }
+
+        .whatsapp > &:hover {
+          background-color: var(--whatsapp-background-hover);
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: var(--focus-offset);
+      }
+    }
+
+    .contact-choices_icon {
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-round);
+      background-color: var(--_chip);
+      color: var(--_chip-fg);
+      font-size: 1.5rem;
+
+      @media (width >= 48rem) {
+        width: 3.5rem;
+        height: 3.5rem;
+        font-size: 1.75rem;
+      }
+    }
+
+    .contact-choices_body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .contact-choices_title {
+      font-family: var(--secondary-family);
+      font-size: var(--h5);
+      font-weight: var(--secondary-bold);
+      line-height: 1.2;
+      letter-spacing: var(--letter-spacing-tight);
+      font-variant-numeric: tabular-nums;
+
+      @media (width >= 48rem) {
+        font-size: var(--h4);
+      }
+    }
+
+    .contact-choices_text {
+      font-size: var(--text-small);
+      line-height: 1.45;
+      color: var(--_soft);
+    }
+
+    .contact-choices_action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+
+      @media (width >= 48rem) {
+        margin-top: auto;
+        padding-top: var(--space-2);
+      }
+    }
+
+    /* On a phone the arrow says it all; the words return with the room. */
+    .contact-choices_action-label {
+      display: none;
+
+      @media (width >= 48rem) {
+        display: inline;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .contact-choices_action .icon {
+        transition: translate var(--hover-duration) var(--hover-ease);
+      }
+
+      @media (hover: hover) {
+        .contact-choices_link:hover .contact-choices_action .icon {
+          translate: 0.2em 0;
+        }
+      }
+    }
+  }
+</style>

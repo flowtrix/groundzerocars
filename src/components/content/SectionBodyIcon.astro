@@ -1,0 +1,69 @@
+---
+/**
+ * A body type drawn as a side profile, in the line style of CarVisual's
+ * placeholders. Decorative: the label beside it names the type.
+ */
+import { bodyOutline } from "@/utils/sections.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The body type drawn. */
+  type: string;
+}
+
+const { render = true, type } = Astro.props;
+const o = bodyOutline(type);
+---
+
+{
+  render && (
+    <svg class="body-icon_wrap" viewBox="0 0 400 170" aria-hidden="true" focusable="false">
+      <ellipse cx={o.shadow.cx} cy={o.shadow.cy} rx={o.shadow.rx} ry="7" class="body-icon_shadow" />
+      <path d={o.body} class="body-icon_body" />
+      <path d={o.glass} class="body-icon_glass" />
+      {o.wheels.map((x) => (
+        <g>
+          <circle cx={x} cy={o.wheelY} r="25" class="body-icon_tyre" />
+          <circle cx={x} cy={o.wheelY} r="11" class="body-icon_rim" />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .body-icon_wrap {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .body-icon_shadow {
+      fill: color-mix(in lab, currentcolor 14%, transparent);
+    }
+
+    .body-icon_body {
+      fill: color-mix(in lab, currentcolor 8%, transparent);
+      stroke: currentcolor;
+      stroke-width: 5;
+      stroke-linejoin: round;
+    }
+
+    .body-icon_glass {
+      fill: color-mix(in lab, currentcolor 24%, transparent);
+    }
+
+    .body-icon_tyre {
+      fill: var(--text);
+    }
+
+    .body-icon_rim {
+      fill: var(--background-2);
+      stroke: currentcolor;
+      stroke-width: 4;
+    }
+  }
+</style>

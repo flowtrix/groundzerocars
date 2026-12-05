@@ -1,0 +1,28 @@
+---
+// Home: every enabled home section from the CMS, in order, through the
+// section registry.
+import Layout from "@/layouts/BaseLayout.astro";
+import SectionRenderer from "@/components/content/SectionRenderer.astro";
+import { getSettings } from "@/utils/content.ts";
+import { organization, website, localBusiness } from "@/utils/schema.ts";
+
+const s = await getSettings();
+const business = localBusiness({
+  name: s.businessName,
+  type: "AutoDealer",
+  address: {
+    streetAddress: s.addressLine ?? "",
+    addressLocality: s.city ?? "Golaghat",
+    addressRegion: s.state,
+    postalCode: s.pincode,
+    addressCountry: "IN",
+  },
+  telephone: `+91${s.phone.replace(/\D/g, "").slice(-10)}`,
+  email: s.email,
+  openingHours: ["Mo-Su 09:00-20:00"],
+});
+---
+
+<Layout title={s.seo?.title} description={s.seo?.description} schema={[organization(), website(), business]}>
+  <SectionRenderer page="home" />
+</Layout>

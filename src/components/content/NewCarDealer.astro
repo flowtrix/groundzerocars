@@ -1,0 +1,148 @@
+---
+/**
+ * The partner showroom in a small card: who they are, where, and how to
+ * reach Ground Zero about it, with the referral-partner disclaimer.
+ */
+import Icon from "@/components/media/Icon.astro";
+import { getSettings, whatsappHref, telHref, displayPhone } from "@/utils/content.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The showroom, such as `Authorised Maruti Suzuki Arena dealer, Golaghat`. */
+  dealer: string;
+  /** Where it is. */
+  address?: string;
+  /** The referral-partner disclaimer. */
+  legal?: string;
+  /** The WhatsApp message the link opens with. */
+  message?: string;
+}
+
+const { render = true, dealer, address, legal, message } = Astro.props;
+const settings = await getSettings();
+---
+
+{
+  render && (
+    <div class="dealer-card_wrap">
+      <span class="dealer-card_icon" aria-hidden="true">
+        <Icon name="storefront" weight="duotone" />
+      </span>
+      <div class="dealer-card_body">
+        <p class="dealer-card_label">Partner showroom</p>
+        <p class="dealer-card_name">{dealer}</p>
+        {address && (
+          <p class="dealer-card_address">
+            <Icon name="map-pin" weight="fill" /> {address}
+          </p>
+        )}
+        <p class="dealer-card_contact">
+          <a href={whatsappHref(settings.whatsapp, message)} target="_blank" rel="noopener">
+            <Icon name="whatsapp-logo" weight="fill" /> WhatsApp us
+          </a>
+          <a href={telHref(settings.phone)}>
+            <Icon name="phone" weight="bold" /> {displayPhone(settings.phone)}
+          </a>
+        </p>
+        {legal && <p class="dealer-card_legal">{legal}</p>}
+      </div>
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .dealer-card_wrap {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-3);
+      padding: var(--space-4);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-main);
+      background-color: var(--surface);
+    }
+
+    .dealer-card_icon {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: var(--radius-small);
+      background-color: var(--accent-soft-background);
+      color: var(--accent-soft-text);
+      font-size: 1.4rem;
+    }
+
+    .dealer-card_body {
+      display: grid;
+      gap: var(--space-1);
+
+      & p {
+        margin: 0;
+      }
+    }
+
+    .dealer-card_label {
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--positive-text);
+    }
+
+    .dealer-card_name {
+      font-family: var(--secondary-family);
+      font-size: var(--h6);
+      font-weight: var(--secondary-bold);
+      line-height: 1.25;
+    }
+
+    .dealer-card_address {
+      display: flex;
+      align-items: center;
+      gap: 0.35em;
+      font-size: var(--text-small);
+      color: var(--text-2);
+    }
+
+    .dealer-card_contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1) var(--space-4);
+      padding-top: var(--space-1);
+
+      & a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35em;
+        min-height: 2.75rem;
+        font-size: var(--text-small);
+        font-weight: var(--primary-semibold);
+        color: var(--link-text);
+        text-decoration: none;
+
+        @media (hover: hover) {
+          &:hover {
+            color: var(--link-text-hover);
+          }
+        }
+      }
+    }
+
+    .dealer-card_legal {
+      padding-top: var(--space-2);
+      border-top: var(--border-width) solid var(--border);
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+    }
+
+    /* Flex and grid text: the text-trim boxes would join them as items. */
+    .dealer-card_address::before,
+    .dealer-card_address::after,
+    .dealer-card_contact::before,
+    .dealer-card_contact::after {
+      content: none;
+    }
+  }
+</style>

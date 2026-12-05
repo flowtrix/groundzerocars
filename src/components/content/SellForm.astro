@@ -1,0 +1,205 @@
+---
+/**
+ * "Sell your car" in two steps: the car (make, model, year, km, fuel,
+ * owners, registration, an optional asking price), then the seller (name,
+ * +91 mobile, town). Photos follow on WhatsApp, where the form lands.
+ */
+import LeadForm from "@/components/content/LeadForm.astro";
+import LeadFormPhone from "@/components/content/LeadFormPhone.astro";
+import LeadFormChips from "@/components/content/LeadFormChips.astro";
+import Fieldset from "@/components/form/Fieldset.astro";
+import Input from "@/components/form/Input.astro";
+import Select from "@/components/form/Select.astro";
+import Icon from "@/components/media/Icon.astro";
+import { getSettings } from "@/utils/content.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The card's id, for links that jump to the form. */
+  id?: string;
+  /** Title of the card. */
+  heading?: string;
+  /** One line under the title. */
+  text?: string;
+}
+
+const {
+  render = true,
+  id = "sell-form",
+  heading = "Get your offer",
+  text = "Two quick steps. No obligation to sell.",
+} = Astro.props;
+
+const settings = await getSettings();
+const makes = [
+  "Maruti Suzuki",
+  "Hyundai",
+  "Tata",
+  "Mahindra",
+  "Honda",
+  "Toyota",
+  "Kia",
+  "MG",
+  "Renault",
+  "Nissan",
+  "Ford",
+  "Volkswagen",
+  "Skoda",
+  "Other",
+];
+const km = [
+  "Under 20,000 km",
+  "20,000 – 40,000 km",
+  "40,000 – 60,000 km",
+  "60,000 – 80,000 km",
+  "80,000 km – 1 lakh km",
+  "Over 1 lakh km",
+];
+const towns = ["Golaghat", "Jorhat", "Dergaon", "Bokakhat", "Numaligarh", "Sarupathar", "Kamarbandha", "Barpathar"];
+const thisYear = new Date().getFullYear();
+---
+
+<LeadForm
+  render={render}
+  id={id}
+  name="sell"
+  heading={heading}
+  text={text}
+  intro="I want to sell my car."
+  steps={["Your car", "Your details"]}
+  submitLabel="Get my offer"
+  nextSteps={[
+    "Tap send in WhatsApp. Your car's details are already typed in.",
+    "In the same chat, send 4–6 photos: front, back, both sides, the dashboard with the km reading, and any dents.",
+    `We call you with a fair offer, usually the same day (${settings.hoursWeekdays?.toLowerCase() ?? "9 AM – 8 PM"}).`,
+  ]}
+>
+  <Fieldset legend="Tell us about your car" legendStyle="hidden" data-lead-step="1">
+    <Fieldset legend="Make and model" legendStyle="hidden" variant="columns">
+      <Select
+        label="Make"
+        name="make"
+        placeholder="Choose a make"
+        options={makes}
+        required
+        error="Pick the make, or Other."
+      />
+      <Input
+        label="Model and variant"
+        name="model"
+        placeholder="e.g. Swift VXi"
+        autocomplete="off"
+        required
+        error="Tell us the model, e.g. Swift VXi."
+        data-lead-label="Model"
+      />
+    </Fieldset>
+    <Fieldset legend="Year and kilometres" legendStyle="hidden" variant="columns">
+      <Select
+        variant="year"
+        label="Year of manufacture"
+        name="year"
+        from={thisYear - 20}
+        to={thisYear}
+        placeholder="Choose year"
+        required
+        error="Pick the year it was made."
+        data-lead-label="Year"
+      />
+      <Select
+        label="Kilometres driven"
+        name="km"
+        placeholder="Choose a range"
+        options={km}
+        required
+        error="Pick the closest range."
+        data-lead-label="Km driven"
+      />
+    </Fieldset>
+    <LeadFormChips
+      legend="Fuel"
+      name="fuel"
+      required
+      error="Pick the fuel type."
+      options={[
+        { value: "petrol", label: "Petrol" },
+        { value: "diesel", label: "Diesel" },
+        { value: "cng", label: "CNG" },
+        { value: "electric", label: "Electric" },
+      ]}
+    />
+    <LeadFormChips
+      legend="Owners so far"
+      name="owners"
+      value="1"
+      options={[
+        { value: "1", label: "1st owner" },
+        { value: "2", label: "2nd owner" },
+        { value: "3", label: "3rd or more" },
+      ]}
+    />
+    <LeadFormChips
+      legend="Registered in"
+      name="registration"
+      value="assam"
+      options={[
+        { value: "assam", label: "Assam (AS)" },
+        { value: "other", label: "Another state" },
+      ]}
+    />
+    <div class="lead-form_item">
+      <Input
+        label="Expected price (optional)"
+        name="price"
+        inputmode="numeric"
+        autocomplete="off"
+        placeholder="e.g. 4,50,000"
+        aria-describedby="sell-price-hint"
+        data-lead-rupees
+        data-lead-label="Expected price"
+      />
+      <p class="lead-form_hint" id="sell-price-hint">Not sure? Leave it blank and we'll suggest a fair price.</p>
+    </div>
+  </Fieldset>
+
+  <Fieldset legend="Where can we reach you?" legendStyle="hidden" data-lead-step="2">
+    <Input
+      label="Your name"
+      name="name"
+      autocomplete="name"
+      autocapitalize="words"
+      placeholder="e.g. Ankita Saikia"
+      minlength={2}
+      required
+      error="Please tell us your name."
+      data-lead-label="Name"
+    />
+    <LeadFormPhone hint="We'll send the offer on WhatsApp, or call this number." />
+    <div class="lead-form_item">
+      <Input
+        label="Your town"
+        name="town"
+        autocomplete="address-level2"
+        autocapitalize="words"
+        placeholder="e.g. Golaghat"
+        list="sell-towns"
+        required
+        error="Tell us your town, so we know where to inspect."
+        aria-describedby="sell-town-hint"
+        data-lead-label="Town"
+      />
+      <p class="lead-form_hint" id="sell-town-hint">We inspect at your home in and around {settings.city}.</p>
+      <datalist id="sell-towns">
+        {towns.map((t) => <option value={t} />)}
+      </datalist>
+    </div>
+    <p class="lead-form_tip">
+      <Icon name="camera" weight="fill" />
+      <span>
+        <strong>Photos come next.</strong> After you send, share 4–6 photos of the car on WhatsApp. No need to
+        upload anything here.
+      </span>
+    </p>
+  </Fieldset>
+</LeadForm>

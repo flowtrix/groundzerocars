@@ -1,0 +1,105 @@
+---
+/**
+ * The founder's line in his own words, signed: a pull quote with a green
+ * rule, and his face, name and role under it.
+ */
+import Img from "@/components/media/Img.astro";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The quote, without quotation marks or with them. */
+  quote?: string;
+  /** Who said it. */
+  name: string;
+  /** Their role, such as "Founder, Ground Zero Cars". */
+  role?: string;
+  /** Their photo; the face is cropped in from a wider picture. */
+  photo?: { src: ImageMetadata; alt?: string };
+}
+
+const { render = true, quote, name, role, photo } = Astro.props;
+const words = quote?.replace(/^[“"]|[”"]$/g, "");
+---
+
+{
+  render && (
+    <figure class="about-note_wrap">
+      {words && <blockquote class="about-note_quote">“{words}”</blockquote>}
+      <figcaption class="about-note_who">
+        {photo && (
+          <span class="about-note_face">
+            <Img src={photo.src} variant="constrained" width={320} sizes="3.5rem" class="about-note_img" />
+          </span>
+        )}
+        <span class="about-note_meta">
+          <span class="about-note_name">{name}</span>
+          {role && <span class="about-note_role">{role}</span>}
+        </span>
+      </figcaption>
+    </figure>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .about-note_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      margin: var(--space-3) 0 0;
+      padding-left: var(--space-4);
+      border-left: 0.25rem solid var(--accent-background);
+    }
+
+    .about-note_quote {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h4);
+      font-weight: var(--secondary-bold);
+      line-height: 1.25;
+      letter-spacing: var(--letter-spacing-tight);
+      text-wrap: balance;
+    }
+
+    .about-note_who {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .about-note_face {
+      flex: none;
+      overflow: hidden;
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: var(--radius-round);
+      background-color: var(--background-3);
+    }
+
+    /* The founder stands left of centre in a wide frame: zoom in on him. */
+    .about-note_img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(2.4);
+      transform-origin: 34% 52%;
+    }
+
+    .about-note_meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      line-height: 1.3;
+    }
+
+    .about-note_name {
+      font-weight: var(--primary-semibold);
+    }
+
+    .about-note_role {
+      font-size: var(--text-small);
+      color: var(--text-2);
+    }
+  }
+</style>

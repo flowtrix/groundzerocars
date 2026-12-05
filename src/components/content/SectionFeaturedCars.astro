@@ -1,0 +1,65 @@
+---
+/**
+ * Fresh arrivals: the featured cars, then the newest, as CarCards — a
+ * swiping row on phones, a grid from 48rem — with "See all" beside the
+ * heading (and under the row on phones). Variant: `cards`.
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import CarCard from "@/components/content/CarCard.astro";
+import SectionIntro from "@/components/content/SectionIntro.astro";
+import SectionRail from "@/components/content/SectionRail.astro";
+import { getFeaturedCars, type Car, type Section as SectionEntry } from "@/utils/content.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry; `limit` caps the cars shown. */
+  section: SectionEntry;
+  /** How the cars are laid out. */
+  variant?: string;
+  /** Colour theme of the section. */
+  theme?: ComponentProps<typeof Section>["theme"];
+};
+
+const { render = true, section, theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const d = section.data;
+const cars = await getFeaturedCars(d.limit ?? 6);
+const hasAction = Boolean(d.buttonLabel && d.buttonHref);
+---
+
+<Section render={render && cars.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6" id={d.anchor} animate>
+  <SectionIntro
+    eyebrow={d.eyebrow}
+    heading={d.heading}
+    subheading={d.subheading}
+    buttonLabel={d.buttonLabel}
+    buttonHref={d.buttonHref}
+    variant="split"
+    mobileAction={false}
+  />
+  <SectionRail items={cars} label={d.heading} medium={2} large={3}>
+    {(car: Car) => <CarCard car={car} sizes="(min-width: 62rem) 30vw, (min-width: 48rem) 45vw, 80vw" />}
+  </SectionRail>
+  {
+    hasAction && (
+      <div class="featured-cars_more">
+        <Button element="link" href={d.buttonHref} emphasis="secondary" block>
+          {d.buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
+        </Button>
+      </div>
+    )
+  }
+</Section>
+
+<style is:global>
+  @layer components {
+    .featured-cars_more {
+      width: 100%;
+
+      @media (width >= 48rem) {
+        display: none;
+      }
+    }
+  }
+</style>

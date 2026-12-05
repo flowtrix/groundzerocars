@@ -1,0 +1,298 @@
+{
+  "background": {
+    "$type": "color",
+    "$value": "{color.neutral.950}"
+  },
+  "background-2": {
+    "$type": "color",
+    "$value": "{color.neutral.900}"
+  },
+  "background-3": {
+    "$type": "color",
+    "$value": "{color.neutral.800}"
+  },
+  "background-skeleton": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9685,
+        0.9725,
+        0.9569
+      ],
+      "alpha": 0.1,
+      "hex": "#f7f8f4"
+    },
+    "$description": "color-mix(in lab, currentcolor 10%, transparent)"
+  },
+  "surface": {
+    "$type": "color",
+    "$value": "{color.neutral.900}"
+  },
+  "surface-2": {
+    "$type": "color",
+    "$value": "{color.neutral.800}"
+  },
+  "text": {
+    "$type": "color",
+    "$value": "{color.neutral.50}"
+  },
+  "text-2": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9685,
+        0.9725,
+        0.9569
+      ],
+      "alpha": 0.72,
+      "hex": "#f7f8f4"
+    },
+    "$description": "color-mix(in lab, currentcolor 72%, transparent)"
+  },
+  "border": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9685,
+        0.9725,
+        0.9569
+      ],
+      "alpha": 0.14,
+      "hex": "#f7f8f4"
+    },
+    "$description": "color-mix(in lab, var(--text) 14%, transparent)"
+  },
+  "border-strong": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9685,
+        0.9725,
+        0.9569
+      ],
+      "alpha": 0.28,
+      "hex": "#f7f8f4"
+    },
+    "$description": "color-mix(in lab, var(--text) 28%, transparent)"
+  },
+  "heading-accent": {
+    "$type": "color",
+    "$value": "{color.brand.300}"
+  },
+  "selection-background": {
+    "$type": "color",
+    "$value": "{text}"
+  },
+  "selection-text": {
+    "$type": "color",
+    "$value": "{background}"
+  },
+  "tag-background": {
+    "$type": "color",
+    "$value": "{text}"
+  },
+  "tag-text": {
+    "$type": "color",
+    "$value": "{background}"
+  },
+  "button-background": {
+    "$type": "color",
+    "$value": "{color.brand.300}"
+  },
+  "button-border": {
+    "$type": "color",
+    "$value": "{button-background}"
+  },
+  "button-text": {
+    "$type": "color",
+    "$value": "{color.black}"
+  },
+  "button-background-hover": {
+    "$type": "color",
+    "$value": "{color.white}"
+  },
+  "button-border-hover": {
+    "$type": "color",
+    "$value": "{button-background-hover}"
+  },
+  "button-text-hover": {
+    "$type": "color",
+    "$value": "{color.black}"
+  },
+  "button-2-background": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0,
+      "hex": "#000000"
+    },
+    "$description": "transparent"
+  },
+  "button-2-border": {
+    "$type": "color",
+    "$value": "{border-strong}"
+  },
+  "button-2-text": {
+    "$type": "color",
+    "$value": "{text}"
+  },
+  "button-2-background-hover": {
+    "$type": "color",
+    "$value": "{text}"
+  },
+  "button-2-border-hover": {
+    "$type": "color",
+    "$value": "{button-2-background-hover}"
+  },
+  "button-2-text-hover": {
+    "$type": "color",
+    "$value": "{background}"
+  },
+  "link-text": {
+    "$type": "color",
+    "$value": "{text}"
+  },
+  "link-border": {
+    "$type": "color",
+    "$value": "{border-strong}"
+  },
+  "link-text-hover": {
+    "$type": "color",
+    "$value": "{color.brand.300}"
+  },
+  "link-border-hover": {
+    "$type": "color",
+    "$value": "{color.brand.300}"
+  },
+  "accent-background": {
+    "$type": "color",
+    "$value": "{color.brand.300}"
+  },
+  "accent-text": {
+    "$type": "color",
+    "$value": "{color.black}"
+  },
+  "accent-soft-background": {
+    "$type": "color",
+    "$value": "{color.brand.950}"
+  },
+  "accent-soft-text": {
+    "$type": "color",
+    "$value": "{color.brand.200}"
+  },
+  "positive-text": {
+    "$type": "color",
+    "$value": "{color.brand.300}"
+  },
+  "whatsapp-background": {
+    "$type": "color",
+    "$value": "{color.whatsapp.600}"
+  },
+  "whatsapp-text": {
+    "$type": "color",
+    "$value": "{color.white}"
+  },
+  "whatsapp-background-hover": {
+    "$type": "color",
+    "$value": "{color.whatsapp.700}"
+  },
+  "notice-background": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1824,
+        0.1574,
+        0.1077
+      ],
+      "alpha": 1,
+      "hex": "#2f281b"
+    },
+    "$description": "color-mix(in lab, var(--amber-300) 16%, var(--neutral-950))"
+  },
+  "notice-text": {
+    "$type": "color",
+    "$value": "{color.amber.300}"
+  },
+  "danger-background": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.2087,
+        0.0996,
+        0.0656
+      ],
+      "alpha": 1,
+      "hex": "#351911"
+    },
+    "$description": "color-mix(in lab, var(--red-700) 25%, var(--neutral-950))"
+  },
+  "danger-text": {
+    "$type": "color",
+    "$value": "{color.red.100}"
+  },
+  "info-background": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.1029,
+        0.1313,
+        0.2048
+      ],
+      "alpha": 1,
+      "hex": "#1a2134"
+    },
+    "$description": "color-mix(in lab, var(--blue-700) 25%, var(--neutral-950))"
+  },
+  "info-text": {
+    "$type": "color",
+    "$value": "{color.blue.100}"
+  },
+  "sold-background": {
+    "$type": "color",
+    "$value": "{color.neutral.600}"
+  },
+  "sold-text": {
+    "$type": "color",
+    "$value": "{color.white}"
+  },
+  "overlay-background": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0667,
+        0.0706,
+        0.0627
+      ],
+      "alpha": 0.65,
+      "hex": "#111210"
+    },
+    "$description": "color-mix(in lab, var(--black) 65%, transparent)"
+  },
+  "shadow-color": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0667,
+        0.0706,
+        0.0627
+      ],
+      "alpha": 0.6,
+      "hex": "#111210"
+    },
+    "$description": "color-mix(in lab, var(--black) 60%, transparent)"
+  }
+}

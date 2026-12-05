@@ -1,0 +1,143 @@
+---
+/**
+ * The partner's model grid with its filters: body type and showroom as two
+ * rows of compact chips that scroll sideways on a phone instead of wrapping
+ * into a wall, then the cards. Filtering is the library's Filter; this block
+ * only lays out its chips (see the note in the stylesheet).
+ */
+import Grid from "@/components/wrapper/Grid.astro";
+import Filter from "@/components/interactive/Filter.astro";
+import FilterField from "@/components/interactive/FilterField.astro";
+import FilterItem from "@/components/interactive/FilterItem.astro";
+import NewCarModelCard from "@/components/content/NewCarModelCard.astro";
+import type { NewCar } from "@/utils/content.ts";
+import { bodyTypesOf } from "@/utils/new-cars.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The models shown. */
+  cars: NewCar[];
+  /** The carmaker, written before each model in messages. */
+  brand: string;
+  /** The page's own address, quoted in WhatsApp messages. */
+  pageUrl?: string;
+}
+
+const { render = true, cars, brand, pageUrl } = Astro.props;
+const channels = new Set(cars.map((c) => c.data.channel));
+---
+
+{
+  render && cars.length > 0 && (
+    <div class="new-car-models_wrap">
+      <Filter countText="Showing {results} of {total} models" clearText="Show all">
+        <FilterField
+          slot="controls"
+          variant="radio"
+          field="body"
+          label="Body type"
+          choice="chip"
+          allLabel="All"
+          options={bodyTypesOf(cars)}
+        />
+        <FilterField
+          slot="controls"
+          variant="radio"
+          field="showroom"
+          label="Showroom"
+          choice="chip"
+          allLabel="Arena & Nexa"
+          options={[
+            { value: "arena", label: "Arena" },
+            { value: "nexa", label: "Nexa" },
+          ]}
+          render={channels.size > 1}
+        />
+        <Grid small={2} large={3}>
+          {cars.map((car) => (
+            <FilterItem fields={{ body: car.data.bodyType, showroom: car.data.channel }}>
+              <NewCarModelCard car={car} brand={brand} pageUrl={pageUrl} />
+            </FilterItem>
+          ))}
+        </Grid>
+        <p slot="empty">No model matches both. Try another body type or showroom.</p>
+      </Filter>
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    /*
+      Filter's chip fields wrap onto several lines and carry a radio mark.
+      Here they are one compact row each, scrolling sideways on phones.
+      TODO(lead): fold this into Filter/Choice as a `chip-row` look and drop
+      these overrides.
+    */
+    .new-car-models_wrap {
+      & .filter_form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-3);
+
+        @media (width >= 62rem) {
+          flex-direction: row;
+          align-items: end;
+          gap: var(--space-6);
+        }
+      }
+
+      & .filter_form > .filter-field {
+        flex: none;
+      }
+
+      & .form-fieldset.inline .form-fieldset_fields {
+        flex-wrap: nowrap;
+        gap: var(--space-2);
+        margin-inline: calc(var(--site-margin) * -1);
+        padding: 0.35rem var(--site-margin);
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        @media (width >= 62rem) {
+          flex-wrap: wrap;
+          margin-inline: 0;
+          padding-inline: 0;
+          overflow: visible;
+        }
+      }
+
+      /* Relative, so the hidden radio stays inside the scrolling row
+         instead of widening the page. */
+      & .form-choice.chip {
+        position: relative;
+        flex: none;
+        min-block-size: 2.75rem;
+        padding: 0.5em 1.05em;
+        border-color: var(--border);
+        background-color: var(--surface);
+        font-weight: var(--primary-medium);
+        white-space: nowrap;
+
+        & .form-choice_mark {
+          display: none;
+        }
+
+        &:has(:checked) {
+          border-color: var(--text);
+          background-color: var(--text);
+          color: var(--background);
+        }
+      }
+
+      & .form-choice_text {
+        font-size: var(--text-small);
+      }
+
+      & .filter_bar {
+        min-height: 2rem;
+      }
+    }
+  }
+</style>

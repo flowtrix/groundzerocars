@@ -1,0 +1,104 @@
+---
+/**
+ * One card of detail on a car's page (inspection, documents, specs…): a
+ * heading with an optional line under it and a note at its right, then the
+ * content. Its `id` is the anchor other parts of the page link to.
+ */
+import { slotContent } from "@/utils/slots.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The anchor, such as `inspection`. */
+  id: string;
+  /** The card's heading. */
+  heading: string;
+  /** A short line under the heading. */
+  intro?: string;
+  /** A small note at the heading's right, such as a source. */
+  note?: string;
+  /** HTML tag of the heading. */
+  headingTag?: "h2" | "h3";
+}
+
+const { render = true, id, heading, intro, note, headingTag: H = "h2" } = Astro.props;
+const body = render ? await slotContent(Astro.slots) : "";
+---
+
+{
+  render && body && (
+    <section class="car-block_wrap" id={id} aria-labelledby={`${id}-heading`}>
+      <header class="car-block_head">
+        <div class="car-block_titles">
+          <H class="car-block_title" id={`${id}-heading`}>
+            {heading}
+          </H>
+          {intro && <p class="car-block_intro">{intro}</p>}
+        </div>
+        {note && <p class="car-block_note">{note}</p>}
+      </header>
+      <div class="car-block_body">
+        <Fragment set:html={body} />
+      </div>
+    </section>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .car-block_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      padding: var(--space-5) var(--space-4);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--card-radius);
+      background-color: var(--surface);
+      scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+
+      @media (width >= 48rem) {
+        padding: var(--space-6);
+      }
+    }
+
+    .car-block_head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-2) var(--space-4);
+    }
+
+    .car-block_titles {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .car-block_title {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h4);
+      font-weight: var(--secondary-bold);
+      line-height: 1.15;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .car-block_intro {
+      margin: 0;
+      font-size: var(--text-small);
+      color: var(--text-2);
+      max-width: 60ch;
+    }
+
+    .car-block_note {
+      margin: 0;
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+    }
+
+    .car-block_body {
+      min-width: 0;
+    }
+  }
+</style>

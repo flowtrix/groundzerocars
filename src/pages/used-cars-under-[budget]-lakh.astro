@@ -1,0 +1,97 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import CarListing from "@/components/content/CarListing.astro";
+import { getSettings, getStock } from "@/utils/content.ts";
+import { emi } from "@/utils/inr.ts";
+
+export function getStaticPaths() {
+  return ["2", "3", "5", "8"].map((budget) => ({ params: { budget } }));
+}
+
+const { budget } = Astro.params;
+const lakh = Number(budget);
+const max = lakh * 100000;
+const settings = await getSettings();
+const city = settings.city ?? "Golaghat";
+const stock = await getStock();
+const under = (l: string) => stock.filter((c) => c.data.price <= Number(l) * 100000).length;
+const inBudget = under(budget!);
+const carsText = (n: number) => (n ? `${n} car${n === 1 ? "" : "s"}` : "new stock soon");
+const monthly = emi({
+  price: max,
+  rate: settings.emiRate,
+  months: settings.emiTenureMonths,
+  downPaymentPct: settings.emiDownPaymentPct,
+});
+const emiText = `₹${new Intl.NumberFormat("en-IN").format(monthly)}`;
+
+// Each budget page says something of its own, for buyers and for search.
+const copy: Record<string, { intro: string; about: string }> = {
+  "2": {
+    intro: `A first car, a runabout for college or a second car for the family — honest, checked cars under ₹2 Lakh in ${city}.`,
+    about: `Under ₹2 Lakh you are usually looking at small petrol hatchbacks that are 8–12 years old. They are cheap to run and spares are everywhere. Every car we sell is inspected and scored, declared flood-free, and comes with the RC transfer handled — so a low price never means a risky buy.`,
+  },
+  "3": {
+    intro: `Reliable hatchbacks and small sedans under ₹3 Lakh in ${city} — checked, flood-free, with the RC transfer done for you.`,
+    about: `₹3 Lakh buys a well-kept petrol hatchback or an older compact sedan — ideal as a first family car. Look for a good inspection score and a clean service record over low kilometres alone. With a loan, a car at this price works out to about ${emiText} a month.`,
+  },
+  "5": {
+    intro: `The sweet spot for most families: checked hatchbacks and sedans under ₹5 Lakh in ${city}, each with its EMI shown up front.`,
+    about: `Most used-car buyers in India shop under ₹5 Lakh, and it is where the choice is widest: newer hatchbacks, premium hatchbacks and comfortable sedans. A car at the top of this budget is about ${emiText} a month on EMI. Assam-registered cars need no NOC, which keeps the paperwork quick.`,
+  },
+  "8": {
+    intro: `Compact SUVs, 7-seaters and nearly-new hatchbacks under ₹8 Lakh in ${city} — checked, scored and ready for Assam roads.`,
+    about: `Up to ₹8 Lakh opens up compact SUVs with more ground clearance, 7-seater MPVs for big families, and automatic hatchbacks for town driving. At the top of this budget the EMI is about ${emiText} a month. Ask us on WhatsApp for a home test drive in ${settings.homeTestDriveArea ?? city}.`,
+  },
+};
+const page = copy[budget!];
+const others = ["2", "3", "5", "8"].filter((b) => b !== budget);
+---
+
+<Layout
+  title={`Used cars under ₹${lakh} Lakh in ${city}`}
+  description={
+    inBudget
+      ? `${inBudget} checked used car${inBudget === 1 ? "" : "s"} under ₹${lakh} Lakh in ${city}, Assam. Prices in Lakh with the EMI on every car, flood-free and RC transfer done for you.`
+      : `Used cars under ₹${lakh} Lakh in ${city}, Assam: new stock every week, each one checked and flood-free, with the EMI shown and RC transfer done for you.`
+  }
+  actionBar={inBudget === 0}
+>
+  <Section paddingTop="xsmall" paddingBottom="large">
+    <CarListing
+      heading={`Used cars under ₹${lakh} Lakh`}
+      intro={page.intro}
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Used cars", href: "/cars" },
+        { label: `Under ₹${lakh} Lakh` },
+      ]}
+      preset={{ maxPrice: max }}
+    />
+  </Section>
+
+  {/* About this budget */}
+  <Section paddingTop="none" paddingBottom="large" gap="5">
+    <div>
+      <Heading tag="h2" variant="h4">
+        Buying a used car under ₹{lakh} Lakh in {city}
+      </Heading>
+      <Paragraph maxWidth={70}>{page.about}</Paragraph>
+    </div>
+    <ButtonWrapper marginTop="0">
+      {others.map((b) => (
+        <Button element="link" href={`/used-cars-under-${b}-lakh`} emphasis="secondary" size="small">
+          Under ₹{b} Lakh · {carsText(under(b))}
+        </Button>
+      ))}
+      <Button element="link" href="/cars" emphasis="secondary" size="small">
+        All used cars · {stock.length}
+      </Button>
+    </ButtonWrapper>
+  </Section>
+</Layout>

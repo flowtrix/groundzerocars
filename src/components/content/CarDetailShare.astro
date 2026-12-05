@@ -1,0 +1,62 @@
+---
+/**
+ * "Share with family": the phone's own share sheet where there is one, and
+ * otherwise (or without JavaScript) a WhatsApp message the visitor sends to
+ * whichever chat they pick. Indian families decide on a car together.
+ */
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import { whatsappShareHref } from "@/utils/car-detail.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The car's name, the share sheet's title. */
+  title: string;
+  /** The line shared before the link. */
+  text: string;
+  /** The car's page. */
+  url: string;
+  /** Label of the button. */
+  label?: string;
+}
+
+const { render = true, title, text, url, label = "Share with family" } = Astro.props;
+---
+
+{
+  render && (
+    <Button
+      element="link"
+      emphasis="secondary"
+      block
+      href={whatsappShareHref(`${text} ${url}`)}
+      target="_blank"
+      rel="noopener"
+      data-car-share
+      data-share-title={title}
+      data-share-text={text}
+      data-share-url={url}
+    >
+      <Icon name="share-network" weight="bold" /> {label}
+    </Button>
+  )
+}
+
+<script>
+  import { mount } from "@/utils/mount.ts";
+
+  mount<HTMLAnchorElement>("[data-car-share]", (link) => {
+    link.addEventListener("click", async (event) => {
+      if (!("share" in navigator)) return;
+      event.preventDefault();
+      const { shareTitle: title, shareText: text, shareUrl: url } = link.dataset;
+      try {
+        await navigator.share({ title, text, url });
+      } catch (error) {
+        // Closing the sheet is not a failure; anything else falls back to WhatsApp.
+        if ((error as DOMException)?.name !== "AbortError") window.open(link.href, "_blank", "noopener");
+      }
+    });
+  });
+</script>

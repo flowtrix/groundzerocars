@@ -1,0 +1,363 @@
+---
+/**
+ * One new model in the partner's grid: a drawing of its body type (no
+ * carmaker imagery), the showroom channel, name and tagline, the indicative
+ * ex-showroom range, fuel, gearbox and seats, the member benefit picked out,
+ * and two actions: open the member-price form with this model chosen, or ask
+ * on WhatsApp.
+ */
+import Icon from "@/components/media/Icon.astro";
+import Button from "@/components/Button.astro";
+import CarVisual from "@/components/content/CarVisual.astro";
+import { getSettings, whatsappHref, type NewCar } from "@/utils/content.ts";
+import { formatINR, BODY_LABEL } from "@/utils/inr.ts";
+import { priceRange } from "@/utils/new-cars.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The model shown. */
+  car: NewCar;
+  /** The carmaker, written before the model in messages. */
+  brand: string;
+  /** Where "Get member price" goes: the form's anchor. */
+  formHref?: string;
+  /** HTML tag for the model's name. */
+  headingTag?: "h2" | "h3" | "h4";
+  /** The page's own address, quoted in the WhatsApp message. */
+  pageUrl?: string;
+}
+
+const { render = true, car, brand, formHref = "#member-price", headingTag: H = "h3", pageUrl = "" } = Astro.props;
+
+const d = car.data;
+const settings = await getSettings();
+const range = priceRange(car);
+const benefit = d.memberBenefit ? formatINR(d.memberBenefit) : undefined;
+const showroom = d.channel === "nexa" ? "Nexa" : "Arena";
+const seats = d.seats ? `${d.seats} seats` : undefined;
+const chips = [d.fuels, d.transmissions, seats].filter(Boolean) as string[];
+const message = `Hi Ground Zero Cars, I'd like the member price on a new ${brand} ${d.model} (ex-showroom ${range}${
+  benefit ? `, member benefit ${benefit}` : ""
+}). ${pageUrl}`.trim();
+const headingId = `model-${car.id}`;
+---
+
+{
+  render && (
+    <article class:list={["new-car-card_wrap", d.channel]} aria-labelledby={headingId}>
+      <div class="new-car-card_media">
+        <CarVisual bodyType={d.bodyType} ratio="3-2" note={false} />
+        {d.popular && <span class="new-car-card_tag">Popular</span>}
+      </div>
+      <div class="new-car-card_info">
+        <p class="new-car-card_kicker">
+          <span>{BODY_LABEL[d.bodyType] ?? d.bodyType}</span>
+          <span class:list={["new-car-card_channel", d.channel]}>{showroom}</span>
+        </p>
+        <H id={headingId} class="new-car-card_title">
+          {d.model}
+        </H>
+        {d.tagline && <p class="new-car-card_tagline">{d.tagline}</p>}
+        <p class="new-car-card_price">
+          <span class="new-car-card_price-label">Ex-showroom</span>
+          <span class="new-car-card_price-range">{range}</span>
+        </p>
+      </div>
+      {chips.length > 0 && (
+        <ul class="new-car-card_specs" aria-label="Fuel, gearbox and seats">
+          {chips.map((c) => (
+            <li>{c}</li>
+          ))}
+        </ul>
+      )}
+      {benefit && (
+        <p class="new-car-card_benefit">
+          <Icon name="seal-percent" weight="fill" />
+          <span>
+            Member benefit <strong>{benefit}</strong>
+          </span>
+        </p>
+      )}
+      <div class="new-car-card_actions">
+        <Button element="link" href={formHref} block data-member-model={car.id} aria-label={`Get member price on the ${d.model}`}>
+          Get member price
+        </Button>
+        <a
+          class="new-car-card_whatsapp"
+          href={whatsappHref(settings.whatsapp, message)}
+          target="_blank"
+          rel="noopener"
+          aria-label={`Ask about the ${brand} ${d.model} on WhatsApp`}
+        >
+          <Icon name="whatsapp-logo" weight="fill" />
+        </a>
+      </div>
+    </article>
+  )
+}
+
+<style is:global>
+  @layer components {
+    /*
+      Phones: a compact row, the drawing beside the name and price, the rest
+      under them. From 30rem: a tall card with the drawing across the top.
+    */
+    .new-car-card_wrap {
+      --_pad: var(--space-3);
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-content: start;
+      gap: var(--space-3);
+      height: 100%;
+      padding: var(--_pad);
+      overflow: hidden;
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--card-radius);
+      background-color: var(--surface);
+      color: var(--text);
+      transition:
+        box-shadow var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease);
+
+      & > :not(.new-car-card_media, .new-car-card_info) {
+        grid-column: 1 / -1;
+      }
+
+      @media (width >= 30rem) {
+        --_pad: var(--space-4);
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto 1fr auto;
+        padding: 0 0 var(--_pad);
+
+        & > :not(.new-car-card_media) {
+          margin-inline: var(--_pad);
+        }
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--border-strong);
+          box-shadow: 0 1.25rem 2.5rem -1.5rem var(--shadow-color);
+        }
+      }
+
+      & .car-visual_svg {
+        width: 100%;
+
+        @media (width >= 30rem) {
+          width: min(80%, 20rem);
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .new-car-card_wrap .car-visual_svg {
+        transition: transform calc(var(--hover-duration) * 3) var(--reveal-ease);
+      }
+
+      @media (hover: hover) {
+        .new-car-card_wrap:hover .car-visual_svg {
+          transform: translateX(-0.4rem) scale(1.03);
+        }
+      }
+    }
+
+    .new-car-card_media {
+      position: relative;
+      align-self: start;
+      overflow: hidden;
+      border-radius: var(--radius-small);
+
+      @media (width >= 30rem) {
+        border-radius: 0;
+      }
+    }
+
+    .new-car-card_tag {
+      position: absolute;
+      top: var(--space-1);
+      left: var(--space-1);
+      padding: 0.25em 0.6em;
+      border-radius: var(--radius-round);
+      background-color: var(--background-2);
+      color: var(--text);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      line-height: 1.2;
+      box-shadow: 0 0.25rem 0.75rem -0.4rem var(--shadow-color);
+
+      @media (width >= 30rem) {
+        top: var(--space-3);
+        left: var(--space-3);
+      }
+    }
+
+    .new-car-card_info {
+      display: flex;
+      flex-direction: column;
+      align-self: center;
+      gap: var(--space-1);
+
+      & > p {
+        margin: 0;
+      }
+
+      @media (width >= 30rem) {
+        align-self: start;
+      }
+    }
+
+    .new-car-card_kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      color: var(--text-2);
+    }
+
+    .new-car-card_channel {
+      padding: 0.1em 0.5em;
+      border: var(--border-width) solid var(--border-strong);
+      border-radius: var(--radius-xsmall);
+      font-size: 0.85em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+
+      &.nexa {
+        border-color: var(--text);
+        background-color: var(--text);
+        color: var(--background);
+      }
+    }
+
+    .new-car-card_title {
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h4);
+      font-weight: var(--secondary-black);
+      line-height: 1.1;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    .new-car-card_tagline {
+      display: none;
+      font-size: var(--text-small);
+      color: var(--text-2);
+      line-height: 1.4;
+
+      @media (width >= 30rem) {
+        display: block;
+      }
+    }
+
+    .new-car-card_price {
+      display: grid;
+      gap: 0.1rem;
+      padding-top: var(--space-1);
+    }
+
+    .new-car-card_price-label {
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+    }
+
+    .new-car-card_price-range {
+      font-family: var(--secondary-family);
+      font-size: var(--text-main);
+      font-weight: var(--secondary-bold);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--letter-spacing-tight);
+      line-height: 1.2;
+
+      @media (width >= 30rem) {
+        font-size: var(--h6);
+      }
+    }
+
+    .new-car-card_specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & li {
+        margin: 0;
+        padding: 0.25em 0.6em;
+        border-radius: var(--radius-xsmall);
+        background-color: var(--background-3);
+        color: var(--text-2);
+        font-size: var(--text-xsmall);
+        font-weight: var(--primary-medium);
+        line-height: 1.3;
+      }
+    }
+
+    .new-car-card_benefit {
+      display: flex;
+      align-items: center;
+      align-self: end;
+      gap: 0.5em;
+      margin: 0;
+      padding: 0.6em 0.9em;
+      border-radius: var(--radius-small);
+      background-color: var(--accent-soft-background);
+      color: var(--accent-soft-text);
+      font-size: var(--text-small);
+      font-weight: var(--primary-medium);
+      line-height: 1.2;
+
+      & .icon {
+        flex: none;
+        font-size: 1.3em;
+        color: var(--positive-text);
+      }
+
+      & strong {
+        color: var(--text);
+        font-family: var(--secondary-family);
+        font-weight: var(--secondary-black);
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    .new-car-card_actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .new-car-card_whatsapp {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 2.9rem;
+      height: 2.9rem;
+      border-radius: var(--radius-round);
+      background-color: var(--whatsapp-background);
+      color: var(--whatsapp-text);
+      font-size: 1.3rem;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--whatsapp-background-hover);
+        }
+      }
+    }
+
+    /* Flex and grid text: the text-trim boxes would join them as items. */
+    .new-car-card_kicker::before,
+    .new-car-card_kicker::after,
+    .new-car-card_price::before,
+    .new-car-card_price::after,
+    .new-car-card_benefit::before,
+    .new-car-card_benefit::after {
+      content: none;
+    }
+  }
+</style>

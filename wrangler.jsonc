@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "trixsite",
+  "compatibility_date": "2026-08-13",
+
+  // The built site. There is no `main`, so this deploys as an assets-only
+  // Worker: Cloudflare serves the files and no script runs per request.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+
+  // Pull-request previews: Workers Builds runs `wrangler preview` for every
+  // branch but the production one, and it refuses a config without this
+  // block. Empty means a preview is built exactly like production.
+  "previews": {},
+
+  // Your domain, once it is in this Cloudflare account. Until then the site
+  // is at https://trixsite.<your-subdomain>.workers.dev.
+  // "routes": [{ "pattern": "www.example.com", "custom_domain": true }],
+
+  "observability": {
+    "enabled": true,
+  },
+}

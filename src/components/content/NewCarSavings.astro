@@ -1,0 +1,284 @@
+---
+/**
+ * How a member's saving adds up: the showroom's own offer plus the Ground
+ * Zero member benefit, first as a sum, then as an example invoice in a real
+ * table. Every figure is labelled as an example.
+ */
+import Icon from "@/components/media/Icon.astro";
+import { formatINR } from "@/utils/inr.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The model the example uses, such as `Maruti Suzuki Swift`. */
+  model: string;
+  /** The example ex-showroom price, in rupees. */
+  price: number;
+  /** The example showroom offer, in rupees. */
+  showroomOffer: number;
+  /** The example member benefit, in rupees. */
+  memberBenefit: number;
+}
+
+const { render = true, model, price, showroomOffer, memberBenefit } = Astro.props;
+const saving = showroomOffer + memberBenefit;
+const pays = price - saving;
+---
+
+{
+  render && (
+    <div class="savings_wrap">
+      <div class="savings_sum" aria-label={`Example: showroom offer ${formatINR(showroomOffer)} plus member benefit ${formatINR(memberBenefit)} makes a saving of ${formatINR(saving)}`} role="group">
+        <div class="savings_term">
+          <span class="savings_label">
+            <Icon name="storefront" weight="bold" /> Showroom offer
+          </span>
+          <span class="savings_figure">{formatINR(showroomOffer)}</span>
+          <span class="savings_hint">What every buyer gets this month</span>
+        </div>
+        <span class="savings_op" aria-hidden="true">+</span>
+        <div class="savings_term member">
+          <span class="savings_label">
+            <Icon name="seal-percent" weight="fill" /> Ground Zero member benefit
+          </span>
+          <span class="savings_figure">{formatINR(memberBenefit)}</span>
+          <span class="savings_hint">Only with your Member ID</span>
+        </div>
+        <span class="savings_op" aria-hidden="true">=</span>
+        <div class="savings_term total">
+          <span class="savings_label">
+            <Icon name="piggy-bank" weight="bold" /> Your saving
+          </span>
+          <span class="savings_figure">{formatINR(saving)}</span>
+          <span class="savings_hint">Off the final invoice</span>
+        </div>
+      </div>
+
+      <div class="savings_invoice">
+        <table class="savings_table">
+          <caption class="savings_caption">
+            <span class="savings_example">Example only</span>
+            <span>An illustrative invoice for a {model}</span>
+          </caption>
+          <thead class="sr-only">
+            <tr>
+              <th scope="col">Line</th>
+              <th scope="col">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Ex-showroom price</th>
+              <td>{formatINR(price)}</td>
+            </tr>
+            <tr>
+              <th scope="row">Showroom consumer offer</th>
+              <td class="minus">− {formatINR(showroomOffer)}</td>
+            </tr>
+            <tr class="member">
+              <th scope="row">
+                Ground Zero member benefit
+              </th>
+              <td class="minus">− {formatINR(memberBenefit)}</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">You pay (ex-showroom)</th>
+              <td>{formatINR(pays)}</td>
+            </tr>
+          </tfoot>
+        </table>
+        <p class="savings_note">
+          Figures are for illustration. Showroom offers change monthly and the member benefit depends on the model and
+          variant; yours is confirmed in writing before you book. Registration, insurance and accessories are extra.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .savings_wrap {
+      display: grid;
+      gap: var(--space-5);
+
+      @media (width >= 62rem) {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        align-items: stretch;
+        gap: var(--site-gutter);
+      }
+    }
+
+    .savings_sum {
+      display: grid;
+      gap: var(--space-2);
+      align-content: center;
+
+      @media (width >= 48rem) {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: stretch;
+        gap: var(--space-2);
+      }
+    }
+
+    .savings_term {
+      display: grid;
+      align-content: start;
+      gap: var(--space-1);
+      padding: var(--space-4);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-main);
+      background-color: var(--surface);
+
+      &.member {
+        border-color: transparent;
+        background-color: var(--accent-soft-background);
+        color: var(--accent-soft-text);
+
+        & .savings_figure {
+          color: var(--text);
+        }
+
+        & .savings_hint {
+          color: var(--accent-soft-text);
+        }
+      }
+
+      &.total {
+        border-color: transparent;
+        background-color: var(--accent-background);
+        color: var(--accent-text);
+
+        & .savings_hint {
+          color: inherit;
+          opacity: 0.8;
+        }
+      }
+    }
+
+    .savings_label {
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+
+      & .icon {
+        flex: none;
+        font-size: 1.3em;
+      }
+    }
+
+    .savings_figure {
+      font-family: var(--secondary-family);
+      font-size: var(--h3);
+      font-weight: var(--secondary-black);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--letter-spacing-tight);
+      line-height: 1.1;
+    }
+
+    .savings_hint {
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+    }
+
+    .savings_op {
+      display: grid;
+      place-items: center;
+      font-family: var(--secondary-family);
+      font-size: var(--h4);
+      font-weight: var(--secondary-bold);
+      line-height: 1;
+      color: var(--text-2);
+    }
+
+    .savings_invoice {
+      display: grid;
+      align-content: start;
+      gap: var(--space-3);
+      padding: var(--space-5);
+      border: var(--border-width) dashed var(--border-strong);
+      border-radius: var(--radius-main);
+      background-color: var(--background-2);
+    }
+
+    .savings_table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+
+      & th,
+      & td {
+        padding: var(--space-2) 0;
+        border-bottom: var(--border-width) solid var(--border);
+        font-size: var(--text-small);
+        text-align: start;
+        vertical-align: baseline;
+      }
+
+      & th {
+        font-weight: var(--primary-regular);
+        color: var(--text-2);
+      }
+
+      & td {
+        font-weight: var(--primary-semibold);
+        text-align: end;
+        white-space: nowrap;
+      }
+
+      & tr.member th,
+      & tr.member td {
+        color: var(--positive-text);
+        font-weight: var(--primary-semibold);
+      }
+
+      & tfoot th,
+      & tfoot td {
+        padding-top: var(--space-3);
+        border-bottom: 0;
+        color: var(--text);
+        font-weight: var(--primary-bold);
+      }
+
+      & tfoot td {
+        font-family: var(--secondary-family);
+        font-size: var(--h5);
+        font-weight: var(--secondary-black);
+      }
+    }
+
+    .savings_caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+      padding-bottom: var(--space-2);
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+      text-align: start;
+    }
+
+    .savings_example {
+      padding: 0.2em 0.6em;
+      border-radius: var(--radius-round);
+      background-color: var(--notice-background);
+      color: var(--notice-text);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-bold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .savings_note {
+      margin: 0;
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+    }
+  }
+</style>

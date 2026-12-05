@@ -1,0 +1,537 @@
+---
+/**
+ * One car in a list: photo, status, the four facts Indian buyers scan for
+ * (km · fuel · transmission · owner), the price in Lakh with its EMI, and a
+ * one-tap WhatsApp enquiry. The whole card links to the car's page.
+ */
+import Icon from "@/components/media/Icon.astro";
+import CarVisual from "@/components/content/CarVisual.astro";
+import Img from "@/components/media/Img.astro";
+import {
+  carFacts,
+  carName,
+  carUrl,
+  carEnquiry,
+  getSettings,
+  whatsappHref,
+  type Car,
+} from "@/utils/content.ts";
+import {
+  formatLakh,
+  formatINR,
+  formatNumber,
+  formatKmShort,
+  ownerLabel,
+  FUEL_LABEL,
+  TRANSMISSION_LABEL,
+} from "@/utils/inr.ts";
+import { SITE_URL } from "@/consts.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The car shown. */
+  car: Car;
+  /** HTML tag for the car's name. */
+  headingTag?: "h2" | "h3" | "h4";
+  /** How the card is laid out: the full card, or a compact one for strips of sold cars. */
+  variant?: "default" | "sold";
+  /** Give the cards a visitor sees first `high`. */
+  fetchPriority?: "auto" | "high" | "low";
+  /** The `sizes` value for the photo. */
+  sizes?: string;
+}
+
+const {
+  render = true,
+  car,
+  headingTag: H = "h3",
+  variant = "default",
+  fetchPriority = "auto",
+  sizes,
+  class: className,
+  ...rest
+} = Astro.props as Props & { class?: string };
+
+const d = car.data;
+const facts = await carFacts(car);
+const settings = await getSettings();
+const href = carUrl(car);
+const price = formatLakh(d.price);
+const message = carEnquiry(car, price, new URL(href, SITE_URL).href);
+const status = d.status;
+const specs = [formatNumber(d.km) + " km", FUEL_LABEL[d.fuel], TRANSMISSION_LABEL[d.transmission], d.rto].filter(Boolean);
+// A studio cut-out (the car alone, on a transparent ground) shows whole on
+// the card's stage, the way the big marketplaces show stock; a plain photo
+// fills the frame; with neither, the drawn profile stands in.
+const cutout = (d as { cutout?: { src: ImageMetadata; alt: string } }).cutout;
+const image = !cutout && d.cover ? { src: d.cover.src, alt: d.cover.alt } : undefined;
+const name = `${d.mfgYear} ${d.make === "Maruti Suzuki" ? "Maruti" : d.make} ${d.model}`;
+const tag =
+  status === "available" && facts.priceDrop > 0
+    ? { icon: "trend-down", text: "Price dropped" }
+    : d.owners === 1
+      ? { icon: "user-check", text: "1st owner" }
+      : d.km < 30000
+        ? { icon: "gauge", text: "Low km" }
+        : undefined;
+---
+
+{
+  render && (
+    <article class:list={["car-card_wrap", variant !== "default" && variant, status, className]} {...rest}>
+      <div class:list={["car-card_media", cutout && "is-stage"]}>
+        {cutout ? (
+          <Img
+            src={cutout.src}
+            alt={cutout.alt || d.title}
+            class="car-card_cutout"
+            variant="constrained"
+            transparent
+            sizes={sizes ?? "(min-width: 62rem) 22rem, (min-width: 48rem) 45vw, 90vw"}
+            fetchPriority={fetchPriority}
+          />
+        ) : (
+          <CarVisual
+            image={image}
+            bodyType={d.bodyType}
+            label={carName(car)}
+            note={variant === "sold" ? false : undefined}
+            ratio="16-10"
+            sizes={sizes}
+            fetchPriority={fetchPriority}
+          />
+        )}
+        <div class="car-card_badges">
+          {status === "booked" && <span class="car-card_badge booked">On hold</span>}
+          {status === "sold" && <span class="car-card_badge sold">Sold</span>}
+          {status === "available" && facts.priceDrop > 0 && (
+            <span class="car-card_badge drop">
+              {formatINR(facts.priceDrop)}
+              <Icon name="arrow-down" weight="bold" />
+              <span class="sr-only"> price drop</span>
+            </span>
+          )}
+        </div>
+        {status !== "sold" && d.inspectionScore && (
+          <span class="car-card_score" title="Ground Zero Checked score">
+            <Icon name="seal-check" weight="fill" /> {d.inspectionScore.toFixed(1)}
+          </span>
+        )}
+      </div>
+      <div class="car-card_body">
+        <div class="car-card_row">
+          <H class="car-card_title">
+            <a class="car-card_link" href={href}>
+              {name}
+            </a>
+          </H>
+          {variant !== "sold" && (
+            <p class="car-card_amount">
+              {facts.priceDrop > 0 && d.originalPrice && (
+                <s class="car-card_was">
+                  <span class="sr-only">was </span>
+                  {formatLakh(d.originalPrice)}
+                </s>
+              )}
+              <strong>{price}</strong>
+            </p>
+          )}
+        </div>
+        <div class="car-card_row">
+          <p class="car-card_variant">{d.variant}</p>
+          {variant !== "sold" && (
+            <p class="car-card_emi">
+              EMI <strong>₹{formatNumber(facts.monthly)}</strong>/m
+            </p>
+          )}
+        </div>
+        {variant === "sold" ? (
+          <p class="car-card_delivered">
+            <Icon name="map-pin" weight="fill" /> Delivered to {d.soldToCity || settings.city}
+          </p>
+        ) : (
+          <>
+            <ul class="car-card_specs" aria-label="Key facts">
+              {specs.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+            <div class="car-card_foot">
+              <p class="car-card_place">
+                <Icon name="map-pin" weight="bold" />
+                <span>{d.registrationState === "assam" ? `${d.rtoCity} · ${ownerLabel(d.owners)}` : `${d.rtoCity} (NOC) · ${ownerLabel(d.owners)}`}</span>
+              </p>
+              {tag && (
+                <p class="car-card_tag">
+                  <Icon name={tag.icon} weight="bold" />
+                  {tag.text}
+                </p>
+              )}
+              {status !== "sold" && (
+                <a
+                  class="car-card_whatsapp"
+                  href={whatsappHref(settings.whatsapp, message)}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`Ask about the ${d.title} on WhatsApp`}
+                >
+                  <Icon name="whatsapp-logo" weight="fill" />
+                </a>
+              )}
+            </div>
+            <p class="sr-only">Full price {formatINR(d.price)}</p>
+          </>
+        )}
+      </div>
+    </article>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .car-card_wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      border-radius: var(--radius-main);
+      background-color: var(--surface);
+      border: var(--border-width) solid var(--border);
+      color: var(--text);
+      box-shadow: 0 0.125rem 0.5rem -0.25rem var(--shadow-color);
+      transition:
+        box-shadow var(--hover-duration) var(--hover-ease),
+        translate var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover {
+          box-shadow: 0 1rem 2rem -1rem var(--shadow-color);
+        }
+      }
+
+      &.sold .car-card_media {
+        filter: saturate(0.8);
+      }
+    }
+
+    /* The stage: a soft studio floor the cut-out car stands on. */
+    .car-card_media {
+      position: relative;
+      overflow: hidden;
+
+      &.is-stage {
+        aspect-ratio: 16 / 10;
+        background:
+          radial-gradient(60% 18% at 50% 86%, color-mix(in lab, var(--text) 14%, transparent), transparent 70%),
+          linear-gradient(to bottom, var(--surface) 0 58%, color-mix(in lab, var(--text) 5%, var(--surface)) 58% 100%);
+      }
+    }
+
+    .car-card_cutout {
+      position: absolute;
+      inset: 12% 7% 7%;
+      width: 86%;
+      height: 81%;
+      object-fit: contain;
+      object-position: center bottom;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .car-card_cutout,
+      .car-card_wrap .car-visual_img {
+        transition: scale calc(var(--hover-duration) * 3) var(--reveal-ease);
+      }
+
+      @media (hover: hover) {
+        .car-card_wrap:hover :is(.car-card_cutout, .car-visual_img) {
+          scale: 1.04;
+        }
+      }
+    }
+
+    .car-card_badges {
+      position: absolute;
+      top: var(--space-3);
+      left: var(--space-3);
+      display: flex;
+      gap: 0.35rem;
+      pointer-events: none;
+    }
+
+    .car-card_badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2em;
+      padding: 0.3em 0.6em;
+      border-radius: var(--radius-round);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+
+      &.drop {
+        border: var(--border-width) solid currentColor;
+        color: var(--danger-text);
+      }
+
+      &.booked {
+        background-color: var(--notice-background);
+        color: var(--notice-text);
+      }
+
+      &.sold {
+        background-color: var(--sold-background);
+        color: var(--sold-text);
+      }
+    }
+
+    .car-card_score {
+      position: absolute;
+      top: var(--space-3);
+      right: var(--space-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25em;
+      padding: 0.3em 0.55em;
+      border-radius: var(--radius-round);
+      background-color: var(--surface);
+      box-shadow: inset 0 0 0 var(--border-width) var(--border);
+      color: var(--text);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-bold);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+
+      & .icon {
+        color: var(--brand-600);
+      }
+    }
+
+    .car-card_body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.35rem;
+      padding: var(--space-3) var(--space-4) 0;
+    }
+
+    .car-card_row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .car-card_title {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      font-family: var(--primary-family);
+      font-size: var(--text-main);
+      font-weight: var(--primary-bold);
+      line-height: 1.3;
+      letter-spacing: 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+
+    .car-card_link {
+      color: inherit;
+      text-decoration: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+
+      &:focus-visible {
+        outline: none;
+
+        &::after {
+          outline: var(--focus-width) solid var(--text);
+          outline-offset: calc(var(--focus-width) * -2);
+          border-radius: var(--radius-main);
+        }
+      }
+    }
+
+    .car-card_amount {
+      display: inline-flex;
+      flex: none;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+
+      & strong {
+        font-size: var(--text-main);
+        font-weight: var(--primary-bold);
+      }
+    }
+
+    /* The drop badge already says it; the old price stays for screen readers. */
+    .car-card_was {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .car-card_variant,
+    .car-card_emi {
+      margin: 0;
+      font-size: var(--text-small);
+      line-height: 1.3;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+
+    .car-card_variant {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      color: var(--text-2);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .car-card_emi {
+      flex: none;
+      color: var(--text-2);
+      white-space: nowrap;
+      text-decoration: underline dashed var(--border-strong);
+      text-underline-offset: 0.3em;
+
+      & strong {
+        color: var(--text);
+        font-weight: var(--primary-semibold);
+      }
+    }
+
+    .car-card_specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.4rem 0 var(--space-3);
+      padding: 0;
+      list-style: none;
+
+      & li {
+        padding: 0.25em 0.6em;
+        border-radius: var(--radius-xsmall);
+        background-color: var(--background);
+        color: var(--text-2);
+        font-size: var(--text-xsmall);
+        line-height: 1.3;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    .car-card_foot {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin: auto calc(var(--space-4) * -1) 0;
+      padding: 0.6rem var(--space-4);
+      border-top: var(--border-width) solid var(--border);
+      background-color: color-mix(in lab, var(--background) 60%, var(--surface));
+      font-size: var(--text-xsmall);
+    }
+
+    .car-card_place,
+    .car-card_tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      margin: 0;
+      line-height: 1.2;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+
+    .car-card_place {
+      flex: 1;
+      min-width: 0;
+      color: var(--text-2);
+
+      & span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    .car-card_tag {
+      flex: none;
+      color: var(--positive-text);
+      font-weight: var(--primary-semibold);
+    }
+
+    .car-card_whatsapp {
+      position: relative;
+      z-index: 2;
+      display: inline-grid;
+      flex: none;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--radius-round);
+      background-color: var(--whatsapp-background);
+      color: var(--whatsapp-text);
+      font-size: 1.1rem;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--whatsapp-background-hover);
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0.15rem;
+      }
+    }
+
+    .car-card_delivered {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      margin: 0 0 var(--space-4);
+      color: var(--text-2);
+      font-size: var(--text-small);
+
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,566 @@
+---
+/**
+ * The top of a car's page and its panel from 62rem: a head with the name
+ * (the page's h1), status, stock ID and key facts, then a box with the price
+ * in Lakh, the full figure and any honest price drop, the EMI linked to the
+ * calculator, what's included, and the actions. From 62rem only the box
+ * stays in view while the details scroll, so it fits a laptop screen. WhatsApp is the one filled button, everything else is
+ * outlined: available cars chat, booked cars offer the waitlist, sold cars
+ * ask us to find a similar one.
+ */
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import CarDetailShare from "@/components/content/CarDetailShare.astro";
+import { carName, getSettings, telHref, displayPhone, whatsappHref, type Car } from "@/utils/content.ts";
+import {
+  formatLakh,
+  formatINR,
+  formatNumber,
+  formatKm,
+  formatMonthYear,
+  ownerLabel,
+  FUEL_LABEL,
+  TRANSMISSION_LABEL,
+} from "@/utils/inr.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The car. */
+  car: Car;
+  /** Its EMI at the default plan, in rupees a month. */
+  monthly: number;
+  /** How far the price has come down, in rupees (0 for none). */
+  priceDrop: number;
+  /** The prefilled WhatsApp enquiry. */
+  message: string;
+  /** The car page's full URL. */
+  url: string;
+}
+
+const { render = true, car, monthly, priceDrop, message, url } = Astro.props;
+const d = car.data;
+const settings = await getSettings();
+const status = d.status;
+const statusLabel = { available: "Available", booked: "Booked", sold: "Sold" }[status];
+const price = formatLakh(d.price);
+const facts = [formatKm(d.km), FUEL_LABEL[d.fuel], TRANSMISSION_LABEL[d.transmission], ownerLabel(d.owners)];
+const place = [d.rto, d.rtoCity].filter(Boolean).join(" ");
+
+const insurance =
+  d.insuranceType && d.insuranceType !== "expired" && d.insuranceValidTill
+    ? `Insurance valid till ${formatMonthYear(d.insuranceValidTill)}`
+    : "Insurance renewal arranged";
+const included = ["RC transfer", "1 free check-up", insurance];
+
+const similarMessage = `Hi Ground Zero Cars, I saw the ${d.title} (${d.stockId}) has been sold. Please find me a similar car, around ${price}.`;
+const waitlistMessage = `Hi Ground Zero Cars, the ${d.title} (${d.stockId}, ${price}) shows as booked. Please tell me if it comes back, or show me something similar. ${url}`;
+const shareText = `Have a look at this ${d.title} — ${price}, ${formatKm(d.km)}, ${FUEL_LABEL[d.fuel]}, ${ownerLabel(d.owners)}. At Ground Zero Cars, Golaghat:`;
+---
+
+{
+  render && (
+    <div class:list={["car-summary_wrap", status]}>
+      <div class="car-summary_head">
+      <div class="car-summary_top">
+        <span class:list={["car-summary_status", status]}>
+          <span class="car-summary_dot" aria-hidden="true" />
+          {statusLabel}
+        </span>
+        <span class="car-summary_id">
+          Stock ID <strong>{d.stockId}</strong>
+        </span>
+      </div>
+
+      <h1 class="car-summary_title">
+        <span class="car-summary_make">
+          {d.mfgYear} {d.make}
+        </span>
+        <span class="car-summary_name">{carName(car)}</span>
+      </h1>
+
+      <ul class="car-summary_facts" aria-label="Key facts">
+        {facts.map((fact) => (
+          <li>{fact}</li>
+        ))}
+        {place && <li>{place}</li>}
+      </ul>
+      </div>
+
+      <div class="car-summary_box">
+      {status === "sold" ? (
+        <div class="car-summary_sold">
+          <p class="car-summary_delivered">
+            <Icon name="seal-check" weight="fill" />
+            <span>
+              Delivered to a family in {d.soldToCity || settings.city}
+              {d.soldOn && <> · {formatMonthYear(d.soldOn)}</>}
+            </span>
+          </p>
+          <p class="car-summary_was">Listed at {price}. Similar cars come in every month.</p>
+        </div>
+      ) : (
+        <div class="car-summary_price">
+          <p class="car-summary_amount">
+            <span class="car-summary_lakh">{price}</span>
+            {priceDrop > 0 && d.originalPrice && (
+              <s class="car-summary_strike">
+                <span class="sr-only">was </span>
+                {formatLakh(d.originalPrice)}
+              </s>
+            )}
+          </p>
+          <p class="car-summary_full">
+            {formatINR(d.price)}
+            <span aria-hidden="true">·</span>
+            <span>Fixed best price</span>
+          </p>
+          {priceDrop > 0 && (
+            <p class="car-summary_drop">
+              <Icon name="arrow-down" weight="bold" /> Price dropped {formatINR(priceDrop)}
+            </p>
+          )}
+          <a class="car-summary_emi" href="#emi">
+            <span>
+              EMI from <strong>₹{formatNumber(monthly)}/month</strong>
+            </span>
+            <span class="car-summary_emi-link">
+              Calculate <Icon name="arrow-right" weight="bold" />
+            </span>
+          </a>
+        </div>
+      )}
+
+      {status !== "sold" && (
+        <p class="car-summary_included">
+          <strong>What's included:</strong> {included.join(" · ")}
+        </p>
+      )}
+
+      <div class="car-summary_actions">
+        {status === "available" && (
+          <>
+            <Button element="link" emphasis="whatsapp" size="large" block href={whatsappHref(settings.whatsapp, message)} target="_blank" rel="noopener">
+              <Icon name="whatsapp-logo" weight="fill" /> Chat on WhatsApp
+            </Button>
+            <Button element="link" emphasis="secondary" block href="#test-drive" data-test-drive-link>
+              <Icon name="calendar-check" weight="bold" /> Book a test drive
+            </Button>
+          </>
+        )}
+        {status === "booked" && (
+          <>
+            <Button element="link" emphasis="whatsapp" size="large" block href={whatsappHref(settings.whatsapp, waitlistMessage)} target="_blank" rel="noopener">
+              <Icon name="whatsapp-logo" weight="fill" /> Join the waitlist
+            </Button>
+            <Button element="link" emphasis="secondary" block href="#similar">
+              See similar cars
+            </Button>
+          </>
+        )}
+        {status === "sold" && (
+          <>
+            <Button element="link" emphasis="whatsapp" size="large" block href={whatsappHref(settings.whatsapp, similarMessage)} target="_blank" rel="noopener">
+              <Icon name="whatsapp-logo" weight="fill" /> Find me a similar car
+            </Button>
+            <Button element="link" emphasis="secondary" block href="#similar">
+              See similar cars for sale
+            </Button>
+          </>
+        )}
+        <div class="car-summary_pair">
+          <Button element="link" emphasis="secondary" block href={telHref(settings.phone)} aria-label={`Call ${displayPhone(settings.phone)}`}>
+            <Icon name="phone" weight="bold" /> Call
+          </Button>
+          <CarDetailShare title={d.title} text={shareText} url={url} label={status === "sold" ? "Share" : "Share with family"} />
+        </div>
+      </div>
+
+      <p class="car-summary_reply">
+        <Icon name="clock" weight="bold" />
+        <span>
+          {[settings.responseTime, settings.hoursWeekdays].filter(Boolean).join(" · ")}
+        </span>
+      </p>
+
+      {status !== "sold" && (
+        <ul class="car-summary_trust" aria-label="Why buy this car from us">
+          {d.inspectionScore && (
+            <li>
+              <a href="#inspection">
+                <Icon name="seal-check" weight="fill" />
+                <span>
+                  Ground Zero Checked <strong>{d.inspectionScore.toFixed(1)}/10</strong>
+                </span>
+              </a>
+            </li>
+          )}
+          {d.floodFree && (
+            <li>
+              <Icon name="drop-slash" weight="bold" />
+              <span>Not flood-affected</span>
+            </li>
+          )}
+          <li>
+            <Icon name="file-text" weight="bold" />
+            <span>RC transfer handled by us</span>
+          </li>
+        </ul>
+      )}
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import { mount } from "@/utils/mount.ts";
+
+  // "Book a test drive" lands on the form with the name field ready to type.
+  mount<HTMLAnchorElement>("[data-test-drive-link]", (link) => {
+    link.addEventListener("click", () => {
+      requestAnimationFrame(() =>
+        document.querySelector<HTMLInputElement>("#test-drive input:not([type=hidden])")?.focus({ preventScroll: true }),
+      );
+    });
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    .car-summary_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      width: 100%;
+
+      /* As tall as the details beside it, so the box has room to stick. */
+      @media (width >= 62rem) {
+        height: 100%;
+        gap: var(--space-5);
+      }
+    }
+
+    .car-summary_head,
+    .car-summary_box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .car-summary_box {
+      @media (width >= 62rem) {
+        position: sticky;
+        top: calc(var(--nav-height) + var(--space-4));
+        max-height: calc(100dvh - var(--nav-height) - var(--space-4) * 2);
+        overflow-y: auto;
+        gap: var(--space-3);
+        padding: var(--space-5);
+        border: var(--border-width) solid var(--border);
+        border-radius: var(--card-radius);
+        background-color: var(--surface);
+        box-shadow: 0 1.5rem 3rem -2rem var(--shadow-color);
+        scrollbar-width: thin;
+      }
+    }
+
+    .car-summary_top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      font-size: var(--text-small);
+    }
+
+    .car-summary_status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+      padding: 0.3em 0.75em;
+      border-radius: var(--radius-round);
+      background-color: var(--accent-soft-background);
+      color: var(--accent-soft-text);
+      font-weight: var(--primary-semibold);
+      line-height: 1.3;
+
+      &.booked {
+        background-color: var(--notice-background);
+        color: var(--notice-text);
+      }
+
+      &.sold {
+        background-color: var(--sold-background);
+        color: var(--sold-text);
+      }
+    }
+
+    .car-summary_dot {
+      width: 0.5em;
+      height: 0.5em;
+      border-radius: var(--radius-round);
+      background-color: currentcolor;
+    }
+
+    .car-summary_id {
+      color: var(--text-2);
+
+      & strong {
+        color: var(--text);
+        font-weight: var(--primary-semibold);
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    .car-summary_title {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-weight: var(--secondary-black);
+      line-height: 1.05;
+      letter-spacing: var(--letter-spacing-tighter);
+      text-wrap: balance;
+    }
+
+    .car-summary_make {
+      font-family: var(--primary-family);
+      font-size: var(--text-main);
+      font-weight: var(--primary-semibold);
+      letter-spacing: 0;
+      color: var(--text-2);
+    }
+
+    .car-summary_name {
+      font-size: var(--h3);
+    }
+
+    .car-summary_facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & li {
+        padding: 0.3em 0.65em;
+        border-radius: var(--radius-xsmall);
+        background-color: var(--background-3);
+        color: var(--text-2);
+        font-size: var(--text-xsmall);
+        font-weight: var(--primary-medium);
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+    }
+
+    .car-summary_price,
+    .car-summary_sold {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding-top: var(--space-4);
+      border-top: var(--border-width) solid var(--border);
+
+      /* The top of the box from 62rem; its border does the job. */
+      @media (width >= 62rem) {
+        padding-top: 0;
+        border-top: 0;
+      }
+    }
+
+    .car-summary_amount {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0 var(--space-2);
+      margin: 0;
+    }
+
+    .car-summary_lakh {
+      font-family: var(--secondary-family);
+      font-size: var(--h2);
+      font-weight: var(--secondary-black);
+      line-height: 1;
+      letter-spacing: var(--letter-spacing-tighter);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .car-summary_strike {
+      font-size: var(--text-large);
+      color: var(--text-2);
+    }
+
+    .car-summary_full {
+      display: flex;
+      gap: 0.4rem;
+      margin: 0;
+      font-size: var(--text-small);
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .car-summary_drop {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      margin: var(--space-1) 0 0;
+      padding: 0.25em 0.7em;
+      border-radius: var(--radius-round);
+      background-color: var(--accent-background);
+      color: var(--accent-text);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+    }
+
+    .car-summary_emi {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-top: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-small);
+      background-color: var(--accent-soft-background);
+      color: var(--accent-soft-text);
+      font-size: var(--text-small);
+      text-decoration: none;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+
+      & strong {
+        color: var(--text);
+        font-weight: var(--primary-bold);
+        font-variant-numeric: tabular-nums;
+      }
+
+      @media (hover: hover) {
+        &:hover .car-summary_emi-link {
+          text-decoration-color: currentcolor;
+        }
+      }
+    }
+
+    .car-summary_emi-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25em;
+      font-weight: var(--primary-semibold);
+      white-space: nowrap;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.2em;
+      transition: text-decoration-color var(--hover-duration) var(--hover-ease);
+    }
+
+    .car-summary_included {
+      margin: 0;
+      font-size: var(--text-small);
+      color: var(--text-2);
+
+      & strong {
+        color: var(--text);
+        font-weight: var(--primary-semibold);
+      }
+    }
+
+    .car-summary_delivered {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h5);
+      font-weight: var(--secondary-bold);
+      letter-spacing: var(--letter-spacing-tight);
+
+      & .icon {
+        flex: none;
+        color: var(--positive-text);
+      }
+    }
+
+    .car-summary_was {
+      margin: 0;
+      font-size: var(--text-small);
+      color: var(--text-2);
+    }
+
+    .car-summary_actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .car-summary_pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-2);
+    }
+
+    .car-summary_reply {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-1);
+      margin: 0;
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+
+      & .icon {
+        flex: none;
+        margin-top: 0.15em;
+      }
+    }
+
+    .car-summary_trust {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin: 0;
+      padding: var(--space-4) 0 0;
+      border-top: var(--border-width) dashed var(--border);
+      list-style: none;
+      font-size: var(--text-small);
+
+      & li,
+      & a {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
+
+      & a {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: var(--link-border);
+        text-underline-offset: 0.2em;
+      }
+
+      & .icon {
+        flex: none;
+        color: var(--positive-text);
+      }
+
+      & strong {
+        font-weight: var(--primary-bold);
+      }
+    }
+
+    /* Flex rows: the text-trim boxes would join them as items. */
+    .car-summary_title::before,
+    .car-summary_title::after,
+    .car-summary_amount::before,
+    .car-summary_amount::after,
+    .car-summary_full::before,
+    .car-summary_full::after,
+    .car-summary_drop::before,
+    .car-summary_drop::after,
+    .car-summary_delivered::before,
+    .car-summary_delivered::after,
+    .car-summary_reply::before,
+    .car-summary_reply::after {
+      content: none;
+    }
+  }
+</style>

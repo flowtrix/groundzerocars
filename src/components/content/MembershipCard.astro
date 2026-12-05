@@ -1,0 +1,283 @@
+---
+/**
+ * The Ground Zero member card, drawn in HTML: the brand's own emblem, a
+ * Member ID, the new-car benefit and its validity. Used as the hero picture
+ * on the new-car and membership pages. It carries the brand theme on itself,
+ * so it looks the same on any background. No carmaker's logo or imagery.
+ */
+import Icon from "@/components/media/Icon.astro";
+import emblem from "@/assets/logo/logo-icon.svg";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The Member ID printed on the card. */
+  memberId?: string;
+  /** The holder line. */
+  holder?: string;
+  /** The benefit figure, such as `₹15,000`. */
+  benefit?: string;
+  /** The line above the benefit figure. */
+  benefitLabel?: string;
+  /** When the offer ends, such as `31 Jan 2027`. */
+  validTill?: string;
+  /** Tilts the card and floats a receipt chip beside it, for a hero. */
+  variant?: "default" | "hero";
+}
+
+const {
+  render = true,
+  memberId = "GZ-M-0000",
+  holder = "Your name here",
+  benefit,
+  benefitLabel = "Extra on new cars, up to",
+  validTill,
+  variant = "default",
+} = Astro.props;
+---
+
+{
+  render && (
+    <div class:list={["member-card_wrap", variant !== "default" && variant]}>
+      <div class="member-card_card theme-brand" role="img" aria-label={`Ground Zero member card, ${memberId}${benefit ? `, ${benefitLabel} ${benefit}` : ""}`}>
+        <div class="member-card_top">
+          <Icon src={emblem} class="member-card_emblem" />
+          <p class="member-card_brand">
+            Ground Zero
+            <span>Member</span>
+          </p>
+          <span class="member-card_chip" />
+        </div>
+        <p class="member-card_id">{memberId}</p>
+        <div class="member-card_foot">
+          {benefit && (
+            <p class="member-card_field">
+              <span>{benefitLabel}</span>
+              <strong class="member-card_benefit">{benefit}</strong>
+            </p>
+          )}
+          {validTill && (
+            <p class="member-card_field end">
+              <span>Valid till</span>
+              <strong>{validTill}</strong>
+            </p>
+          )}
+        </div>
+        <p class="member-card_holder">{holder}</p>
+      </div>
+      {variant === "hero" && (
+        <p class="member-card_receipt" aria-hidden="true">
+          <Icon name="receipt" weight="bold" />
+          <span>
+            Member benefit{" "}
+            <strong>applied on invoice</strong>
+          </span>
+          <Icon name="check-circle" weight="fill" class="member-card_tick" />
+        </p>
+      )}
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .member-card_wrap {
+      position: relative;
+      width: 100%;
+      max-width: 30rem;
+      margin-inline: auto;
+
+      &.hero {
+        padding-block-end: var(--space-6);
+      }
+    }
+
+    .member-card_card {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr auto auto;
+      gap: var(--space-2);
+      aspect-ratio: 1.586;
+      padding: var(--space-5);
+      overflow: hidden;
+      border: var(--border-width) solid var(--border-strong);
+      border-radius: var(--radius-large);
+      background:
+        repeating-linear-gradient(
+          115deg,
+          transparent 0 1.1rem,
+          color-mix(in lab, var(--text) 3%, transparent) 1.1rem 1.15rem
+        ),
+        linear-gradient(150deg, var(--background-3), var(--background-2) 70%);
+      box-shadow:
+        0 2rem 4rem -1.5rem var(--shadow-color),
+        inset 0 var(--border-width) 0 color-mix(in lab, var(--text) 14%, transparent);
+      color: var(--text);
+
+      /* A lime edge along the bottom, the one accent on the card. */
+      &::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 0.35rem;
+        background-color: var(--accent-background);
+      }
+    }
+
+    .member-card_wrap.hero .member-card_card {
+      @media (prefers-reduced-motion: no-preference) {
+        @media (width >= 62rem) {
+          rotate: -4deg;
+        }
+      }
+    }
+
+    .member-card_top {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .member-card_emblem {
+      width: 2.6rem;
+      height: auto;
+    }
+
+    .member-card_brand {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--text-small);
+      font-weight: var(--secondary-black);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+
+      & span {
+        font-family: var(--primary-family);
+        font-size: var(--text-xsmall);
+        font-weight: var(--primary-semibold);
+        letter-spacing: 0.24em;
+        color: var(--heading-accent);
+      }
+    }
+
+    .member-card_chip {
+      width: 2.4rem;
+      height: 1.8rem;
+      margin-inline-start: auto;
+      border-radius: var(--radius-xsmall);
+      background:
+        linear-gradient(90deg, transparent 45%, color-mix(in lab, var(--background) 35%, transparent) 45% 55%, transparent 55%),
+        linear-gradient(0deg, transparent 45%, color-mix(in lab, var(--background) 35%, transparent) 45% 55%, transparent 55%),
+        color-mix(in lab, var(--accent-background) 70%, var(--text));
+      opacity: 0.9;
+    }
+
+    .member-card_id {
+      align-self: center;
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h3);
+      font-weight: var(--secondary-bold);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .member-card_foot {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .member-card_field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      margin: 0;
+      font-size: var(--text-xsmall);
+      line-height: 1.2;
+
+      & span {
+        color: var(--text-2);
+      }
+
+      & strong {
+        font-family: var(--secondary-family);
+        font-size: var(--text-large);
+        font-weight: var(--secondary-bold);
+        font-variant-numeric: tabular-nums;
+      }
+
+      &.end {
+        text-align: end;
+      }
+    }
+
+    .member-card_field .member-card_benefit {
+      color: var(--heading-accent);
+      font-size: var(--h5);
+      font-weight: var(--secondary-black);
+    }
+
+    .member-card_holder {
+      margin: 0;
+      padding-block-end: var(--space-1);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-2);
+    }
+
+    .member-card_receipt {
+      position: absolute;
+      inset-inline-end: var(--space-2);
+      inset-block-end: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin: 0;
+      padding: var(--space-2) var(--space-3);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-main);
+      background-color: var(--background-2);
+      box-shadow: 0 1rem 2rem -1rem var(--shadow-color);
+      color: var(--text);
+      font-size: var(--text-xsmall);
+      line-height: 1.25;
+
+      & > span {
+        display: flex;
+        flex-direction: column;
+        color: var(--text-2);
+      }
+
+      & strong {
+        color: var(--text);
+        font-weight: var(--primary-semibold);
+      }
+
+      & .icon {
+        font-size: 1.4em;
+      }
+    }
+
+    .member-card_tick {
+      color: var(--positive-text);
+    }
+
+    /* Flex and grid text: the text-trim boxes would join them as items. */
+    .member-card_brand::before,
+    .member-card_brand::after,
+    .member-card_field::before,
+    .member-card_field::after,
+    .member-card_receipt::before,
+    .member-card_receipt::after {
+      content: none;
+    }
+  }
+</style>

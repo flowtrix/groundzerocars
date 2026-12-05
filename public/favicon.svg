@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+<title id="title">Ground Zero Cars favicon</title>
+
+<rect width="64" height="64" rx="13" fill="#121510"/>
+<g transform="translate(6.08 21.44) scale(.48)"><g fill="#81ED3D" fill-rule="evenodd">
+  <path transform="matrix(1 0 -0.203 1 9 0)" d="M48 0H13C4.5 0 0 4.8 0 13V31C0 39.3 4.4 44 13 44H34C43.2 44 47 39.5 47 30.6V17.5H24V26.5H35V30C35 32.6 33.7 33.9 30.8 33.9H16.3C13.3 33.9 12 32.6 12 29.6V14.4C12 11.4 13.4 10.1 16.3 10.1H48Z"/>
+  <path transform="matrix(1 0 -0.203 1 64 0)" d="M0 0H43V9.1L16.8 34H44V44H0V34.7L26.1 10H0Z"/>
+</g></g>
+</svg>

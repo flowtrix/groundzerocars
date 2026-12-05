@@ -1,0 +1,125 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Row from "@/components/wrapper/Row.astro";
+import Col from "@/components/wrapper/Col.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import Card from "@/components/item/Card.astro";
+import Form from "@/components/form/Form.astro";
+import Fieldset from "@/components/form/Fieldset.astro";
+import Spacer from "@/components/wrapper/Spacer.astro";
+import Input from "@/components/form/Input.astro";
+import { getSettings, whatsappHref } from "@/utils/content.ts";
+
+const s = await getSettings();
+const popular = [
+  { label: "Swift", href: "/cars?search=swift" },
+  { label: "SUVs", href: "/cars?body=suv" },
+  { label: "Under ₹3 Lakh", href: "/cars?price-to=300000" },
+  { label: "Diesel", href: "/cars?fuel=diesel" },
+  { label: "7-seaters", href: "/cars?seats=7" },
+  { label: "1st owner", href: "/cars?owners=1" },
+];
+---
+
+<Layout
+  title="Page not found"
+  description="There is no page at this address. Search our checked used cars in Golaghat, sell your car, or ask us on WhatsApp."
+>
+  {/* Where you are, and a search to get back on the road */}
+  <Section paddingTop="small" class="flex-grow">
+    <Row rowGap="8">
+      <Col span={7}>
+        <ContentWrapper>
+          <Eyebrow>Error 404 · Page not found</Eyebrow>
+          <Heading class="margin-top-3" tag="h1" maxWidth={14}>Wrong turn. This road goes <em>nowhere.</em></Heading>
+          <Paragraph variant="large" maxWidth={44} class="color-text-2">
+            The page may have moved, or the car it showed has found a new home. Search our cars, or pick up from one of
+            the places below.
+          </Paragraph>
+        </ContentWrapper>
+        <Spacer size="6" />
+        <Form method="get" action="/cars" name="search">
+          <Fieldset legend="Search our cars" legendStyle="hidden">
+            <Input
+              variant="search"
+              name="search"
+              label="Search cars"
+              placeholder="Try Swift, Creta or diesel"
+              enterkeyhint="search"
+            />
+            <ButtonWrapper marginTop="0">
+              <Button type="submit" size="large">
+                <Icon name="magnifying-glass" weight="bold" /> Search cars
+              </Button>
+            </ButtonWrapper>
+          </Fieldset>
+        </Form>
+        <Spacer size="6" />
+        <ContentWrapper>
+          <Paragraph variant="small" class="color-text-2">Popular right now</Paragraph>
+          <ButtonWrapper marginTop="2">
+            {
+              popular.map((p) => (
+                <Button element="link" emphasis="secondary" size="small" href={p.href}>
+                  {p.label}
+                </Button>
+              ))
+            }
+          </ButtonWrapper>
+        </ContentWrapper>
+      </Col>
+    </Row>
+  </Section>
+
+  {/* Helpful places */}
+  <Section paddingTop="none" paddingBottom="large">
+    <Grid small={2} large={4}>
+      <Card
+        headingTag="h2"
+        eyebrow="Buy"
+        heading="All pre-owned cars"
+        text="Every car checked, flood-free and priced with its EMI."
+        buttonLabel="Browse cars"
+        buttonHref="/cars"
+      />
+      <Card
+        headingTag="h2"
+        eyebrow="Sell"
+        heading="Sell your car"
+        text="A fair offer the same day, paid on the spot."
+        buttonLabel="Get my offer"
+        buttonHref="/sell-your-car"
+      />
+      <Card
+        headingTag="h2"
+        eyebrow="Proof"
+        heading="Recently delivered"
+        text="The cars we've sold and the people who drove them home."
+        buttonLabel="See deliveries"
+        buttonHref="/sold"
+      />
+      <Card
+        headingTag="h2"
+        eyebrow="Help"
+        heading="Talk to us"
+        text={`${s.responseTime ?? "We reply fast"} on WhatsApp. ${s.hoursWeekdays ?? ""}.`}
+        buttonLabel="Contact"
+        buttonHref="/contact"
+      />
+    </Grid>
+    <Paragraph variant="small" class="color-text-2">
+      Looking for something specific?{" "}
+      <a href={whatsappHref(s.whatsapp, "Hi Ground Zero Cars, I couldn't find a page on your website. I'm looking for: ")}>
+        Ask on WhatsApp</a
+      >.
+    </Paragraph>
+  </Section>
+</Layout>

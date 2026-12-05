@@ -1,0 +1,59 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import CarListing from "@/components/content/CarListing.astro";
+import { getSettings, getStock } from "@/utils/content.ts";
+import { formatNumber } from "@/utils/inr.ts";
+
+const settings = await getSettings();
+const stock = await getStock();
+const count = formatNumber(stock.length);
+const under = (l: string) => stock.filter((c) => c.data.price <= Number(l) * 100000).length;
+const area = settings.homeTestDriveArea ?? "Golaghat";
+---
+
+<Layout
+  title="Used cars in Golaghat, Assam"
+  description={`Second-hand cars from a Golaghat dealer you can visit: ${count} checked, flood-free cars, EMI on every car, RC transfer done and home test drives.`}
+  actionBar={false}
+>
+  <Section paddingTop="xsmall" paddingBottom="large">
+    <CarListing
+      heading="Used cars in Golaghat"
+      intro={`Buy from people you know, ten minutes away. ${count} checked second-hand cars in Golaghat — with home test drives across ${area}.`}
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Used cars", href: "/cars" },
+        { label: "Golaghat" },
+      ]}
+    />
+  </Section>
+
+  {/* Why buy locally */}
+  <Section paddingTop="none" paddingBottom="large" gap="5">
+    <div>
+      <Heading tag="h2" variant="h4">
+        A used-car dealer in Golaghat you can actually visit
+      </Heading>
+      <Paragraph maxWidth={70}>
+        Buying a second-hand car from a broker in Guwahati or online means paperwork from far away and
+        nobody to call after the sale. Ground Zero Cars is in {settings.addressLine ?? "Golaghat town"}: see the
+        car in person, take a test drive on roads you know, and get the RC transfer, insurance and loan
+        handled here. {settings.hoursWeekdays ?? ""}.
+      </Paragraph>
+    </div>
+    <ButtonWrapper marginTop="0">
+      {["2", "3", "5", "8"]
+        .filter((b) => under(b) > 0)
+        .map((b) => (
+          <Button element="link" href={`/used-cars-under-${b}-lakh`} emphasis="secondary" size="small">
+            Under ₹{b} Lakh · {under(b)} car{under(b) === 1 ? "" : "s"}
+          </Button>
+        ))}
+    </ButtonWrapper>
+  </Section>
+</Layout>

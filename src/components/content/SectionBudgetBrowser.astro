@@ -1,0 +1,227 @@
+---
+/**
+ * Shop by budget: a card per price band with the live stock count and the
+ * EMI it starts from, and — behind the "Monthly EMI" switch — a card per
+ * EMI band with the car prices it works out to. Bands with no stock are
+ * left out. Variants: `default` (cards) and `compact` (chips).
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import Icon from "@/components/media/Icon.astro";
+import SectionIntro from "@/components/content/SectionIntro.astro";
+import SectionModeSwitch from "@/components/content/SectionModeSwitch.astro";
+import { getStock, type Section as SectionEntry } from "@/utils/content.ts";
+import { budgetBands, emiBands, emiTerms, carCount, type Band } from "@/utils/sections.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry. */
+  section: SectionEntry;
+  /** How the bands are shown. */
+  variant?: string;
+  /** Colour theme of the section. */
+  theme?: ComponentProps<typeof Section>["theme"];
+};
+
+const { render = true, section, variant = "default", theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const d = section.data;
+
+const stock = await getStock();
+const [allPrices, allEmis, terms] = await Promise.all([budgetBands(stock), emiBands(stock), emiTerms()]);
+const prices = allPrices.filter((b) => b.count > 0);
+const emis = allEmis.filter((b) => b.count > 0);
+const most = (list: Band[]) => Math.max(...list.map((b) => b.count));
+const priceMost = most(prices);
+const emiMost = most(emis);
+const compact = variant === "compact";
+---
+
+<Section render={render && prices.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6" id={d.anchor} animate>
+  <SectionIntro eyebrow={d.eyebrow} heading={d.heading} subheading={d.subheading} />
+  <SectionModeSwitch>
+    <ul class:list={["budget-browse_list", compact && "compact"]} aria-label="Budget by total price">
+      {
+        prices.map((b) => (
+          <li>
+            <a class="budget-browse_card" href={b.href} style={`--_share: ${b.count / priceMost}`}>
+              <span class="budget-browse_top">
+                <span class="budget-browse_count">{carCount(b.count)}</span>
+                {b.count === priceMost && !compact && <span class="budget-browse_tag">Most choice</span>}
+              </span>
+              <span class="budget-browse_label">{compact ? b.short : b.label}</span>
+              {b.note && !compact && <span class="budget-browse_note">{b.note}</span>}
+              <span class="budget-browse_meter" aria-hidden="true" />
+              <Icon name="arrow-right" weight="bold" class="budget-browse_arrow" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div slot="emi" class="budget-browse_emi">
+      <ul class:list={["budget-browse_list", "emi", compact && "compact"]} aria-label="Budget by monthly EMI">
+        {
+          emis.map((b) => (
+            <li>
+              <a class="budget-browse_card" href={b.href} style={`--_share: ${b.count / emiMost}`}>
+                <span class="budget-browse_top">
+                  <span class="budget-browse_count">{carCount(b.count)}</span>
+                </span>
+                <span class="budget-browse_label">{b.short}</span>
+                {b.note && !compact && <span class="budget-browse_note">{b.note}</span>}
+                <span class="budget-browse_meter" aria-hidden="true" />
+                <Icon name="arrow-right" weight="bold" class="budget-browse_arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="budget-browse_terms">{terms}</p>
+    </div>
+  </SectionModeSwitch>
+</Section>
+
+<style is:global>
+  @layer components {
+    .budget-browse_list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+      margin: var(--space-2) 0 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-3);
+      }
+
+      @media (width >= 62rem) {
+        &.emi {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      &.compact .budget-browse_card {
+        min-height: 0;
+        padding: var(--space-3);
+      }
+    }
+
+    .budget-browse_card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      height: 100%;
+      min-height: 8.5rem;
+      padding: var(--space-4);
+      overflow: hidden;
+      border-radius: var(--radius-large);
+      background-color: var(--background-2);
+      border: var(--border-width) solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition:
+        border-color var(--hover-duration) var(--hover-ease),
+        box-shadow var(--hover-duration) var(--hover-ease);
+
+      @media (width >= 48rem) {
+        min-height: 10rem;
+        padding: var(--space-5);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--border-strong);
+          box-shadow: 0 1.25rem 2.5rem -1.75rem var(--shadow-color);
+        }
+
+        &:hover .budget-browse_arrow {
+          background-color: var(--text);
+          color: var(--background);
+        }
+      }
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: var(--focus-offset);
+      }
+    }
+
+    .budget-browse_top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: auto;
+      padding-bottom: var(--space-3);
+    }
+
+    .budget-browse_count {
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .budget-browse_tag {
+      padding: 0.2em 0.6em;
+      border-radius: var(--radius-round);
+      background-color: var(--accent-background);
+      color: var(--accent-text);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-bold);
+      line-height: 1.3;
+    }
+
+    .budget-browse_label {
+      font-family: var(--secondary-family);
+      font-size: var(--h4);
+      font-weight: var(--secondary-black);
+      line-height: 1.1;
+      letter-spacing: var(--letter-spacing-tight);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .budget-browse_note {
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .budget-browse_meter {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 0.25rem;
+      width: calc(var(--_share) * 100%);
+      background-color: var(--positive-text);
+      opacity: 0.85;
+    }
+
+    .budget-browse_arrow {
+      position: absolute;
+      top: var(--space-3);
+      right: var(--space-3);
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0.55rem;
+      border-radius: var(--radius-round);
+      background-color: var(--background-3);
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        color var(--hover-duration) var(--hover-ease);
+    }
+
+    .budget-browse_emi {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .budget-browse_terms {
+      margin: 0;
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+    }
+  }
+</style>

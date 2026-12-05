@@ -1,0 +1,367 @@
+---
+/**
+ * The free Member ID sign-up, on the site's one lead form (LeadForm), in two
+ * versions: `new-car` asks for the model and buying plans (the member-price
+ * request on a partner page); `membership` asks only who you are and what
+ * you are after.
+ *
+ * There is no backend yet. Just before sending, the script gives the visitor
+ * a provisional reference (GZ-M-1234) that rides along in the WhatsApp
+ * message; the thank-you panel then shows it on a member card.
+ * TODO(backend): pass `action` (POST /api/members) once the Worker exists.
+ * LeadForm posts every field there as JSON, with ref, source and partner from
+ * the hidden fields; the Worker should store the lead, issue the real
+ * sequential Member ID and send it by WhatsApp, and the panel should then
+ * show that ID instead of the provisional one.
+ */
+import LeadForm from "@/components/content/LeadForm.astro";
+import LeadFormPhone from "@/components/content/LeadFormPhone.astro";
+import LeadFormChips from "@/components/content/LeadFormChips.astro";
+import Fieldset from "@/components/form/Fieldset.astro";
+import Input from "@/components/form/Input.astro";
+import Select from "@/components/form/Select.astro";
+import Icon from "@/components/media/Icon.astro";
+import MembershipCard from "@/components/content/MembershipCard.astro";
+import { getSettings } from "@/utils/content.ts";
+
+type Model = { value: string; label: string; model: string; brand: string; price: string; benefit: string; showroom: string };
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The anchor other links jump to. */
+  id?: string;
+  /** The models offered in the model select. */
+  models?: Model[];
+  /** The model chosen at first, by its id. */
+  selected?: string;
+  /** The partner the request is for, sent with the form. */
+  partner?: string;
+  /** The page the request came from. Kept for callers; LeadForm adds the page itself. */
+  pageUrl?: string;
+  /** Which questions it asks: a new-car member price, or plain sign-up. */
+  variant?: "new-car" | "membership";
+  /** Where the form posts once the backend exists. */
+  action?: string;
+}
+
+const { render = true, id = "member-price", models = [], selected, partner = "", variant = "new-car", action } = Astro.props;
+
+const settings = await getSettings();
+const newCar = variant === "new-car";
+const reply = (settings.responseTime ?? "usually within minutes").replace(/^usually replies /i, "usually ").replace(/\.$/, "");
+const config = JSON.stringify({ models });
+const options = models.map((m) => ({ value: m.value, label: m.label }));
+---
+
+{
+  render && (
+    <div class:list={["member-form_wrap", variant]} data-member-form={config}>
+      <LeadForm
+        id={id}
+        name={newCar ? "member-price" : "membership"}
+        intro={newCar ? "I'd like my free Member ID and the member price on a new car." : "I'd like my free Ground Zero Member ID."}
+        submitLabel={newCar ? "Get my member price" : "Get my free Member ID"}
+        successTitle="You're nearly a member"
+        endpoint={action}
+        nextSteps={[
+          "Tap send in WhatsApp. Your details are already typed in.",
+          `We reply with your Member ID${newCar ? " and the exact member benefit on your model" : ""}, ${reply}.`,
+          newCar
+            ? "We book at the partner showroom with your Member ID, and the benefit comes off your final invoice."
+            : "Quote your Member ID for the new-car member benefit and early access to fresh stock.",
+        ]}
+      >
+        <input type="hidden" name="ref" value="" data-lead-label="Reference" />
+        <input type="hidden" name="source" value={newCar ? "new-car-member-price" : "membership"} />
+        <input type="hidden" name="partner" value={partner} />
+
+        <Fieldset legend="Your details" legendStyle="hidden" variant="columns">
+          <Input
+            label="Your name"
+            name="name"
+            autocomplete="name"
+            autocapitalize="words"
+            placeholder="e.g. Rahul Bora"
+            minlength={2}
+            required
+            error="Please tell us your name."
+            data-lead-label="Name"
+          />
+          <LeadFormPhone hint="Your Member ID comes to this number on WhatsApp." />
+        </Fieldset>
+
+        {newCar ? (
+          <Fieldset legend="The car" legendStyle="hidden">
+            <div class="member-form_model">
+              <Select
+                label="Which model?"
+                name="model"
+                required
+                value={selected}
+                placeholder="Choose a model"
+                options={options}
+                error="Choose the model you're interested in."
+                data-lead-label="Model"
+              />
+              <p class="member-form_choice" hidden aria-live="polite" />
+            </div>
+            <Input
+              label="Variant or fuel (optional)"
+              name="preference"
+              placeholder="e.g. VXi AMT, CNG, or not sure"
+              autocomplete="off"
+              data-lead-label="Variant or fuel"
+            />
+          </Fieldset>
+        ) : (
+          <Fieldset legend="More about you" legendStyle="hidden" variant="columns">
+            <Input
+              label="Town (optional)"
+              name="town"
+              placeholder="e.g. Golaghat, Dergaon"
+              autocomplete="address-level2"
+              autocapitalize="words"
+              data-lead-label="Town"
+            />
+            <Select
+              label="New car in mind? (optional)"
+              name="model"
+              placeholder="Not right now"
+              options={[{ value: "none", label: "Not right now" }, ...options]}
+              data-lead-label="New car in mind"
+            />
+          </Fieldset>
+        )}
+
+        {newCar ? (
+          <>
+            <LeadFormChips
+              legend="When are you planning to buy?"
+              name="timeline"
+              options={[
+                { value: "this-month", label: "This month" },
+                { value: "1-3-months", label: "In 1–3 months" },
+                { value: "exploring", label: "Just exploring" },
+              ]}
+            />
+            <div class="member-form_exchange">
+              <LeadFormChips
+                legend="Exchanging your old car?"
+                name="exchange"
+                options={[
+                  { value: "yes", label: "Yes" },
+                  { value: "no", label: "No" },
+                ]}
+              />
+              <p class="lead-form_tip member-form_exchange-note">
+                <Icon name="arrows-left-right" weight="bold" />
+                <span>
+                  Good idea: we'll value it too, so you can compare with the showroom's exchange offer.{" "}
+                  <a href="/sell-your-car">Get your car's price first</a>
+                </span>
+              </p>
+            </div>
+          </>
+        ) : (
+          <LeadFormChips
+            legend="What are you after?"
+            name="interest"
+            multiple
+            options={[
+              { value: "new-car", label: "A new car" },
+              { value: "used-car", label: "A used car" },
+              { value: "selling", label: "Selling my car" },
+            ]}
+          />
+        )}
+
+        <div slot="success" class="member-form_success">
+          <MembershipCard memberId="GZ-M-0000" holder="Your name" />
+          <p class="member-form_ref">
+            Your provisional reference is <strong data-member-ref>GZ-M-0000</strong>. It becomes your Member ID once we
+            confirm it on WhatsApp.
+          </p>
+          <a class="member-form_sell" href="/sell-your-car" hidden data-member-sell>
+            <Icon name="arrows-left-right" weight="bold" /> Exchanging? Get your old car's price
+          </a>
+        </div>
+      </LeadForm>
+    </div>
+  )
+}
+
+<script>
+  import { mount } from "@/utils/mount.ts";
+
+  type Model = { value: string; label: string; model: string; brand: string; price: string; benefit: string; showroom: string };
+
+  const motionOk = () => matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+  /** A provisional reference: GZ-M- and four digits. */
+  const newRef = () => {
+    const n = new Uint16Array(1);
+    crypto.getRandomValues(n);
+    return `GZ-M-${1000 + (n[0] % 9000)}`;
+  };
+
+  mount("[data-member-form]", (root, signal) => {
+    const { models = [] }: { models: Model[] } = JSON.parse((root as HTMLElement).dataset.memberForm ?? "{}");
+    const lead = root.querySelector<HTMLElement>("[data-lead-form]");
+    const form = lead?.querySelector<HTMLFormElement>("form");
+    if (!lead || !form) return;
+    const select = form.querySelector<HTMLSelectElement>('select[name="model"]');
+    const choice = form.querySelector<HTMLElement>(".member-form_choice");
+    const refField = form.querySelector<HTMLInputElement>('input[name="ref"]');
+    const byId = new Map(models.map((m) => [m.value, m]));
+
+    // The model's price and benefit, under the select.
+    const describe = () => {
+      if (!select || !choice) return;
+      const m = byId.get(select.value);
+      choice.hidden = !m;
+      choice.textContent = m
+        ? `${m.brand} ${m.model} · ${m.showroom} · Ex-showroom ${m.price}${m.benefit ? ` · Member benefit ${m.benefit}` : ""}`
+        : "";
+    };
+
+    const choose = (value: string) => {
+      if (!select || !byId.has(value)) return;
+      select.value = value;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      const url = new URL(location.href);
+      url.searchParams.set("model", value);
+      history.replaceState(history.state, "", url);
+    };
+
+    select?.addEventListener("change", describe, { signal });
+    const fromUrl = new URL(location.href).searchParams.get("model");
+    if (fromUrl) choose(fromUrl);
+    describe();
+
+    // "Get member price" on a model card: choose it, then bring the form in.
+    document.addEventListener(
+      "click",
+      (e) => {
+        const link = (e.target as Element | null)?.closest<HTMLElement>("[data-member-model], [data-member-jump]");
+        if (!link) return;
+        e.preventDefault();
+        if (link.dataset.memberModel) choose(link.dataset.memberModel);
+        lead.scrollIntoView({ behavior: motionOk() ? "smooth" : "auto", block: "start" });
+        const first = form.querySelector<HTMLInputElement>('input[name="name"]');
+        window.setTimeout(() => first?.focus({ preventScroll: true }), motionOk() ? 500 : 0);
+      },
+      { signal },
+    );
+
+    // The reference goes into the message, so it is set before LeadForm reads the fields.
+    lead.addEventListener(
+      "lead-before-send",
+      () => {
+        if (refField) refField.value = newRef();
+      },
+      { signal },
+    );
+
+    // The thank-you panel: the reference on the card, under the visitor's name.
+    lead.addEventListener(
+      "lead-sent",
+      () => {
+        const ref = refField?.value ?? "";
+        const name = String(new FormData(form).get("name") ?? "").trim();
+        lead.querySelectorAll("[data-member-ref], .member-card_id").forEach((el) => (el.textContent = ref));
+        const holder = lead.querySelector(".member-card_holder");
+        if (holder && name) holder.textContent = name;
+        const card = lead.querySelector<HTMLElement>(".member-card_card");
+        card?.setAttribute("aria-label", `Ground Zero member card, provisional reference ${ref}`);
+        const sell = lead.querySelector<HTMLElement>("[data-member-sell]");
+        if (sell) sell.hidden = form.querySelector<HTMLInputElement>('input[name="exchange"]:checked')?.value !== "yes";
+      },
+      { signal },
+    );
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    .member-form_wrap {
+      width: 100%;
+    }
+
+    .member-form_model {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .member-form_choice {
+      margin: 0;
+      padding: 0.6em 0.9em;
+      border-radius: var(--radius-small);
+      background-color: var(--accent-soft-background);
+      color: var(--accent-soft-text);
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      line-height: 1.4;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    .member-form_exchange {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .member-form_exchange-note {
+      & a {
+        color: inherit;
+        font-weight: var(--primary-semibold);
+        text-underline-offset: 0.2em;
+      }
+
+      .member-form_exchange:not(:has(input[name="exchange"][value="yes"]:checked)) & {
+        display: none;
+      }
+    }
+
+    /* The thank-you panel's member card and reference */
+
+    .member-form_success {
+      display: grid;
+      gap: var(--space-3);
+      width: 100%;
+
+      & .member-card_wrap {
+        max-width: 24rem;
+        margin-inline: 0;
+      }
+    }
+
+    .member-form_ref {
+      margin: 0;
+      font-size: var(--text-small);
+      color: var(--text-2);
+
+      & strong {
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+    }
+
+    .member-form_sell {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      min-height: 2.75rem;
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+      color: var(--link-text);
+
+      &[hidden] {
+        display: none;
+      }
+    }
+  }
+</style>

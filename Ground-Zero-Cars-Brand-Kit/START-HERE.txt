@@ -1,0 +1,23 @@
+Ground Zero Cars
+Website and social logo assets
+
+WEBSITE NAVBAR
+Use ground-zero-cars-navbar.svg on light backgrounds.
+Use ground-zero-cars-navbar-dark.svg on dark backgrounds.
+Both versions have transparent backgrounds. The matching PNGs are
+1,064 × 352 px. Set the display width and let the height scale.
+
+INSTAGRAM PROFILE
+Upload ground-zero-cars-instagram.png (1,080 × 1,080 px).
+The car silhouette and GZ monogram are centered for Instagram's
+circular crop. The matching SVG is the editable vector version.
+
+FAVICON
+Use ground-zero-cars-favicon.svg for the scalable browser icon and
+ground-zero-cars-favicon.ico for the ICO fallback (16, 32, 48, 64 px).
+
+SOURCE
+These vector outlines were redrawn from the supplied screenshot.
+The SVGs can be opened in Illustrator and have no font dependencies.
+Include the original SVG and Illustrator file with the handoff if
+you want the recipient to have the original brand artwork as well.

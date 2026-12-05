@@ -1,0 +1,96 @@
+---
+/**
+ * Figures that prove a point: each section item's `value` large, its title
+ * under it and its text below that. Variants: `default` (a row divided by
+ * hairlines) and `cards` (each figure on a card).
+ */
+import type { ComponentProps } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import SectionIntro from "@/components/content/SectionIntro.astro";
+import type { Section as SectionEntry, SectionItem } from "@/utils/content.ts";
+
+type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+  /** The section entry. */
+  section: SectionEntry;
+  /** The figures. */
+  items: SectionItem[];
+  /** How the figures are laid out. */
+  variant?: string;
+  /** Colour theme of the section. */
+  theme?: ComponentProps<typeof Section>["theme"];
+};
+
+const { render = true, section, items, variant = "default", theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const d = section.data;
+const figures = items.filter((i) => i.data.value);
+---
+
+<Section render={render && figures.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6" id={d.anchor} animate>
+  <SectionIntro eyebrow={d.eyebrow} heading={d.heading} subheading={d.subheading} buttonLabel={d.buttonLabel} buttonHref={d.buttonHref} variant="split" />
+  <dl class:list={["stats_wrap", variant === "cards" && "cards"]}>
+    {
+      figures.map((item) => (
+        <div class="stats_item">
+          <dt class="stats_label">{item.data.title}</dt>
+          <dd class="stats_value">{item.data.value}</dd>
+          {item.data.text && <dd class="stats_text">{item.data.text}</dd>}
+        </div>
+      ))
+    }
+  </dl>
+</Section>
+
+<style is:global>
+  @layer components {
+    .stats_wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5) var(--site-gutter);
+      width: 100%;
+      margin: 0;
+
+      @media (width >= 62rem) {
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      }
+
+      &.cards .stats_item {
+        padding: var(--space-5);
+        border: var(--border-width) solid var(--border);
+        border-radius: var(--radius-large);
+        background-color: var(--background-2);
+      }
+    }
+
+    .stats_item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-top: var(--space-4);
+      border-top: var(--border-width) solid var(--border-strong);
+    }
+
+    .stats_label {
+      order: 2;
+      font-size: var(--text-small);
+      font-weight: var(--primary-semibold);
+    }
+
+    .stats_value {
+      order: 1;
+      margin: 0;
+      font-family: var(--secondary-family);
+      font-size: var(--h1);
+      font-weight: var(--secondary-black);
+      line-height: 1;
+      letter-spacing: var(--letter-spacing-tighter);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stats_text {
+      order: 3;
+      margin: 0;
+      font-size: var(--text-xsmall);
+      color: var(--text-2);
+    }
+  }
+</style>
