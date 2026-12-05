@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","central-locking","manual-ac","power-windows","electric-orvm","music-system","steering-controls"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/tata-tiago-1.jpg","alt":"Arizona Blue Tata Tiago, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/tata-tiago-1.png","alt":"Arizona Blue Tata Tiago, front three quarter view (representative photo)"}
+photoCredit: "Soorja007, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Tiago_Test_Drive_Car_Bengaluru.jpg"
+photos: [{"src":"../../assets/cms/cars/tata-tiago-1.jpg","alt":"Tata Tiago, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-25"

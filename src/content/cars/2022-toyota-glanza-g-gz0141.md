@@ -66,7 +66,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["six-airbags","abs-ebd","rear-parking-sensors","rear-camera","isofix","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","keyless-entry","push-start","touchscreen","android-auto","music-system","steering-controls","connected-car","alloy-wheels","led-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/toyota-glanza-1.jpg","alt":"Insta Blue Toyota Glanza, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/toyota-glanza-1.png","alt":"Insta Blue Toyota Glanza, front three quarter view (representative photo)"}
+photoCredit: "YouTuber MK, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Toyota_Glanza.jpg"
+photos: [{"src":"../../assets/cms/cars/toyota-glanza-1.jpg","alt":"Toyota Glanza, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-01"

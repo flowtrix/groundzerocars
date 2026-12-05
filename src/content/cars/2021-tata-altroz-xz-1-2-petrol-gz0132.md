@@ -69,7 +69,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","isofix","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","keyless-entry","push-start","cruise-control","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/tata-altroz-1.jpg","alt":"High Street Gold Tata Altroz, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/tata-altroz-1.png","alt":"High Street Gold Tata Altroz, front three quarter view (representative photo)"}
+photoCredit: "Dairokkan9, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Tata_Altroz_front_20230617.jpg\nDairokkan9, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Tata_Altroz_rear_20230617.jpg"
+photos: [{"src":"../../assets/cms/cars/tata-altroz-1.jpg","alt":"Tata Altroz, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/tata-altroz-2.jpg","alt":"Tata Altroz, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-09-29"

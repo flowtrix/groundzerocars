@@ -63,7 +63,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-camera","isofix","central-locking","climate-control","power-windows","electric-orvm","keyless-entry","push-start","touchscreen","android-auto","music-system","steering-controls","connected-car","alloy-wheels","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/tata-nexon-ev-1.jpg","alt":"Signature Teal Blue Tata Nexon EV, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/tata-nexon-ev-1.png","alt":"Signature Teal Blue Tata Nexon EV, front three quarter view (representative photo)"}
+photoCredit: "DriveSpark, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2020_Tata_Nexon_EV_(India)_front_view.png"
+photos: [{"src":"../../assets/cms/cars/tata-nexon-ev-1.jpg","alt":"Tata Nexon EV, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-10-19"

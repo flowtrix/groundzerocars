@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","rear-camera","isofix","central-locking","manual-ac","rear-ac-vents","power-windows","electric-orvm","sunroof","keyless-entry","push-start","cruise-control","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/hyundai-verna-1.jpg","alt":"Typhoon Silver Hyundai Verna, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/hyundai-verna-1.png","alt":"Typhoon Silver Hyundai Verna, front three quarter view (representative photo)"}
+photoCredit: "The Drivers Hub, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2020_Hyundai_Verna_SX(O)_1.5_Diesel_front_view_(India).png"
+photos: [{"src":"../../assets/cms/cars/hyundai-verna-1.jpg","alt":"Hyundai Verna, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-10-30"

@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","central-locking","manual-ac","power-windows","electric-orvm","keyless-entry","touchscreen","android-auto","music-system","steering-controls"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/maruti-suzuki-s-presso-1.jpg","alt":"Solid Sizzle Orange Maruti Suzuki S-Presso, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/maruti-suzuki-s-presso-1.png","alt":"Solid Sizzle Orange Maruti Suzuki S-Presso, front three quarter view (representative photo)"}
+photoCredit: "RL GNZLZ, CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Suzuki_S-presso_1.0_GLX_Adventure_2021.jpg\nHaysnawri10, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2023_Suzuki_S-Presso_02.jpg"
+photos: [{"src":"../../assets/cms/cars/maruti-suzuki-s-presso-1.jpg","alt":"Maruti Suzuki S-Presso, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/maruti-suzuki-s-presso-2.jpg","alt":"Maruti Suzuki S-Presso, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-10-14"

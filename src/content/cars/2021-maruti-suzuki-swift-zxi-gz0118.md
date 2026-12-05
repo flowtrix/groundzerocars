@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","isofix","central-locking","climate-control","power-windows","electric-orvm","keyless-entry","push-start","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","fog-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/maruti-suzuki-swift-1.jpg","alt":"Pearl Metallic Lucent Orange Maruti Suzuki Swift, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/maruti-suzuki-swift-1.png","alt":"Pearl Metallic Lucent Orange Maruti Suzuki Swift, front three quarter view (representative photo)"}
+photoCredit: "PageOrganizer, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2020_Suzuki_Swift_GL_(A2L,_5-door_hatchback).png"
+photos: [{"src":"../../assets/cms/cars/maruti-suzuki-swift-1.jpg","alt":"Maruti Suzuki Swift, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-09-08"

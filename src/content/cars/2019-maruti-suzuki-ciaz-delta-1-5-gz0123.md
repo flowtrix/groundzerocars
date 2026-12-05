@@ -68,7 +68,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","keyless-entry","cruise-control","music-system","steering-controls","alloy-wheels"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/maruti-suzuki-ciaz-1.jpg","alt":"Pearl Metallic Dignity Brown Maruti Suzuki Ciaz, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/maruti-suzuki-ciaz-1.png","alt":"Pearl Metallic Dignity Brown Maruti Suzuki Ciaz, front three quarter view (representative photo)"}
+photoCredit: "Jason Lawrence from New York, CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Suzuki_Ciaz_(53580810275).jpg\nKmCars, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2021_Suzuki_Ciaz_rear.jpg"
+photos: [{"src":"../../assets/cms/cars/maruti-suzuki-ciaz-1.jpg","alt":"Maruti Suzuki Ciaz, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/maruti-suzuki-ciaz-2.jpg","alt":"Maruti Suzuki Ciaz, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-09-17"

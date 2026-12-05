@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["central-locking","manual-ac","power-windows"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/maruti-suzuki-wagon-r-1.jpg","alt":"Silky Silver Maruti Suzuki Wagon R, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/maruti-suzuki-wagon-r-1.png","alt":"Silky Silver Maruti Suzuki Wagon R, front three quarter view (representative photo)"}
+photoCredit: "Alex Neman, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2018_Suzuki_Karimun_Wagon_R_GL_(front).jpg\nAlex Neman, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2018_Suzuki_Karimun_Wagon_R_GL_(rear).jpg"
+photos: [{"src":"../../assets/cms/cars/maruti-suzuki-wagon-r-1.jpg","alt":"Maruti Suzuki Wagon R, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/maruti-suzuki-wagon-r-2.jpg","alt":"Maruti Suzuki Wagon R, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-10"

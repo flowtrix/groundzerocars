@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["abs-ebd","rear-parking-sensors","manual-ac"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/maruti-suzuki-eeco-1.jpg","alt":"Solid White Maruti Suzuki Eeco, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/maruti-suzuki-eeco-1.png","alt":"Solid White Maruti Suzuki Eeco, front three quarter view (representative photo)"}
+photoCredit: "Bams siblings, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:White_Maruti_Eeco_01.jpg"
+photos: [{"src":"../../assets/cms/cars/maruti-suzuki-eeco-1.jpg","alt":"Maruti Suzuki Eeco, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-10-02"

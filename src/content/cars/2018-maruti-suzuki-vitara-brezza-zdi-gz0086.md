@@ -69,7 +69,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","central-locking","climate-control","power-windows","electric-orvm","keyless-entry","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/maruti-suzuki-vitara-brezza-1.jpg","alt":"Granite Grey Maruti Suzuki Vitara Brezza, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/maruti-suzuki-vitara-brezza-1.png","alt":"Granite Grey Maruti Suzuki Vitara Brezza, front three quarter view (representative photo)"}
+photoCredit: "Ank Kumar, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Maruti_Suzuki%27s_Vitara_Brezza_ZDi_Plus_compact_SUV_(Ank_Kumar,_Infosys_Limited)_01.jpg\nAnk Kumar, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Maruti_Suzuki%27s_Vitara_Brezza_ZDi_Plus_compact_SUV_(rear).jpg"
+photos: [{"src":"../../assets/cms/cars/maruti-suzuki-vitara-brezza-1.jpg","alt":"Maruti Suzuki Vitara Brezza, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/maruti-suzuki-vitara-brezza-2.jpg","alt":"Maruti Suzuki Vitara Brezza, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-10"

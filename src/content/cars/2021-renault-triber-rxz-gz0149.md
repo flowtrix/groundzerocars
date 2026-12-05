@@ -69,7 +69,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","rear-camera","central-locking","manual-ac","rear-ac-vents","power-windows","keyless-entry","push-start","touchscreen","android-auto","music-system","steering-controls","led-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/renault-triber-1.jpg","alt":"Metal Mustard Renault Triber, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/renault-triber-1.png","alt":"Metal Mustard Renault Triber, front three quarter view (representative photo)"}
+photoCredit: "Hindi DriveSpark, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Renault_Triber_(5).jpg"
+photos: [{"src":"../../assets/cms/cars/renault-triber-1.jpg","alt":"Renault Triber, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-10-23"

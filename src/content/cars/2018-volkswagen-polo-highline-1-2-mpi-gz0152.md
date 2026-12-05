@@ -68,7 +68,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","central-locking","climate-control","power-windows","electric-orvm","keyless-entry","cruise-control","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","fog-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/volkswagen-polo-1.jpg","alt":"Flash Red Volkswagen Polo, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/volkswagen-polo-1.png","alt":"Flash Red Volkswagen Polo, front three quarter view (representative photo)"}
+photoCredit: "TheDriversHub, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Polo_GT_TSI_(India)_front_view.png"
+photos: [{"src":"../../assets/cms/cars/volkswagen-polo-1.jpg","alt":"Volkswagen Polo, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-09-06"

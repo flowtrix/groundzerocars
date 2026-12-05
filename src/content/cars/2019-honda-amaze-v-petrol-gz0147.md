@@ -66,7 +66,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","isofix","rear-parking-sensors","central-locking","climate-control","power-windows","electric-orvm","keyless-entry","push-start","music-system","steering-controls","alloy-wheels","fog-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/honda-amaze-1.jpg","alt":"Radiant Red Metallic Honda Amaze, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/honda-amaze-1.png","alt":"Radiant Red Metallic Honda Amaze, front three quarter view (representative photo)"}
+photoCredit: "Agratsa, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Honda_Amaze_(front).png\nAgratsa, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Honda_Amaze_2018_(rear)_in_Uttar_Pradesh.jpg"
+photos: [{"src":"../../assets/cms/cars/honda-amaze-1.jpg","alt":"Honda Amaze, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/honda-amaze-2.jpg","alt":"Honda Amaze, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-09-14"

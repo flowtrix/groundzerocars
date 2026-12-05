@@ -65,7 +65,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["abs-ebd","isofix","central-locking","manual-ac","rear-ac-vents","power-windows","electric-orvm","sunroof","touchscreen","android-auto","music-system","steering-controls","connected-car","alloy-wheels","led-lamps","fog-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/mahindra-xuv700-1.jpg","alt":"Everest White Mahindra XUV700, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/mahindra-xuv700-1.png","alt":"Everest White Mahindra XUV700, front three quarter view (representative photo)"}
+photoCredit: "DriveSpark, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2021_Mahindra_XUV700_2.2_AX7_(India)_front_view.png\nDriveSpark, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2021_Mahindra_XUV700_2.2_AX7_(India)_rear_view.png"
+photos: [{"src":"../../assets/cms/cars/mahindra-xuv700-1.jpg","alt":"Mahindra XUV700, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/mahindra-xuv700-2.jpg","alt":"Mahindra XUV700, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-10-26"

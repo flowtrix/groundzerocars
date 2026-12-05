@@ -66,7 +66,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","isofix","central-locking","manual-ac","power-windows","electric-orvm","cruise-control","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/mahindra-thar-1.jpg","alt":"Red Rage Mahindra Thar, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/mahindra-thar-1.png","alt":"Red Rage Mahindra Thar, front three quarter view (representative photo)"}
+photoCredit: "Ank Kumar, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Mahindra_Thar_SUV_in_%22Red_Rage%22_color_at_Ashiana_Brahmanda,_East_Singbhum_India_(Ank_Kumar,_Infosys_limited)_02_(cropped).jpg\nAnk Kumar, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Mahindra_Thar_SUV_in_%22Red_Rage%22_color_at_Ashiana_Brahmanda,_East_Singbhum_India_(Ank_Kumar,_Infosys_limited)_01.jpg"
+photos: [{"src":"../../assets/cms/cars/mahindra-thar-1.jpg","alt":"Mahindra Thar, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/mahindra-thar-2.jpg","alt":"Mahindra Thar, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-09-03"

@@ -68,7 +68,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","rear-camera","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","keyless-entry","push-start","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/hyundai-elite-i20-1.jpg","alt":"Fiery Red Hyundai Elite i20, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/hyundai-elite-i20-1.png","alt":"Fiery Red Hyundai Elite i20, front three quarter view (representative photo)"}
+photoCredit: "Jakub CA, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Hyundai_i20_(GB-IB;_2014).jpg\nJakub CA, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Hyundai_i20_(GB-IB;_2014)_rear.jpg"
+photos: [{"src":"../../assets/cms/cars/hyundai-elite-i20-1.jpg","alt":"Hyundai Elite i20, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/hyundai-elite-i20-2.jpg","alt":"Hyundai Elite i20, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-10"

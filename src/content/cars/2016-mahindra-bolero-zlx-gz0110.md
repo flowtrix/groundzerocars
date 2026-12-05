@@ -66,7 +66,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["central-locking","manual-ac","power-windows","keyless-entry","music-system"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/mahindra-bolero-1.jpg","alt":"Diamond White Mahindra Bolero, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/mahindra-bolero-1.png","alt":"Diamond White Mahindra Bolero, front three quarter view (representative photo)"}
+photoCredit: "RaNK001, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Mahindra_Bolero_ZLX.jpg"
+photos: [{"src":"../../assets/cms/cars/mahindra-bolero-1.jpg","alt":"Mahindra Bolero, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-10"

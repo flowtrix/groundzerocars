@@ -29,3 +29,8 @@ pnpm-debug.log*
 
 # Raw source material (Instagram downloads, recordings) stays local
 _source/
+
+# Licensed Commons photos: the build uses the copies in src/assets/cms/cars;
+# sources and credits are in cms/media/commons/credits.json
+cms/media/commons/originals/
+cms/media/commons/cutouts/

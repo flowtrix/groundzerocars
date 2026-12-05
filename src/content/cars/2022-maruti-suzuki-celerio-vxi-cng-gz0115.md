@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","central-locking","manual-ac","power-windows","electric-orvm"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/maruti-suzuki-celerio-1.jpg","alt":"Speedy Blue Maruti Suzuki Celerio, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/maruti-suzuki-celerio-1.png","alt":"Speedy Blue Maruti Suzuki Celerio, front three quarter view (representative photo)"}
+photoCredit: "Exhibit Magazine, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2021_Maruti_Suzuki_Celerio_ZXi_(India)_front_view_01.png\nExhibit Magazine, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2021_Maruti_Suzuki_Celerio_ZXi_(India)_rear_view.png"
+photos: [{"src":"../../assets/cms/cars/maruti-suzuki-celerio-1.jpg","alt":"Maruti Suzuki Celerio, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/maruti-suzuki-celerio-2.jpg","alt":"Maruti Suzuki Celerio, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-10"

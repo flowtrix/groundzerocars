@@ -68,7 +68,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","rear-camera","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","keyless-entry","push-start","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/nissan-magnite-1.jpg","alt":"Flare Garnet Red Nissan Magnite, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/nissan-magnite-1.png","alt":"Flare Garnet Red Nissan Magnite, front three quarter view (representative photo)"}
+photoCredit: "Hindi DriveSpark, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2020_Nissan_Magnite_front_view_(India)_01.png\nAndra Febrian, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2021_Nissan_Magnite_Premium_(Indonesia)_rear_view.jpg"
+photos: [{"src":"../../assets/cms/cars/nissan-magnite-1.jpg","alt":"Nissan Magnite, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/nissan-magnite-2.jpg","alt":"Nissan Magnite, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-30"

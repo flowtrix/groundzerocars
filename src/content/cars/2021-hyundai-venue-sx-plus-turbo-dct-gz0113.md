@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","rear-camera","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","sunroof","keyless-entry","push-start","cruise-control","touchscreen","android-auto","music-system","steering-controls","connected-car","alloy-wheels","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/hyundai-venue-1.jpg","alt":"Denim Blue Hyundai Venue, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/hyundai-venue-1.png","alt":"Denim Blue Hyundai Venue, front three quarter view (representative photo)"}
+photoCredit: "MercurySable99, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2021_Hyundai_Venue_SE,_front_left,_08-24-2022.jpg\nBenespit, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:00_hyundai_venue_2.jpg"
+photos: [{"src":"../../assets/cms/cars/hyundai-venue-1.jpg","alt":"Hyundai Venue, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/hyundai-venue-2.jpg","alt":"Hyundai Venue, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-10"

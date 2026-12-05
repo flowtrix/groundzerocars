@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","rear-camera","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","sunroof","keyless-entry","push-start","cruise-control","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/hyundai-creta-1.jpg","alt":"Phantom Black Hyundai Creta, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/hyundai-creta-1.png","alt":"Phantom Black Hyundai Creta, front three quarter view (representative photo)"}
+photoCredit: "Dinkun Chen, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:HYUNDAI_CRETA_,_iX25_(SU2)_China_(14).jpg\nDinkun Chen, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:HYUNDAI_CRETA_,_iX25_(SU2)_China_(15).jpg"
+photos: [{"src":"../../assets/cms/cars/hyundai-creta-1.jpg","alt":"Hyundai Creta, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/hyundai-creta-2.jpg","alt":"Hyundai Creta, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-09-25"

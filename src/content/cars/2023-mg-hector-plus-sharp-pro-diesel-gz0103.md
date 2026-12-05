@@ -68,7 +68,6 @@ features: ["six-airbags","abs-ebd","rear-camera","rear-parking-sensors","isofix"
 highlights: "First owner\n6-seater with captain seats\n14-inch portrait touchscreen\nPanoramic sunroof"
 founderNote: "One of the best-kept Hector Pluses I have seen. First owner, full service history, and the captain seats make long family trips easy."
 cover: {"src":"../../assets/cms/cars/hector-plus-black-front-three-quarter.jpg","alt":"Black 2023 MG Hector Plus, front three-quarter view on a forest road"}
-cutout: {"src":"../../assets/cms/cars/hector-plus-black-front-three-quarter.png","alt":"Black 2023 MG Hector Plus, front three-quarter view on a forest road"}
 photos: [{"src":"../../assets/cms/cars/hector-plus-dashboard-touchscreen.jpg","alt":"Hector Plus dashboard with the 14-inch portrait touchscreen and tan trim"},{"src":"../../assets/cms/cars/hector-plus-tan-captain-seats.jpg","alt":"Tan leatherette captain seats in the second row of the Hector Plus"}]
 videoUrl: ""
 featured: true

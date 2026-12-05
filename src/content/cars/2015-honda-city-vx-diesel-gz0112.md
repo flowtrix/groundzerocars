@@ -68,7 +68,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-camera","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","leather-seats","sunroof","keyless-entry","push-start","cruise-control","music-system","steering-controls","alloy-wheels","fog-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/honda-city-1.jpg","alt":"White Orchid Pearl Honda City, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/honda-city-1.png","alt":"White Orchid Pearl Honda City, front three quarter view (representative photo)"}
+photoCredit: "OSX, Public domain — https://commons.wikimedia.org/wiki/File:2014_Honda_City_(GM6_MY14)_VTi_sedan_(2015-07-15)_01.jpg\nOSX, Public domain — https://commons.wikimedia.org/wiki/File:2014_Honda_City_(GM6_MY14)_VTi_sedan_(2015-07-15)_02.jpg"
+photos: [{"src":"../../assets/cms/cars/honda-city-1.jpg","alt":"Honda City, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/honda-city-2.jpg","alt":"Honda City, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-10"

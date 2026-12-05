@@ -68,7 +68,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","rear-camera","central-locking","climate-control","power-windows","electric-orvm","keyless-entry","push-start","cruise-control","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/mahindra-xuv300-1.jpg","alt":"Aquamarine Mahindra XUV300, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/mahindra-xuv300-1.png","alt":"Aquamarine Mahindra XUV300, front three quarter view (representative photo)"}
+photoCredit: "Wheel Wellz, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Mahindra_XUV300.jpg"
+photos: [{"src":"../../assets/cms/cars/mahindra-xuv300-1.jpg","alt":"Mahindra XUV300, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-10-11"

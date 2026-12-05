@@ -6,7 +6,7 @@ import type { ImageMetadata } from "astro";
 import { getStock, type Car } from "@/utils/content.ts";
 
 export type PhotoCategory = "Exterior" | "Interior" | "Engine" | "Flaws" | "Delivery";
-export type CarPhoto = { src: ImageMetadata; alt: string; category: PhotoCategory };
+export type CarPhoto = { src: ImageMetadata; alt: string; category: PhotoCategory; studio?: boolean };
 
 // Until photos carry their own category field, the alt text decides. First
 // rule that matches wins; anything else is an exterior shot.
@@ -26,9 +26,12 @@ export function carPhotos(car: Car): CarPhoto[] {
   const list = [car.data.cover, ...car.data.photos].filter(
     (p): p is { src: ImageMetadata; alt: string } => Boolean(p?.src),
   );
-  const photos = list
+  const photos: CarPhoto[] = list
     .filter((p) => (seen.has(p.src.src) ? false : (seen.add(p.src.src), true)))
     .map((p) => ({ ...p, category: photoCategory(p.alt) }));
+  // The studio cut-out leads, on its own clean stage, as the big sites do.
+  const cutout = (car.data as { cutout?: { src: ImageMetadata; alt: string } }).cutout;
+  if (cutout?.src && car.data.status !== "sold") photos.unshift({ ...cutout, category: "Exterior", studio: true });
   // A sold car leads with its delivery moment: the proof it went home.
   if (car.data.status === "sold") {
     const delivery = photos.filter((p) => p.category === "Delivery");

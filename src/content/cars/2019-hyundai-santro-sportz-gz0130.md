@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["abs-ebd","central-locking","manual-ac","rear-ac-vents","power-windows","electric-orvm","keyless-entry","touchscreen","android-auto","music-system"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/hyundai-santro-1.jpg","alt":"Imperial Beige Hyundai Santro, front view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/hyundai-santro-1.png","alt":"Imperial Beige Hyundai Santro, front view (representative photo)"}
+photoCredit: "Tandon21, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Hyundai_Santro_-_3rd_Gen_(2018)_-_AH2.jpg"
+photos: [{"src":"../../assets/cms/cars/hyundai-santro-1.jpg","alt":"Hyundai Santro, front view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-09-11"

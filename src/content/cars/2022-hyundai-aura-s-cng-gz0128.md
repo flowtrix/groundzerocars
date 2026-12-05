@@ -66,7 +66,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","central-locking","manual-ac","rear-ac-vents","power-windows","keyless-entry","music-system","steering-controls","led-lamps","fog-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/hyundai-aura-1.jpg","alt":"Titan Grey Hyundai Aura, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/hyundai-aura-1.png","alt":"Titan Grey Hyundai Aura, front three quarter view (representative photo)"}
+photoCredit: "RL GNZLZ from Chile, CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Hyundai_Grand_i10_Sedan_2022_(53703857804)_(cropped).jpg"
+photos: [{"src":"../../assets/cms/cars/hyundai-aura-1.jpg","alt":"Hyundai Aura, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-18"

@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","rear-camera","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","keyless-entry","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/hyundai-grand-i10-nios-1.jpg","alt":"Aqua Teal Hyundai Grand i10 Nios, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/hyundai-grand-i10-nios-1.png","alt":"Aqua Teal Hyundai Grand i10 Nios, front three quarter view (representative photo)"}
+photoCredit: "AIMHO'S REBELLION 8490s, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2021_Hyundai_Grand_i10_Nios_1.0AT_Standard_red_front_view_in_Brunei.jpg"
+photos: [{"src":"../../assets/cms/cars/hyundai-grand-i10-nios-1.jpg","alt":"Hyundai Grand i10 Nios, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-10"

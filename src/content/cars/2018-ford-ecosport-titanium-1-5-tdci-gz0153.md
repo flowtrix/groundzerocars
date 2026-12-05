@@ -66,7 +66,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","central-locking","climate-control","power-windows","electric-orvm","keyless-entry","push-start","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/ford-ecosport-1.jpg","alt":"Lightning Blue Ford EcoSport, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/ford-ecosport-1.png","alt":"Lightning Blue Ford EcoSport, front three quarter view (representative photo)"}
+photoCredit: "Vauxford, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2017_Ford_Ecosport.jpg"
+photos: [{"src":"../../assets/cms/cars/ford-ecosport-1.jpg","alt":"Ford EcoSport, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-10-09"

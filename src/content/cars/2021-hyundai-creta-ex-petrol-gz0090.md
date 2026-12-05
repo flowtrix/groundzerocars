@@ -68,7 +68,6 @@ features: ["dual-airbags","abs-ebd","rear-parking-sensors","manual-ac","rear-ac-
 highlights: "First owner\nAS-05 Golaghat registration"
 founderNote: "Delivered to a happy family in Golaghat."
 cover: {"src":"../../assets/cms/cars/creta-2021-white-front-three-quarter.jpg","alt":"White 2021 Hyundai Creta, front three-quarter view beside paddy fields"}
-cutout: {"src":"../../assets/cms/cars/creta-2021-white-front-three-quarter.png","alt":"White 2021 Hyundai Creta, front three-quarter view beside paddy fields"}
 photos: [{"src":"../../assets/cms/cars/creta-2021-white-side.jpg","alt":"Side view of the white Creta on a village road"},{"src":"../../assets/cms/cars/creta-2021-white-rear-three-quarter.jpg","alt":"Rear three-quarter view of the white Creta"},{"src":"../../assets/cms/cars/creta-2021-steering-wheel.jpg","alt":"Hyundai Creta steering wheel with mounted controls"},{"src":"../../assets/cms/cars/creta-handover-to-customer-golaghat.jpg","alt":"The founder handing over the white Creta to a customer wearing a gamosa"}]
 videoUrl: ""
 featured: false

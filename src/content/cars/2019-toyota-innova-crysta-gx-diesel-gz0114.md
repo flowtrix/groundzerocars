@@ -68,7 +68,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","central-locking","manual-ac","rear-ac-vents","power-windows","electric-orvm","captain-seats","keyless-entry","music-system","alloy-wheels"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/toyota-innova-crysta-1.jpg","alt":"Silver Metallic Toyota Innova Crysta, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/toyota-innova-crysta-1.png","alt":"Silver Metallic Toyota Innova Crysta, front three quarter view (representative photo)"}
+photoCredit: "Premnath Kudva, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta_2.4_Z_front_right.jpg\nPremnath Kudva, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta_2.4_Z_rear_left.jpg"
+photos: [{"src":"../../assets/cms/cars/toyota-innova-crysta-1.jpg","alt":"Toyota Innova Crysta, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/toyota-innova-crysta-2.jpg","alt":"Toyota Innova Crysta, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-10"

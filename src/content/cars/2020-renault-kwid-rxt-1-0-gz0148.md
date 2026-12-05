@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["abs-ebd","rear-camera","central-locking","manual-ac","power-windows","keyless-entry","touchscreen","android-auto","music-system","led-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/renault-kwid-1.jpg","alt":"Zanskar Blue Renault Kwid, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/renault-kwid-1.png","alt":"Zanskar Blue Renault Kwid, front three quarter view (representative photo)"}
+photoCredit: "The Drivers Hub, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2019_Renault_Kwid_RXT_Facelift.png"
+photos: [{"src":"../../assets/cms/cars/renault-kwid-1.jpg","alt":"Renault Kwid, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-10-17"

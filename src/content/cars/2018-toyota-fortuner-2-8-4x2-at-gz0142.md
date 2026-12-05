@@ -66,7 +66,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["six-airbags","abs-ebd","rear-parking-sensors","rear-camera","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","leather-seats","keyless-entry","push-start","cruise-control","touchscreen","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/toyota-fortuner-1.jpg","alt":"Attitude Black Toyota Fortuner, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/toyota-fortuner-1.png","alt":"Attitude Black Toyota Fortuner, front three quarter view (representative photo)"}
+photoCredit: "NZ Car Freak, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2015_Toyota_Fortuner_(New_Zealand).jpg\nAlex Neman, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2016_Toyota_Fortuner_VRZ_rear,_West_Surabaya.jpg"
+photos: [{"src":"../../assets/cms/cars/toyota-fortuner-1.jpg","alt":"Toyota Fortuner, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/toyota-fortuner-2.jpg","alt":"Toyota Fortuner, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-09-20"

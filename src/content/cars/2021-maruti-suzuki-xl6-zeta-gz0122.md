@@ -68,7 +68,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","isofix","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","captain-seats","keyless-entry","push-start","cruise-control","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/maruti-suzuki-xl6-1.jpg","alt":"Nexa Blue Maruti Suzuki XL6, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/maruti-suzuki-xl6-1.png","alt":"Nexa Blue Maruti Suzuki XL6, front three quarter view (representative photo)"}
+photoCredit: "Agratsa, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_XL6_(front).jpg"
+photos: [{"src":"../../assets/cms/cars/maruti-suzuki-xl6-1.jpg","alt":"Maruti Suzuki XL6, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-10-21"

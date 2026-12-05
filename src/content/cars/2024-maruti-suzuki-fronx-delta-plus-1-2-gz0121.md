@@ -66,7 +66,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","isofix","central-locking","climate-control","power-windows","electric-orvm","keyless-entry","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","led-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/maruti-suzuki-fronx-1.jpg","alt":"Earthen Brown Maruti Suzuki Fronx, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/maruti-suzuki-fronx-1.png","alt":"Earthen Brown Maruti Suzuki Fronx, front three quarter view (representative photo)"}
+photoCredit: "HARSHIT 0008, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2023_Suzuki_Fronx_1.2_Delta%2B_(India)_front_view.png"
+photos: [{"src":"../../assets/cms/cars/maruti-suzuki-fronx-1.jpg","alt":"Maruti Suzuki Fronx, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-12-05"

@@ -69,7 +69,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["six-airbags","abs-ebd","rear-parking-sensors","rear-camera","isofix","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","leather-seats","sunroof","keyless-entry","push-start","cruise-control","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/skoda-kushaq-1.jpg","alt":"Honey Orange Skoda Kushaq, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/skoda-kushaq-1.png","alt":"Honey Orange Skoda Kushaq, front three quarter view (representative photo)"}
+photoCredit: "Saiphani02, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Skoda_Kushaq_Front.jpg\nSaiphani02, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Skoda_Kushaq.jpg"
+photos: [{"src":"../../assets/cms/cars/skoda-kushaq-1.jpg","alt":"Skoda Kushaq, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/skoda-kushaq-2.jpg","alt":"Skoda Kushaq, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-04"

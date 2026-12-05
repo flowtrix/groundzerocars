@@ -69,7 +69,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","isofix","central-locking","manual-ac","rear-ac-vents","power-windows","electric-orvm","keyless-entry","music-system","steering-controls"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/maruti-suzuki-ertiga-1.jpg","alt":"Magma Grey Maruti Suzuki Ertiga, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/maruti-suzuki-ertiga-1.png","alt":"Magma Grey Maruti Suzuki Ertiga, front three quarter view (representative photo)"}
+photoCredit: "Alex Neman, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2018_Suzuki_Ertiga_GX_(front),_Batu_City.jpg\nAlex Neman, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2018_Suzuki_Ertiga_GX_(rear),_Batu_City.jpg"
+photos: [{"src":"../../assets/cms/cars/maruti-suzuki-ertiga-1.jpg","alt":"Maruti Suzuki Ertiga, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/maruti-suzuki-ertiga-2.jpg","alt":"Maruti Suzuki Ertiga, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-10"

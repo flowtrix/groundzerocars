@@ -68,7 +68,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","isofix","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","keyless-entry","push-start","touchscreen","android-auto","music-system","steering-controls","alloy-wheels","fog-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/maruti-suzuki-dzire-1.jpg","alt":"Oxford Blue Maruti Suzuki Dzire, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/maruti-suzuki-dzire-1.png","alt":"Oxford Blue Maruti Suzuki Dzire, front three quarter view (representative photo)"}
+photoCredit: "Biswarup Ganguly, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Dzire_VXi_VVT.JPG\nBiswarup Ganguly, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Dzire_VXi_VVT_(rear).JPG"
+photos: [{"src":"../../assets/cms/cars/maruti-suzuki-dzire-1.jpg","alt":"Maruti Suzuki Dzire, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/maruti-suzuki-dzire-2.jpg","alt":"Maruti Suzuki Dzire, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-03"

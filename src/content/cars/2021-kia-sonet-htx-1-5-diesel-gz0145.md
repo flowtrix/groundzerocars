@@ -66,7 +66,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","isofix","rear-parking-sensors","rear-camera","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","sunroof","keyless-entry","push-start","cruise-control","touchscreen","android-auto","music-system","steering-controls","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/kia-sonet-1.jpg","alt":"Gravity Grey Kia Sonet, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/kia-sonet-1.png","alt":"Gravity Grey Kia Sonet, front three quarter view (representative photo)"}
+photoCredit: "DriveSpark, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Kia_Sonet_front_view_(India)_01.png\nDriveSpark, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Kia_Sonet_rear_view_(India).png"
+photos: [{"src":"../../assets/cms/cars/kia-sonet-1.jpg","alt":"Kia Sonet, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/kia-sonet-2.jpg","alt":"Kia Sonet, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-09"

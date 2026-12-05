@@ -68,7 +68,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["six-airbags","abs-ebd","rear-parking-sensors","rear-camera","central-locking","manual-ac","rear-ac-vents","power-windows","electric-orvm","keyless-entry","touchscreen","android-auto","music-system","steering-controls","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/kia-carens-1.jpg","alt":"Imperial Blue Kia Carens, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/kia-carens-1.png","alt":"Imperial Blue Kia Carens, front three quarter view (representative photo)"}
+photoCredit: "Kannada DriveSpark, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2022_Kia_Carens_1.4_Luxury_Plus_(India)_front_view_02.jpg\nKannada DriveSpark, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2022_Kia_Carens_1.4_Luxury_Plus_(India)_rear_view.png"
+photos: [{"src":"../../assets/cms/cars/kia-carens-1.jpg","alt":"Kia Carens, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/kia-carens-2.jpg","alt":"Kia Carens, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-26"

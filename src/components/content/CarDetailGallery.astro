@@ -54,7 +54,7 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
             {photos.map((photo, i) => (
               <button
                 type="button"
-                class:list={["car-gallery_open", photo.src.height > photo.src.width * 0.9 && "portrait"]}
+                class:list={["car-gallery_open", photo.src.height > photo.src.width * 0.9 && "portrait", photo.studio && "studio"]}
                 data-modal-open="car-photos"
                 data-gallery-open={i}
                 data-category={photo.category}
@@ -67,6 +67,7 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
                   width={1280}
                   sizes="(min-width: 62rem) 55vw, 100vw"
                   fetchPriority={i === 0 ? "high" : "auto"}
+                  transparent={photo.studio}
                 />
               </button>
             ))}
@@ -250,6 +251,19 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
 
 <style is:global>
   @layer components {
+    /* The studio cut-out stands on a soft sweep instead of filling the frame. */
+    .car-gallery_open.studio {
+      background:
+        radial-gradient(50% 12% at 50% 86%, color-mix(in lab, var(--black) 16%, transparent), transparent 70%),
+        linear-gradient(to bottom, var(--surface), var(--background-3));
+
+      & img {
+        object-fit: contain !important;
+        padding: 6% 8% 9%;
+        box-sizing: border-box;
+      }
+    }
+
     .car-gallery_credit {
       margin: var(--space-3) 0 0;
       color: var(--text-2);

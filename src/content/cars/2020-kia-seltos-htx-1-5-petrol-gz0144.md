@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","rear-camera","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","leather-seats","sunroof","keyless-entry","push-start","cruise-control","touchscreen","android-auto","music-system","steering-controls","connected-car","alloy-wheels","led-lamps","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/kia-seltos-1.jpg","alt":"Intense Red Kia Seltos, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/kia-seltos-1.png","alt":"Intense Red Kia Seltos, front three quarter view (representative photo)"}
+photoCredit: "Alexander-93, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Kia_Seltos_IMG_9152.jpg\nAlexander-93, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Kia_Seltos_IMG_9477.jpg"
+photos: [{"src":"../../assets/cms/cars/kia-seltos-1.jpg","alt":"Kia Seltos, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/kia-seltos-2.jpg","alt":"Kia Seltos, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-10-05"

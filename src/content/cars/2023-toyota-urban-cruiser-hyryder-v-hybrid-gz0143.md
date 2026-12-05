@@ -65,7 +65,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["six-airbags","abs-ebd","rear-parking-sensors","rear-camera","isofix","central-locking","climate-control","rear-ac-vents","power-windows","electric-orvm","leather-seats","sunroof","keyless-entry","push-start","cruise-control","touchscreen","android-auto","music-system","steering-controls","connected-car","alloy-wheels","led-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/toyota-urban-cruiser-hyryder-1.jpg","alt":"Cafe White Toyota Urban Cruiser Hyryder, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/toyota-urban-cruiser-hyryder-1.png","alt":"Cafe White Toyota Urban Cruiser Hyryder, front three quarter view (representative photo)"}
+photoCredit: "Tannerdhi, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Toyota_Urban_Cruiser_Hyryder_strong_hybrid,_Goa,_India.jpg"
+photos: [{"src":"../../assets/cms/cars/toyota-urban-cruiser-hyryder-1.jpg","alt":"Toyota Urban Cruiser Hyryder, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-12-03"

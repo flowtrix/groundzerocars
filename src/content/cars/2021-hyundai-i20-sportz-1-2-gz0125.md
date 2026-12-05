@@ -68,7 +68,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","rear-camera","isofix","central-locking","manual-ac","rear-ac-vents","power-windows","electric-orvm","touchscreen","android-auto","music-system","steering-controls","led-lamps","fog-lamps"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/hyundai-i20-1.jpg","alt":"Titan Grey Hyundai i20, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/hyundai-i20-1.png","alt":"Titan Grey Hyundai i20, front three quarter view (representative photo)"}
+photoCredit: "The Drivers Hub, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2020_Hyundai_i20_1.5_Asta_(O)_Diesel_(India)_front_view.png\nThe Drivers Hub, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:2020_Hyundai_i20_1.5_Asta_(O)_Diesel_(India)_rear_view.png"
+photos: [{"src":"../../assets/cms/cars/hyundai-i20-1.jpg","alt":"Hyundai i20, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/hyundai-i20-2.jpg","alt":"Hyundai i20, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-12"

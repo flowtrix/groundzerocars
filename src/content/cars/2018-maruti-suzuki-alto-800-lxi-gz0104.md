@@ -69,7 +69,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["manual-ac"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/maruti-suzuki-alto-800-1.jpg","alt":"Uptown Red Maruti Suzuki Alto 800, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/maruti-suzuki-alto-800-1.png","alt":"Uptown Red Maruti Suzuki Alto 800, front three quarter view (representative photo)"}
+photoCredit: "Biswarup Ganguly, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_-_Alto_800_LXi.JPG"
+photos: [{"src":"../../assets/cms/cars/maruti-suzuki-alto-800-1.jpg","alt":"Maruti Suzuki Alto 800, front three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-11-10"

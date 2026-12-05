@@ -67,7 +67,10 @@ inspectionNotes: "Demo listing — inspection notes to be added."
 features: ["dual-airbags","abs-ebd","rear-parking-sensors","central-locking","rear-ac-vents","power-windows","electric-orvm","keyless-entry","touchscreen","music-system","steering-controls","alloy-wheels","fog-lamps","roof-rails"]
 highlights: ""
 founderNote: ""
-photos: []
+cover: {"src":"../../assets/cms/cars/jeep-compass-1.jpg","alt":"Minimal Grey Jeep Compass, front three quarter view (representative photo)"}
+cutout: {"src":"../../assets/cms/cars/jeep-compass-1.png","alt":"Minimal Grey Jeep Compass, front three quarter view (representative photo)"}
+photoCredit: "User3204, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2017_GAC-FCA_Jeep_Compass.jpg\nNavigator84, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Jeep_Compass_MP_02_China_2017-03-24.jpg"
+photos: [{"src":"../../assets/cms/cars/jeep-compass-1.jpg","alt":"Jeep Compass, front three quarter view (representative photo)"},{"src":"../../assets/cms/cars/jeep-compass-2.jpg","alt":"Jeep Compass, rear three quarter view (representative photo)"}]
 videoUrl: ""
 featured: false
 listedOn: "2026-09-23"
