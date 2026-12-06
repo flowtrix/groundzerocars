@@ -83,6 +83,9 @@ const wa = whatsappHref(settings.whatsapp);
           We deliver across the Northeast. Enter your pincode to check.
         </p>
       </div>
+      <template data-pincode-icon>
+        <Icon name="whatsapp-logo" weight="fill" />
+      </template>
     </div>
   )
 }
@@ -137,7 +140,7 @@ const wa = whatsappHref(settings.whatsapp);
         const msg = el("p", "pincode_message");
         msg.append(
           el("strong", "", `Not available at ${pin} yet.`),
-          " We only serve the Northeast for now: Assam, Arunachal Pradesh, Meghalaya, Manipur, Mizoram, Nagaland, Tripura and Sikkim.",
+          " We deliver only in the eight Northeast states for now.",
         );
         const car = wrap.dataset.car ? ` the ${wrap.dataset.car}` : " a car";
         const url = new URL(wrap.dataset.wa ?? "https://wa.me/");
@@ -145,11 +148,13 @@ const wa = whatsappHref(settings.whatsapp);
           "text",
           `Hi Ground Zero Cars, I'm interested in${car} but I'm outside the Northeast (pincode ${pin}). Please let me know when you deliver to my area.`,
         );
-        const link = el(
-          "a",
-          "pincode_register",
-          "Register interest on WhatsApp",
-        ) as HTMLAnchorElement;
+        const link = el("a", "pincode_register") as HTMLAnchorElement;
+        const icon = wrap.querySelector<HTMLTemplateElement>(
+          "[data-pincode-icon]",
+        );
+        if (icon) link.append(icon.content.cloneNode(true));
+        link.append(el("span", "", "Register interest"));
+        link.setAttribute("aria-label", "Register interest on WhatsApp");
         link.href = url.href;
         link.target = "_blank";
         link.rel = "noopener";
@@ -336,7 +341,7 @@ const wa = whatsappHref(settings.whatsapp);
     }
 
     .pincode_message {
-      padding: var(--space-2) var(--space-3);
+      padding: var(--space-3);
       border-radius: var(--radius-small);
 
       .is-yes & {
@@ -352,11 +357,14 @@ const wa = whatsappHref(settings.whatsapp);
     }
 
     .pincode_register {
-      justify-self: start;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      min-height: 2.5rem;
-      padding: 0 var(--space-4);
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 2.75rem;
+      padding: var(--space-2) var(--space-4);
+      line-height: 1.2;
+      text-align: center;
       border-radius: var(--button-radius);
       background-color: var(--whatsapp-background);
       color: var(--whatsapp-text);
