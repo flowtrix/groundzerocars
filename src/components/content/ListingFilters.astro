@@ -62,7 +62,6 @@ const yearList = Array.from(
   { length: maxYear - minYear + 1 },
   (_, i) => maxYear - i,
 );
-const popularMakes = new Set(f.brands.slice(0, 6).map((b) => b.make));
 
 const show = (list: unknown[]) => list.length > 0;
 
@@ -222,7 +221,6 @@ const sub = (x: {
                   <div
                     class="lf_brand"
                     data-lf-brand
-                    data-view="popular"
                     data-filter-control={JSON.stringify({
                       kind: "checkbox",
                       key: "brand",
@@ -234,24 +232,6 @@ const sub = (x: {
                       empty: "disable",
                     })}
                   >
-                    <div class="lf_tabs" role="group" aria-label="Brands shown">
-                      <button
-                        type="button"
-                        class="lf_tabs-item"
-                        data-lf-view="popular"
-                        aria-pressed="true"
-                      >
-                        Popular
-                      </button>
-                      <button
-                        type="button"
-                        class="lf_tabs-item"
-                        data-lf-view="all"
-                        aria-pressed="false"
-                      >
-                        All ({f.brands.length})
-                      </button>
-                    </div>
                     <label class="lf_find">
                       <span class="sr-only">Search a brand or model</span>
                       <input
@@ -264,13 +244,7 @@ const sub = (x: {
                     </label>
                     <ul class="lf_brands" role="list">
                       {f.brands.map((b) => (
-                        <li
-                          class="lf_make"
-                          data-lf-make={b.make}
-                          data-popular={
-                            popularMakes.has(b.make) ? "" : undefined
-                          }
-                        >
+                        <li class="lf_make" data-lf-make={b.make}>
                           <div class="lf_make-row">
                             <label
                               class="lf_opt is-check"
@@ -1487,53 +1461,6 @@ const sub = (x: {
       border-radius: var(--radius-round);
       background: var(--_swatch);
       box-shadow: inset 0 0 0 var(--border-width) var(--border-strong);
-    }
-
-    /* ---------- Tabs: Popular / All brands ---------- */
-    .lf_tabs {
-      display: flex;
-      gap: var(--space-4);
-      margin-bottom: var(--space-3);
-      border-bottom: var(--border-width) solid var(--border);
-    }
-
-    .lf_tabs-item {
-      position: relative;
-      padding: 0.35rem 0 0.55rem;
-      border: 0;
-      background: none;
-      color: var(--text-2);
-      font: inherit;
-      font-size: var(--text-small);
-      cursor: pointer;
-
-      &[aria-pressed="true"] {
-        color: var(--text);
-        font-weight: var(--primary-semibold);
-
-        &::after {
-          content: "";
-          position: absolute;
-          inset: auto 0 calc(var(--border-width) * -1);
-          height: 0.15rem;
-          border-radius: var(--radius-round);
-          background-color: var(--text);
-        }
-      }
-
-      &:focus-visible {
-        outline: var(--focus-width) solid var(--text);
-        outline-offset: 0.15rem;
-      }
-    }
-
-    .lf_brand[data-view="popular"]
-      .lf_make:not([data-popular]):not(:has(:checked)) {
-      display: none;
-    }
-
-    .lf_brand[data-view="popular"][data-searching] .lf_make:not([hidden]) {
-      display: block;
     }
 
     /* ---------- Min / max selects ---------- */

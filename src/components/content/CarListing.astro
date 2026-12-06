@@ -473,14 +473,7 @@ const itemList = {
         fire(box);
       });
 
-    // Popular / All brands.
     const brandBox = panel.querySelector<HTMLElement>("[data-lf-brand]");
-    for (const b of all<HTMLButtonElement>("[data-lf-view]", panel))
-      on(b, "click", () => {
-        if (brandBox) brandBox.dataset.view = b.dataset.lfView ?? "all";
-        for (const x of all<HTMLButtonElement>("[data-lf-view]", panel))
-          x.setAttribute("aria-pressed", String(x === b));
-      });
 
     const find = panel.querySelector<HTMLInputElement>("[data-lf-find]");
     on(
