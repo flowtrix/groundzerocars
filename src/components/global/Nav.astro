@@ -154,11 +154,10 @@ const tel = settings ? telHref(settings.phone) : "#";
       display: flex;
       justify-content: center;
       padding-inline: var(--site-margin);
-      background-color: color-mix(in lab, var(--background) 88%, transparent);
+      /* Solid, never see-through: the bar stays the page colour while scrolling. */
+      background-color: var(--background);
       color: var(--text);
       border-bottom: var(--border-width) solid transparent;
-      backdrop-filter: saturate(1.4) blur(1rem);
-      -webkit-backdrop-filter: saturate(1.4) blur(1rem);
       transition:
         border-color var(--hover-duration) var(--hover-ease),
         box-shadow var(--hover-duration) var(--hover-ease);
