@@ -1,0 +1,82 @@
+---
+/**
+ * A cabin seen from above with its seats drawn as outlines: 2 + 3 for five,
+ * 2 + 2 + 2 for six, 2 + 3 + 2 for seven or more. Decorative: the seat count
+ * is written beside it.
+ */
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** How many seats. */
+  seats: number;
+  /** Extra classes. */
+  class?: string;
+}
+
+const { render = true, seats, class: className } = Astro.props;
+const rows =
+  seats >= 7
+    ? [2, 3, 2]
+    : seats === 6
+      ? [2, 2, 2]
+      : seats <= 4
+        ? [2, 2]
+        : [2, 3];
+const W = 20 + rows.length * 26;
+// Each row is a column, front at the left; seats spread across the height.
+const cells = rows.flatMap((n, r) =>
+  Array.from({ length: n }, (_, i) => ({
+    x: 12 + r * 26,
+    y: n === 2 ? 8 + i * 22 : 4 + i * 15,
+    h: n === 2 ? 16 : 12,
+  })),
+);
+---
+
+{
+  render && (
+    <svg
+      viewBox={`0 0 ${W} 52`}
+      class:list={["seat-layout_svg", className]}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect
+        x="2"
+        y="1"
+        width={W - 4}
+        height="50"
+        rx="12"
+        class="seat-layout_cabin"
+      />
+      {cells.map((c) => (
+        <rect
+          x={c.x}
+          y={c.y}
+          width="18"
+          height={c.h}
+          rx="4"
+          class="seat-layout_seat"
+        />
+      ))}
+    </svg>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .seat-layout_svg {
+      flex: none;
+      width: auto;
+      height: 1.6rem;
+      color: var(--text-2);
+    }
+
+    .seat-layout_cabin,
+    .seat-layout_seat {
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 1.6;
+    }
+  }
+</style>

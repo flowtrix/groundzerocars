@@ -15,7 +15,6 @@
 import Icon from "@/components/media/Icon.astro";
 import BrandLogo from "@/components/media/BrandLogo.astro";
 import ListingFilterList from "@/components/content/ListingFilterList.astro";
-import PincodeCheck from "@/components/content/PincodeCheck.astro";
 import type { listingFacets } from "@/utils/listing.ts";
 import { formatNumber, FUEL_LABEL, TRANSMISSION_LABEL } from "@/utils/inr.ts";
 import { uid } from "@/utils/unique-id.ts";
@@ -74,7 +73,6 @@ const FEATURE_GROUPS = [
 // The groups, in the order buyers decide: where, quick picks, brand, money,
 // age and use, then the detail.
 const groups = [
-  { id: "location", label: "Delivery location" },
   { id: "picks", label: "Popular filters", when: show(f.collections) },
   { id: "brand", label: "Brand + Model" },
   { id: "price", label: "Price" },
@@ -119,7 +117,6 @@ const groups = [
 ].filter((g) => g.when !== false);
 
 const openAtStart = new Set([
-  "location",
   "picks",
   "brand",
   "price",
@@ -156,6 +153,28 @@ const sub = (x: {
         </button>
       </div>
 
+      <div class="lf_tools">
+        <label class="lf_find">
+          <span class="sr-only">Search filters</span>
+          <input
+            type="search"
+            placeholder="Search filters"
+            autocomplete="off"
+            enterkeyhint="search"
+            data-lf-search
+          />
+          <Icon name="magnifying-glass" weight="bold" />
+        </label>
+        <button
+          type="button"
+          class="lf_tools-all"
+          aria-controls={id}
+          data-lf-all
+        >
+          Collapse all
+        </button>
+      </div>
+
       <div class="lf_body">
         <nav class="lf_rail" aria-label="Filter groups">
           <ul role="list">
@@ -176,6 +195,9 @@ const sub = (x: {
         </nav>
 
         <div class="lf_groups">
+          <p class="lf_nothing" data-lf-search-none hidden>
+            No filter matches that. Try a brand, model, fuel or feature.
+          </p>
           {groups.map((g, i) => (
             <section
               class="lf_group"
@@ -202,10 +224,6 @@ const sub = (x: {
                 </button>
               </h3>
               <div class="lf_group-body">
-                {g.id === "location" && (
-                  <PincodeCheck heading="Check delivery to your pincode" />
-                )}
-
                 {g.id === "picks" && (
                   <ListingFilterList
                     name="tag"
@@ -232,16 +250,6 @@ const sub = (x: {
                       empty: "disable",
                     })}
                   >
-                    <label class="lf_find">
-                      <span class="sr-only">Search a brand or model</span>
-                      <input
-                        type="search"
-                        placeholder="Search a brand or model"
-                        autocomplete="off"
-                        data-lf-find
-                      />
-                      <Icon name="magnifying-glass" weight="bold" />
-                    </label>
                     <ul class="lf_brands" role="list">
                       {f.brands.map((b) => (
                         <li class="lf_make" data-lf-make={b.make}>
@@ -302,9 +310,6 @@ const sub = (x: {
                         </li>
                       ))}
                     </ul>
-                    <p class="lf_nothing" data-lf-nothing hidden>
-                      No brand or model by that name in stock.
-                    </p>
                   </div>
                 )}
 
@@ -442,7 +447,7 @@ const sub = (x: {
                   <ListingFilterList
                     name="body"
                     label="Body"
-                    options={f.body}
+                    options={f.body.map((o) => ({ ...o, body: o.value }))}
                   />
                 )}
 
@@ -495,22 +500,13 @@ const sub = (x: {
                     options={f.seats.map((o) => ({
                       ...o,
                       label: `${o.value === "7" ? "7 or more" : o.value} seats`,
+                      seats: Number(o.value),
                     }))}
                   />
                 )}
 
                 {g.id === "feature" && (
                   <div class="lf_features">
-                    <label class="lf_find">
-                      <span class="sr-only">Search features</span>
-                      <input
-                        type="search"
-                        placeholder="Search features"
-                        autocomplete="off"
-                        data-lf-find-feature
-                      />
-                      <Icon name="magnifying-glass" weight="bold" />
-                    </label>
                     {FEATURE_GROUPS.map((fg) => {
                       const list = f.feature.filter((o) => o.group === fg.id);
                       return (
@@ -1196,11 +1192,72 @@ const sub = (x: {
       }
     }
 
-    /* ---------- Find boxes ---------- */
+    /* ---------- Search across every filter, and open or close them all ---------- */
+    .lf_tools {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--_pad);
+      border-bottom: var(--border-width) solid var(--border);
+    }
+
+    .lf_tools-all {
+      flex: none;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--text);
+      font: inherit;
+      font-size: var(--text-xsmall);
+      font-weight: var(--primary-semibold);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: 0.15rem;
+      }
+    }
+
+    /* Phones show one group at a time, so there is nothing to collapse. */
+    @media (width < 62rem) {
+      .lf_tools-all {
+        display: none;
+      }
+
+      /* While searching, every matching group shows, headed, rail hidden. */
+      [data-lf-searching] .lf_body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      [data-lf-searching] .lf_rail {
+        display: none;
+      }
+
+      [data-lf-searching] .lf_group:not([data-lf-miss]) {
+        display: block;
+      }
+
+      [data-lf-searching] .lf_group-head {
+        display: block;
+      }
+
+      [data-lf-searching] .lf_group-toggle {
+        padding-inline: 0;
+      }
+    }
+
+    [data-lf-miss] {
+      display: none !important;
+    }
+
+    /* ---------- Find box ---------- */
     .lf_find {
       position: relative;
       display: block;
-      margin-bottom: var(--space-3);
+      flex: 1;
+      min-width: 0;
 
       & input {
         box-sizing: border-box;
@@ -1447,10 +1504,18 @@ const sub = (x: {
       text-align: center;
       cursor: pointer;
     }
-    /* ---------- Row ends: a maker's logo or a paint swatch ---------- */
+    /* ---------- Row ends: a maker's logo, a body or seat outline, a paint swatch ---------- */
     .lf_end-logo {
       --_size: 1.35rem;
       margin-inline-start: auto;
+    }
+
+    .lf_end-shape {
+      margin-inline-start: auto;
+    }
+
+    .lf_opt:has(:checked) .lf_end-shape {
+      color: var(--text);
     }
 
     .lf_end-swatch {

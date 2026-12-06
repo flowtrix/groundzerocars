@@ -1,0 +1,60 @@
+---
+/**
+ * A body type's side profile as a thin outline in the text colour, for a
+ * filter row or a spec line. Decorative: the body type's name sits beside it.
+ */
+import { bodyShape } from "@/utils/body-shape.ts";
+
+interface Props {
+  /** Set `false` to output nothing. */
+  render?: boolean;
+  /** The body type: hatchback, sedan, compact-suv, suv, muv or van. */
+  type: string;
+  /** Extra classes. */
+  class?: string;
+}
+
+const { render = true, type, class: className } = Astro.props;
+const { body, glass, ground, wheels } = bodyShape(type);
+---
+
+{
+  render && (
+    <svg
+      viewBox="0 40 400 130"
+      class:list={["body-shape_svg", className]}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={body} class="body-shape_line" />
+      <path d={glass} class="body-shape_line" />
+      {wheels.map((x) => (
+        <circle cx={x} cy={ground - 10} r="22" class="body-shape_wheel" />
+      ))}
+    </svg>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .body-shape_svg {
+      flex: none;
+      width: 3.25rem;
+      height: auto;
+      color: var(--text-2);
+      overflow: visible;
+    }
+
+    .body-shape_line,
+    .body-shape_wheel {
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 11;
+      stroke-linejoin: round;
+    }
+
+    .body-shape_wheel {
+      fill: var(--surface, var(--background));
+    }
+  }
+</style>

@@ -106,6 +106,8 @@ Each decision on a line of its own, dated.
 - 2026-12-06 — Listing filters follow Spinny/Cars24/TrueCar: sidebar on desktop, tabbed full-screen sheet on phones; brand + model in one key (`brand`), price as a range (`price-from/-to`), year and km as ranges. URL contract in docs/BUILD-BRIEF.md.
 - 2026-12-06 — No shortlist/wishlist for now.
 - 2026-12-06 — Car photos are never copied from Cars24/Spinny or other dealers. Demo listings use freely licensed Wikimedia Commons photos, credited on the car page and labelled representative; cards show studio cut-outs (macOS Vision subject lift).
+- 2026-12-06 — Filter sidebar: no pincode box (delivery check stays on car pages); one "Search filters" box finds any option across every group, with Expand/Collapse all beside it on desktop. Brand list shows every make (no Popular/All tabs). Body types and seats carry plain outline drawings at the row's right, like brand logos; no tinted icon tiles.
+- 2026-12-06 — Sticky nav is solid (page colour), never translucent. Theme toggle sets light explicitly, so a dark-mode computer can still switch back to light.
 - 2026-12-06 — Preview deploys to GitHub Pages (flowtrix/groundzerocars, noindex) via .github/workflows/pages.yml; scripts/pages-base.mjs prefixes links for the /groundzerocars/ sub-path. Production stays Cloudflare.
 
 ## Still open

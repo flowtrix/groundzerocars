@@ -6,11 +6,13 @@
  * drawing (the TrueCar pattern), or a wrap of chips.
  */
 import BrandLogo from "@/components/media/BrandLogo.astro";
+import BodyShape from "@/components/media/BodyShape.astro";
+import SeatLayout from "@/components/media/SeatLayout.astro";
 
 export type ListOption = {
   value: string;
   label: string;
-  /** Kept for callers; not drawn (rows stay text-only). */
+  /** Kept for callers; not drawn. */
   icon?: string;
   /** A car make whose logo shows at the right. */
   logo?: string;
@@ -103,6 +105,8 @@ const control = JSON.stringify({
               <span class="lf_count" data-filter-count />
             </span>
             {o.logo && <BrandLogo make={o.logo} class="lf_end-logo" />}
+            {o.body && <BodyShape type={o.body} class="lf_end-shape" />}
+            {o.seats && <SeatLayout seats={o.seats} class="lf_end-shape" />}
             {o.swatch && (
               <span
                 class="lf_end-swatch"

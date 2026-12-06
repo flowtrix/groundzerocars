@@ -473,56 +473,131 @@ const itemList = {
         fire(box);
       });
 
-    const brandBox = panel.querySelector<HTMLElement>("[data-lf-brand]");
+    /* ---------- Search every filter; open or close them all ---------- */
+    const groupsOf = () => all<HTMLElement>("[data-lf-group]", panel);
+    const setOpen = (g: HTMLElement, opened: boolean) => {
+      g.toggleAttribute("data-open", opened);
+      g.querySelector("[data-lf-toggle]")?.setAttribute(
+        "aria-expanded",
+        String(opened),
+      );
+    };
+    const allButton = panel.querySelector<HTMLButtonElement>("[data-lf-all]");
+    const labelAll = () => {
+      const anyOpen = groupsOf().some(
+        (g) => !g.hasAttribute("data-lf-miss") && g.hasAttribute("data-open"),
+      );
+      text(allButton, anyOpen ? "Collapse all" : "Expand all");
+    };
+    on(allButton, "click", () => {
+      const anyOpen = groupsOf().some(
+        (g) => !g.hasAttribute("data-lf-miss") && g.hasAttribute("data-open"),
+      );
+      for (const g of groupsOf()) setOpen(g, !anyOpen);
+      labelAll();
+    });
+    for (const toggle of all("[data-lf-toggle]", panel))
+      on(toggle, "click", () => queueMicrotask(labelAll));
 
-    const find = panel.querySelector<HTMLInputElement>("[data-lf-find]");
+    const search = panel.querySelector<HTMLInputElement>("[data-lf-search]");
+    const none = panel.querySelector<HTMLElement>("[data-lf-search-none]");
+    // What was open before a search, put back when the box is cleared.
+    let before: Map<HTMLElement, boolean> | undefined;
+    const ownText = (el: Element) => {
+      const copy = el.cloneNode(true) as Element;
+      copy
+        .querySelectorAll("ul, .lf_count, [data-filter-count]")
+        .forEach((x) => x.remove());
+      return (copy.textContent ?? "").toLowerCase();
+    };
     on(
-      find,
+      search,
       "input",
       (e) => {
         e.stopPropagation();
-        const q = (find?.value ?? "").trim().toLowerCase();
-        brandBox?.toggleAttribute("data-searching", !!q);
-        let any = false;
-        for (const make of all("[data-lf-make]", panel)) {
-          const name = (make.dataset.lfMake ?? "").toLowerCase();
-          const models = all("[data-lf-model]", make);
-          const hits = models.filter((m) =>
-            (m.dataset.lfModel ?? "").toLowerCase().includes(q),
-          );
-          const show = !q || name.includes(q) || hits.length > 0;
-          make.hidden = !show;
-          any ||= show;
-          const list = make.querySelector<HTMLElement>(".lf_models");
-          const expand =
-            make.querySelector<HTMLButtonElement>("[data-lf-expand]");
-          for (const m of models)
-            m.hidden = !!q && !name.includes(q) && !hits.includes(m);
-          if (q && hits.length && list && expand) {
-            list.hidden = false;
-            expand.setAttribute("aria-expanded", "true");
-          }
+        const q = (search?.value ?? "").trim().toLowerCase();
+        panel.toggleAttribute("data-lf-searching", !!q);
+        for (const el of all("[data-lf-miss]", panel))
+          el.removeAttribute("data-lf-miss");
+        for (const list of all<HTMLElement>("[data-lf-opened]", panel)) {
+          list.hidden = true;
+          list.removeAttribute("data-lf-opened");
+          list.parentElement
+            ?.querySelector("[data-lf-expand]")
+            ?.setAttribute("aria-expanded", "false");
         }
-        const none = panel.querySelector<HTMLElement>("[data-lf-nothing]");
+        if (!q) {
+          if (before) for (const [g, o] of before) setOpen(g, o);
+          before = undefined;
+          if (none) none.hidden = true;
+          labelAll();
+          return;
+        }
+        before ??= new Map(
+          groupsOf().map((g) => [g, g.hasAttribute("data-open")]),
+        );
+        let any = false;
+        for (const g of groupsOf()) {
+          const head = (
+            g.querySelector(".lf_group-toggle span")?.textContent ?? ""
+          ).toLowerCase();
+          const body = g.querySelector(".lf_group-body");
+          if (head.includes(q)) {
+            any = true;
+            setOpen(g, true);
+            continue;
+          }
+          // Options in lists: keep the matches, and a model's make with it.
+          const items = all<HTMLElement>("li", body ?? g);
+          const hit = (li: HTMLElement): boolean =>
+            ownText(li).includes(q) ||
+            all<HTMLElement>("li", li).some((x) => ownText(x).includes(q));
+          let found = false;
+          for (const li of items) {
+            const parent = li.parentElement?.closest("li");
+            const keep =
+              hit(li) || (parent ? ownText(parent).includes(q) : false);
+            if (!keep) li.setAttribute("data-lf-miss", "");
+            else {
+              found = true;
+              const list = li.closest<HTMLElement>("ul[hidden]");
+              if (
+                list &&
+                !ownText(li.closest("li.lf_make") ?? li).includes(q)
+              ) {
+                list.hidden = false;
+                list.setAttribute("data-lf-opened", "");
+                list.parentElement
+                  ?.querySelector("[data-lf-expand]")
+                  ?.setAttribute("aria-expanded", "true");
+              }
+            }
+          }
+          // Sub-headings ("Comfort") whose options all missed go too.
+          for (const sub of all<HTMLElement>("[data-lf-feature-group]", g))
+            if (!all("li:not([data-lf-miss])", sub).length)
+              sub.setAttribute("data-lf-miss", "");
+          // Selects and sliders: match their option text.
+          const options = all<HTMLOptionElement>("option", body ?? g);
+          if (!found && options.some((o) => o.text.toLowerCase().includes(q)))
+            found = true;
+          if (
+            !found &&
+            !items.length &&
+            (body?.textContent ?? "").toLowerCase().includes(q)
+          )
+            found = true;
+          if (found) {
+            any = true;
+            setOpen(g, true);
+          } else g.setAttribute("data-lf-miss", "");
+        }
         if (none) none.hidden = any;
+        labelAll();
       },
       true,
     );
-
-    const findFeature = panel.querySelector<HTMLInputElement>(
-      "[data-lf-find-feature]",
-    );
-    on(
-      findFeature,
-      "input",
-      (e) => {
-        e.stopPropagation();
-        const q = (findFeature?.value ?? "").trim().toLowerCase();
-        for (const li of all("[data-lf-feature]", panel))
-          li.hidden = !!q && !(li.dataset.lfFeature ?? "").includes(q);
-      },
-      true,
-    );
+    labelAll();
 
     /* ---------- Price slider ---------- */
     const price = panel.querySelector<HTMLElement>("[data-lf-price]");
