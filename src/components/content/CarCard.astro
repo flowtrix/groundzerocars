@@ -61,20 +61,40 @@ const href = carUrl(car);
 const price = formatLakh(d.price);
 const message = carEnquiry(car, price, new URL(href, SITE_URL).href);
 const status = d.status;
-const specs = [`${formatNumber(d.km)} km`, ownerLabel(d.owners), FUEL_LABEL[d.fuel], TRANSMISSION_LABEL[d.transmission], d.rto].filter(Boolean);
+const specs = [
+  `${formatNumber(d.km)} km`,
+  ownerLabel(d.owners),
+  FUEL_LABEL[d.fuel],
+  TRANSMISSION_LABEL[d.transmission],
+  d.rto,
+].filter(Boolean);
 // A studio cut-out (the car alone, on a transparent ground) shows whole on
 // the card's stage, the way the big marketplaces show stock; a plain photo
 // fills the frame; with neither, the drawn profile stands in.
 const cutout = (d as { cutout?: { src: ImageMetadata; alt: string } }).cutout;
-const image = !cutout && d.cover ? { src: d.cover.src, alt: d.cover.alt } : undefined;
+const image =
+  !cutout && d.cover ? { src: d.cover.src, alt: d.cover.alt } : undefined;
 const name = `${d.mfgYear} ${d.make === "Maruti Suzuki" ? "Maruti" : d.make} ${d.model}`;
-const was = facts.priceDrop > 0 && d.originalPrice ? formatLakh(d.originalPrice).replace(" Lakh", "L") : undefined;
-const place = [d.rtoCity, d.registrationState === "assam" ? "Assam" : undefined].filter(Boolean).join(", ");
+const was =
+  facts.priceDrop > 0 && d.originalPrice
+    ? formatLakh(d.originalPrice).replace(" Lakh", "L")
+    : undefined;
+const place = [d.rtoCity, d.registrationState === "assam" ? "Assam" : undefined]
+  .filter(Boolean)
+  .join(", ");
 ---
 
 {
   render && (
-    <article class:list={["car-card_wrap", variant !== "default" && variant, status, className]} {...rest}>
+    <article
+      class:list={[
+        "car-card_wrap",
+        variant !== "default" && variant,
+        status,
+        className,
+      ]}
+      {...rest}
+    >
       <div class:list={["car-card_media", cutout && "is-stage"]}>
         {cutout ? (
           <Img
@@ -83,7 +103,9 @@ const place = [d.rtoCity, d.registrationState === "assam" ? "Assam" : undefined]
             class="car-card_cutout"
             variant="constrained"
             transparent
-            sizes={sizes ?? "(min-width: 62rem) 22rem, (min-width: 48rem) 45vw, 90vw"}
+            sizes={
+              sizes ?? "(min-width: 62rem) 22rem, (min-width: 48rem) 45vw, 90vw"
+            }
             fetchPriority={fetchPriority}
           />
         ) : (
@@ -97,18 +119,22 @@ const place = [d.rtoCity, d.registrationState === "assam" ? "Assam" : undefined]
             fetchPriority={fetchPriority}
           />
         )}
-        {status === "booked" && <span class="car-card_badge booked">On hold</span>}
+        {status === "booked" && (
+          <span class="car-card_badge booked">On hold</span>
+        )}
         {status === "sold" && <span class="car-card_badge sold">Sold</span>}
       </div>
       <div class="car-card_body">
         <H class="car-card_title">
           <a class="car-card_link" href={href}>
-            <span class="car-card_name">{name}</span> <span class="car-card_variant">{d.variant}</span>
+            <span class="car-card_name">{name}</span>{" "}
+            <span class="car-card_variant">{d.variant}</span>
           </a>
         </H>
         {variant === "sold" ? (
           <p class="car-card_delivered">
-            <Icon name="map-pin" weight="fill" /> Delivered to {d.soldToCity || settings.city}
+            <Icon name="map-pin" weight="fill" /> Delivered to{" "}
+            {d.soldToCity || settings.city}
           </p>
         ) : (
           <>
@@ -196,8 +222,16 @@ const place = [d.rtoCity, d.registrationState === "assam" ? "Assam" : undefined]
       &.is-stage {
         aspect-ratio: 16 / 10;
         background:
-          radial-gradient(55% 14% at 50% 88%, color-mix(in lab, var(--black) 16%, transparent), transparent 70%),
-          linear-gradient(to bottom, var(--surface) 0%, var(--background-3) 100%);
+          radial-gradient(
+            55% 14% at 50% 88%,
+            color-mix(in lab, var(--black) 16%, transparent),
+            transparent 70%
+          ),
+          linear-gradient(
+            to bottom,
+            var(--surface) 0%,
+            var(--background-3) 100%
+          );
       }
     }
 

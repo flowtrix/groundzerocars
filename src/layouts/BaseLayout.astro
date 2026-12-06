@@ -61,7 +61,12 @@ type Props = SeoProps & {
    */
   actionBar?:
     | boolean
-    | { message?: string; title?: string; caption?: string; whatsappLabel?: string };
+    | {
+        message?: string;
+        title?: string;
+        caption?: string;
+        whatsappLabel?: string;
+      };
   /** Hides the announcement banner on this page. */
   hideBanner?: boolean;
 };
@@ -84,7 +89,8 @@ const { theme = "inherit" } = seo;
 const rootTheme = theme === "inherit" ? [] : [`theme-${theme}`];
 const fixedMode = COLOR_MODE === "auto" ? undefined : COLOR_MODE;
 const settings = await getSettings();
-const banner = !hideBanner && settings.announcementActive && settings.announcementText;
+const banner =
+  !hideBanner && settings.announcementActive && settings.announcementText;
 const bar = actionBar === true ? {} : actionBar || undefined;
 ---
 
@@ -104,12 +110,14 @@ const bar = actionBar === true ? {} : actionBar || undefined;
     {
       banner && (
         <aside aria-label="Announcement">
-        <NavBanner href={settings.announcementHref}>
-          <Icon name="seal-percent" weight="fill" />{" "}
-          <span class="banner_long">{settings.announcementText}</span>
-          <span class="banner_short">{settings.announcementShort ?? settings.announcementText}</span>
-          <span aria-hidden="true">&nbsp;→</span>
-        </NavBanner>
+          <NavBanner href={settings.announcementHref}>
+            <Icon name="seal-percent" weight="fill" />{" "}
+            <span class="banner_long">{settings.announcementText}</span>
+            <span class="banner_short">
+              {settings.announcementShort ?? settings.announcementText}
+            </span>
+            <span aria-hidden="true">&nbsp;→</span>
+          </NavBanner>
         </aside>
       )
     }

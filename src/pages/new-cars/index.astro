@@ -14,7 +14,13 @@ import NewCarWishlist from "@/components/content/NewCarWishlist.astro";
 import SectionRenderer from "@/components/content/SectionRenderer.astro";
 import MembershipFaq from "@/components/content/MembershipFaq.astro";
 import MembershipTicks from "@/components/content/MembershipTicks.astro";
-import { getSettings, getNewCars, getSections, getFaqs, whatsappHref } from "@/utils/content.ts";
+import {
+  getSettings,
+  getNewCars,
+  getSections,
+  getFaqs,
+  whatsappHref,
+} from "@/utils/content.ts";
 import { formatINR } from "@/utils/inr.ts";
 import { getPartners, plainText } from "@/utils/new-cars.ts";
 import { organization, faqPage } from "@/utils/schema.ts";
@@ -22,17 +28,28 @@ import { SITE_URL } from "@/consts.ts";
 
 const settings = await getSettings();
 const partners = await getPartners();
-const lineup = await Promise.all(partners.map(async (partner) => ({ partner, cars: await getNewCars(partner.id) })));
+const lineup = await Promise.all(
+  partners.map(async (partner) => ({
+    partner,
+    cars: await getNewCars(partner.id),
+  })),
+);
 const best = Math.max(0, ...partners.map((p) => p.data.benefitUpTo ?? 0));
 const pageUrl = new URL("/new-cars", SITE_URL).href;
 
 const sections = await getSections("new-cars");
 const how = sections.find((s) => s.data.component === "how-it-works");
 const faqSection = sections.find((s) => s.data.component === "faq");
-const faqs = faqSection ? await getFaqs(faqSection.data.filter || "membership") : [];
-const faqItems = faqs.map((f) => ({ question: f.data.title, answer: f.body ?? "" }));
+const faqs = faqSection
+  ? await getFaqs(faqSection.data.filter || "membership")
+  : [];
+const faqItems = faqs.map((f) => ({
+  question: f.data.title,
+  answer: f.body ?? "",
+}));
 
-const wishMessage = "Hi Ground Zero Cars, I'm looking for a new car from another brand. Can you get me a member deal on: ";
+const wishMessage =
+  "Hi Ground Zero Cars, I'm looking for a new car from another brand. Can you get me a member deal on: ";
 const schema = [
   organization(),
   {
@@ -46,7 +63,16 @@ const schema = [
       url: new URL(`/new-cars/${p.id}`, SITE_URL).href,
     })),
   },
-  ...(faqItems.length ? [faqPage(faqItems.map((f) => ({ question: f.question, answer: plainText(f.answer) })))] : []),
+  ...(faqItems.length
+    ? [
+        faqPage(
+          faqItems.map((f) => ({
+            question: f.question,
+            answer: plainText(f.answer),
+          })),
+        ),
+      ]
+    : []),
 ];
 ---
 
@@ -57,28 +83,41 @@ const schema = [
 >
   {/* Intro */}
   <Section paddingTop="small" paddingBottom="small" gap="6">
-    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "New cars" }]} />
+    <Breadcrumbs
+      items={[{ label: "Home", href: "/" }, { label: "New cars" }]}
+    />
     <Row align="end" rowGap="5">
       <Col span={7}>
         <Eyebrow>New cars · {settings.city}</Eyebrow>
-        <Heading class="margin-top-3" tag="h1" variant="h1">New car, extra discount. Just for members.</Heading>
+        <Heading class="margin-top-3" tag="h1" variant="h1"
+          >New car, extra discount. Just for members.</Heading
+        >
       </Col>
       <Col span={5}>
         <Paragraph variant="large">
-          We've partnered with authorised showrooms near you. Join Ground Zero free and get a member benefit
-          {best ? ` of up to ${formatINR(best)}` : ""} on top of the showroom's own offers, confirmed in writing and taken
-          off your invoice.
+          We've partnered with authorised showrooms near you. Join Ground Zero
+          free and get a member benefit
+          {best ? ` of up to ${formatINR(best)}` : ""} on top of the showroom's own
+          offers, confirmed in writing and taken off your invoice.
         </Paragraph>
         <ButtonWrapper>
-          {/* One partner: the action is its models and member prices, where the form is. */}
-          {partners.length === 1 ? (
-            <Button element="link" href={`/new-cars/${partners[0].id}`}>
-              See {partners[0].data.brand} member prices
-            </Button>
-          ) : (
-            <Button element="link" href="/membership">Get my free Member ID</Button>
-          )}
-          <Button element="link" href="#how-it-works" emphasis="secondary">How it works</Button>
+          {
+            /* One partner: the action is its models and member prices, where the form is. */
+          }
+          {
+            partners.length === 1 ? (
+              <Button element="link" href={`/new-cars/${partners[0].id}`}>
+                See {partners[0].data.brand} member prices
+              </Button>
+            ) : (
+              <Button element="link" href="/membership">
+                Get my free Member ID
+              </Button>
+            )
+          }
+          <Button element="link" href="#how-it-works" emphasis="secondary"
+            >How it works</Button
+          >
         </ButtonWrapper>
       </Col>
     </Row>
@@ -86,21 +125,32 @@ const schema = [
 
   {/* Partner offers */}
   <Section paddingTop="none" gap="5">
-    {lineup.map(({ partner, cars }) => <NewCarPartnerCard partner={partner} cars={cars} />)}
+    {
+      lineup.map(({ partner, cars }) => (
+        <NewCarPartnerCard partner={partner} cars={cars} />
+      ))
+    }
     <NewCarWishlist href={whatsappHref(settings.whatsapp, wishMessage)} />
     <MembershipTicks
-      items={["Membership is free", "On top of showroom offers", "Confirmed in writing", "Works with exchange"]}
+      items={[
+        "Membership is free",
+        "On top of showroom offers",
+        "Confirmed in writing",
+        "Works with exchange",
+      ]}
       label="Why buy new through Ground Zero"
       spread
     />
   </Section>
 
   {/* How it works */}
-  {how && (
-    <div id="how-it-works">
-      <SectionRenderer section={how} />
-    </div>
-  )}
+  {
+    how && (
+      <div id="how-it-works">
+        <SectionRenderer section={how} />
+      </div>
+    )
+  }
 
   {/* FAQ */}
   <Section paddingBottom="large">

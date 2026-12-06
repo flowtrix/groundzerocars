@@ -366,11 +366,7 @@
     "engineCc": 1196,
     "powerPs": 62.5,
     "mileageKmpl": 20.88,
-    "features": [
-      "abs-ebd",
-      "rear-parking-sensors",
-      "manual-ac"
-    ],
+    "features": ["abs-ebd", "rear-parking-sensors", "manual-ac"],
     "extra": {
       "rto": "AS-07",
       "rtoCity": "Sivasagar",

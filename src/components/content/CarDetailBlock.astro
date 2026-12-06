@@ -21,7 +21,14 @@ interface Props {
   headingTag?: "h2" | "h3";
 }
 
-const { render = true, id, heading, intro, note, headingTag: H = "h2" } = Astro.props;
+const {
+  render = true,
+  id,
+  heading,
+  intro,
+  note,
+  headingTag: H = "h2",
+} = Astro.props;
 const body = render ? await slotContent(Astro.slots) : "";
 ---
 

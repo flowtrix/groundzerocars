@@ -70,10 +70,16 @@ const control = JSON.stringify({
 
 {
   render && options.length > 0 && (
-    <ul class:list={[look === "chips" ? "lf_chips" : "lf_list"]} role="list" data-filter-control={control}>
+    <ul
+      class:list={[look === "chips" ? "lf_chips" : "lf_list"]}
+      role="list"
+      data-filter-control={control}
+    >
       {kind === "radio" && anyLabel && (
         <li>
-          <label class:list={[look === "chips" ? "lf_chip" : "lf_opt is-radio"]}>
+          <label
+            class:list={[look === "chips" ? "lf_chip" : "lf_opt is-radio"]}
+          >
             <input type="radio" name={name} value="" checked />
             {look === "rows" && <span class="lf_box" aria-hidden="true" />}
             <span class="lf_text">{anyLabel}</span>
@@ -83,7 +89,11 @@ const control = JSON.stringify({
       {options.map((o) => (
         <li data-lf-option={o.label.toLowerCase()}>
           <label
-            class:list={[look === "chips" ? "lf_chip" : ["lf_opt", kind === "radio" ? "is-radio" : "is-check"]]}
+            class:list={[
+              look === "chips"
+                ? "lf_chip"
+                : ["lf_opt", kind === "radio" ? "is-radio" : "is-check"],
+            ]}
             data-lf-label={o.label}
           >
             <input type={kind} name={name} value={o.value} />
@@ -93,7 +103,13 @@ const control = JSON.stringify({
               <span class="lf_count" data-filter-count />
             </span>
             {o.logo && <BrandLogo make={o.logo} class="lf_end-logo" />}
-            {o.swatch && <span class="lf_end-swatch" style={`--_swatch: ${o.swatch}`} aria-hidden="true" />}
+            {o.swatch && (
+              <span
+                class="lf_end-swatch"
+                style={`--_swatch: ${o.swatch}`}
+                aria-hidden="true"
+              />
+            )}
           </label>
         </li>
       ))}

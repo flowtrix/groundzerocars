@@ -24,17 +24,21 @@ const updated = "5 December 2026";
 >
   {/* Header */}
   <Section paddingTop="small" paddingBottom="none" gap="5">
-    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Terms of use" }]} />
+    <Breadcrumbs
+      items={[{ label: "Home", href: "/" }, { label: "Terms of use" }]}
+    />
     <Row>
       <Col span={8}>
         <ContentWrapper>
           <Eyebrow variant="tag">Draft — review with a lawyer</Eyebrow>
           <Heading tag="h1" variant="h2">Terms of use</Heading>
           <Paragraph variant="large" maxWidth={56} class="color-text-2">
-            The ground rules for using this website and for buying or selling a car with us. Plain English, no
-            surprises.
+            The ground rules for using this website and for buying or selling a
+            car with us. Plain English, no surprises.
           </Paragraph>
-          <Paragraph variant="small" class="color-text-2">Last updated {updated}</Paragraph>
+          <Paragraph variant="small" class="color-text-2"
+            >Last updated {updated}</Paragraph
+          >
         </ContentWrapper>
       </Col>
     </Row>
@@ -47,114 +51,154 @@ const updated = "5 December 2026";
         <RichText>
           <h2 class="text-style-h4">1. About these terms</h2>
           <p>
-            This website is run by {s.businessName}, {s.city}, {s.state} ("we", "us"). By using it you agree to these
-            terms. A sale or purchase of a car is governed by the invoice and documents we both sign; if they say
-            something different from this page, those documents win.
+            This website is run by {s.businessName}, {s.city}, {s.state} ("we", "us").
+            By using it you agree to these terms. A sale or purchase of a car is governed
+            by the invoice and documents we both sign; if they say something different
+            from this page, those documents win.
           </p>
 
           <h2 class="text-style-h4">2. Cars, photos and prices</h2>
           <ul>
             <li>
-              We describe every car honestly and show its flaws in photos. Even so, details can change or be wrong.
-              Please check the car in person, or ask us on WhatsApp, before you decide.
+              We describe every car honestly and show its flaws in photos. Even
+              so, details can change or be wrong. Please check the car in
+              person, or ask us on WhatsApp, before you decide.
             </li>
             <li>
-              Prices on this website are <strong>indicative until we confirm them</strong> to you on WhatsApp, by phone
-              or in writing. Some listings are marked as examples while we photograph new stock.
+              Prices on this website are <strong
+                >indicative until we confirm them</strong
+              > to you on WhatsApp, by phone or in writing. Some listings are marked
+              as examples while we photograph new stock.
             </li>
-            <li>A car shown as available may already be booked. We update the website as quickly as we can.</li>
+            <li>
+              A car shown as available may already be booked. We update the
+              website as quickly as we can.
+            </li>
           </ul>
 
           <h2 class="text-style-h4">3. Paying for a car</h2>
           <p>
-            We do not offer or arrange EMI, car loans or finance. You pay the price to us directly. If you borrow from
-            your own bank, the loan is between you and the bank, and the car is handed over once we receive the full
-            amount.
+            We do not offer or arrange EMI, car loans or finance. You pay the
+            price to us directly. If you borrow from your own bank, the loan is
+            between you and the bank, and the car is handed over once we receive
+            the full amount.
           </p>
 
           <h2 class="text-style-h4">4. Inspection and condition</h2>
           <p>
-            Every car goes through our own inspection and flood check, and we share the results. Our inspection is an
-            honest, careful check, not a manufacturer's warranty. You are welcome to bring your own mechanic and to take
-            a test drive before you buy. Used cars are sold in the condition described at the time of sale.
+            Every car goes through our own inspection and flood check, and we
+            share the results. Our inspection is an honest, careful check, not a
+            manufacturer's warranty. You are welcome to bring your own mechanic
+            and to take a test drive before you buy. Used cars are sold in the
+            condition described at the time of sale.
           </p>
 
           <h2 class="text-style-h4">5. Booking a car with a token</h2>
           <ul>
-            <li>You can hold a car by paying a refundable token of {token} by UPI. We hold it for you for 3 days.</li>
             <li>
-              If the car or its paperwork is not as we described, or we cannot complete the sale, we refund the
-              token <strong>in full</strong>.
+              You can hold a car by paying a refundable token of {token} by UPI. We
+              hold it for you for 3 days.
             </li>
             <li>
-              If you decide not to buy for any other reason, tell us within the 3 days and we will refund the token.
-              [Owner to confirm this rule.]
+              If the car or its paperwork is not as we described, or we cannot
+              complete the sale, we refund the token <strong>in full</strong>.
             </li>
-            <li>Refunds go back to the same UPI account within 7 working days.</li>
-            <li>When you buy the car, the token is adjusted against the price.</li>
+            <li>
+              If you decide not to buy for any other reason, tell us within the
+              3 days and we will refund the token. [Owner to confirm this rule.]
+            </li>
+            <li>
+              Refunds go back to the same UPI account within 7 working days.
+            </li>
+            <li>
+              When you buy the car, the token is adjusted against the price.
+            </li>
           </ul>
 
           <h2 class="text-style-h4">6. Paperwork and RC transfer</h2>
           <p>
-            We prepare the transfer papers (Form 29 and 30, and the NOC where needed) and file them at the RTO. A
-            transfer usually takes 30–45 days, but the timeline depends on the RTO and is not in our control. Until the
-            new RC is issued, please drive with the copies we give you.
+            We prepare the transfer papers (Form 29 and 30, and the NOC where
+            needed) and file them at the RTO. A transfer usually takes 30–45
+            days, but the timeline depends on the RTO and is not in our control.
+            Until the new RC is issued, please drive with the copies we give
+            you.
           </p>
 
           <h2 class="text-style-h4">7. Selling your car to us</h2>
           <ul>
-            <li>Any price we mention before seeing the car is a first estimate.</li>
             <li>
-              Our final offer is made after inspection and is valid for the day it is made, subject to the documents
-              being in order (RC, insurance, ID, and the bank NOC if the car is hypothecated).
+              Any price we mention before seeing the car is a first estimate.
             </li>
-            <li>We pay when the car and the signed transfer documents are handed over.</li>
-            <li>You are free to say no. An inspection does not oblige you to sell.</li>
+            <li>
+              Our final offer is made after inspection and is valid for the day
+              it is made, subject to the documents being in order (RC,
+              insurance, ID, and the bank NOC if the car is hypothecated).
+            </li>
+            <li>
+              We pay when the car and the signed transfer documents are handed
+              over.
+            </li>
+            <li>
+              You are free to say no. An inspection does not oblige you to sell.
+            </li>
           </ul>
 
-          <h2 class="text-style-h4">8. New-car member offers (referral partner)</h2>
+          <h2 class="text-style-h4">
+            8. New-car member offers (referral partner)
+          </h2>
           <p>
-            {s.businessName} is an <strong>independent referral partner</strong> of an authorised Maruti Suzuki Arena
-            dealer in {s.city}. We are not owned by, or an agent of, Maruti Suzuki India Limited or the dealer. Brand
-            names belong to their owners.
+            {s.businessName} is an <strong>independent referral partner</strong> of
+            an authorised Maruti Suzuki Arena dealer in {s.city}. We are not
+            owned by, or an agent of, Maruti Suzuki India Limited or the dealer.
+            Brand names belong to their owners.
           </p>
           <ul>
             <li>
-              Member discounts are offered by the partner dealer. Only the amount the dealer confirms in writing
-              applies, with its terms and validity date.
+              Member discounts are offered by the partner dealer. Only the
+              amount the dealer confirms in writing applies, with its terms and
+              validity date.
             </li>
             <li>
-              Your purchase contract, payment, delivery and warranty for a new car are between you and the dealer. We
-              may receive a referral fee from the dealer; it does not change your price.
+              Your purchase contract, payment, delivery and warranty for a new
+              car are between you and the dealer. We may receive a referral fee
+              from the dealer; it does not change your price.
             </li>
           </ul>
 
           <h2 class="text-style-h4">9. WhatsApp and phone</h2>
           <p>
-            Most of our conversations happen on WhatsApp. Anything we agree there (a price, a booking, a delivery
-            date) is confirmed only when we say so clearly in the chat or in writing. Our hours are{" "}
-            {s.hoursWeekdays?.toLowerCase()}. How we handle your details is explained in our{" "}
+            Most of our conversations happen on WhatsApp. Anything we agree
+            there (a price, a booking, a delivery date) is confirmed only when
+            we say so clearly in the chat or in writing. Our hours are{" "}
+            {s.hoursWeekdays?.toLowerCase()}. How we handle your details is
+            explained in our{" "}
             <a href="/privacy">Privacy policy</a>.
           </p>
 
           <h2 class="text-style-h4">10. Using this website</h2>
           <ul>
-            <li>Please don't misuse the website, copy our photos or listings, or send false enquiries.</li>
             <li>
-              We work hard to keep it accurate and running, but we provide it "as is" and are not liable for losses
-              caused by relying only on what it says, as far as the law allows.
+              Please don't misuse the website, copy our photos or listings, or
+              send false enquiries.
+            </li>
+            <li>
+              We work hard to keep it accurate and running, but we provide it
+              "as is" and are not liable for losses caused by relying only on
+              what it says, as far as the law allows.
             </li>
           </ul>
 
           <h2 class="text-style-h4">11. Law and disputes</h2>
           <p>
-            These terms are governed by the laws of India. If we disagree, let's talk first: most things are solved
-            with a call. If not, the courts at {s.city}, {s.state} have jurisdiction.
+            These terms are governed by the laws of India. If we disagree, let's
+            talk first: most things are solved with a call. If not, the courts
+            at {s.city}, {s.state} have jurisdiction.
           </p>
 
           <h2 class="text-style-h4">12. Contact</h2>
           <p>
-            {s.businessName}, {s.addressLine}, {s.city}, {s.state} {s.pincode} · {phone} ·{" "}
+            {s.businessName}, {s.addressLine}, {s.city}, {s.state}
+            {s.pincode} · {phone} ·{" "}
             <a href={`mailto:${s.email}`}>{s.email}</a>
           </p>
         </RichText>

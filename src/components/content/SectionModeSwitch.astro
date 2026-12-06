@@ -41,13 +41,28 @@ const emi = render ? await slotContent(Astro.slots, "emi") : "";
         <span class="mode-switch_label" id={`${name}-label`}>
           {label}
         </span>
-        <div class="mode-switch_bar" role="radiogroup" aria-labelledby={`${name}-label`}>
+        <div
+          class="mode-switch_bar"
+          role="radiogroup"
+          aria-labelledby={`${name}-label`}
+        >
           <label class="mode-switch_option">
-            <input class="mode-switch_input" type="radio" name={name} value="price" checked />
+            <input
+              class="mode-switch_input"
+              type="radio"
+              name={name}
+              value="price"
+              checked
+            />
             <span>{priceLabel}</span>
           </label>
           <label class="mode-switch_option">
-            <input class="mode-switch_input" type="radio" name={name} value="emi" />
+            <input
+              class="mode-switch_input"
+              type="radio"
+              name={name}
+              value="emi"
+            />
             <span>{emiLabel}</span>
           </label>
         </div>
@@ -68,7 +83,8 @@ const emi = render ? await slotContent(Astro.slots, "emi") : "";
       min-width: 0;
 
       &:has(.mode-switch_input[value="emi"]:checked) .mode-switch_panel.price,
-      &:not(:has(.mode-switch_input[value="emi"]:checked)) .mode-switch_panel.emi {
+      &:not(:has(.mode-switch_input[value="emi"]:checked))
+        .mode-switch_panel.emi {
         display: none;
       }
 

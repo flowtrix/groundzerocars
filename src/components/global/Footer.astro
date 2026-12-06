@@ -55,8 +55,8 @@ const socials = settings
             <p class="footer_tagline">{settings.tagline}</p>
             <p class="footer_about text-style-small">
               Checked, flood-free, honestly priced pre-owned cars in{" "}
-              {settings.city}, {settings.state} — and exclusive member offers
-              on new cars.
+              {settings.city}, {settings.state} — and exclusive member offers on
+              new cars.
             </p>
             <div class="footer_cta">
               <Button
@@ -75,14 +75,17 @@ const socials = settings
                 emphasis="secondary"
                 size="small"
               >
-                <Icon name="phone" weight="bold" /> {displayPhone(settings.phone)}
+                <Icon name="phone" weight="bold" />{" "}
+                {displayPhone(settings.phone)}
               </Button>
             </div>
           </div>
           <nav class="footer_nav" aria-label="Footer">
             {groups.map((group) => (
               <div class="footer_group">
-                <p class="footer_group-title text-style-eyebrow">{group.title}</p>
+                <p class="footer_group-title text-style-eyebrow">
+                  {group.title}
+                </p>
                 <ul class="footer_links">
                   {group.links.map((link) => (
                     <li>
@@ -103,7 +106,12 @@ const socials = settings
                 <br />
                 {settings.hoursWeekdays}
               </address>
-              <a class="footer_link" href={settings.mapUrl} target="_blank" rel="noopener">
+              <a
+                class="footer_link"
+                href={settings.mapUrl}
+                target="_blank"
+                rel="noopener"
+              >
                 Get directions
               </a>
             </div>
@@ -111,13 +119,20 @@ const socials = settings
         </div>
         <div class="footer_bottom">
           <p class="footer_copyright text-style-xsmall">
-            &copy; <span id="year">{thisYear}</span>&nbsp;{SITE_NAME}, {settings.city}.
-            Ground Zero Cars is an independent dealer and referral partner. Brand names
-            belong to their owners. Prices are indicative until confirmed.
+            &copy; <span id="year">{thisYear}</span>&nbsp;{SITE_NAME},{" "}
+            {settings.city}. Ground Zero Cars is an independent dealer and
+            referral partner. Brand names belong to their owners. Prices are
+            indicative until confirmed.
           </p>
           <div class="footer_meta">
             {socials.map((s) => (
-              <a class="footer_social" href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+              <a
+                class="footer_social"
+                href={s.href}
+                target="_blank"
+                rel="noopener"
+                aria-label={s.label}
+              >
                 <Icon name={s.icon} weight="regular" />
               </a>
             ))}

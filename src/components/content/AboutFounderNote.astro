@@ -29,7 +29,13 @@ const words = quote?.replace(/^[“"]|[”"]$/g, "");
       <figcaption class="about-note_who">
         {photo && (
           <span class="about-note_face">
-            <Img src={photo.src} variant="constrained" width={320} sizes="3.5rem" class="about-note_img" />
+            <Img
+              src={photo.src}
+              variant="constrained"
+              width={320}
+              sizes="3.5rem"
+              class="about-note_img"
+            />
           </span>
         )}
         <span class="about-note_meta">

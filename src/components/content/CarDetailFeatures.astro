@@ -20,9 +20,10 @@ const GROUPS = [
   { id: "technology", label: "Technology & entertainment" },
   { id: "exterior", label: "Exterior" },
 ] as const;
-const groups = GROUPS.map((g) => ({ ...g, items: features.filter((f) => f.data.group === g.id) })).filter(
-  (g) => g.items.length > 0,
-);
+const groups = GROUPS.map((g) => ({
+  ...g,
+  items: features.filter((f) => f.data.group === g.id),
+})).filter((g) => g.items.length > 0);
 ---
 
 {
@@ -31,7 +32,8 @@ const groups = GROUPS.map((g) => ({ ...g, items: features.filter((f) => f.data.g
       {groups.map((group) => (
         <div class="car-features_group">
           <h3 class="car-features_title">
-            {group.label} <span class="car-features_count">{group.items.length}</span>
+            {group.label}{" "}
+            <span class="car-features_count">{group.items.length}</span>
           </h3>
           <ul class="car-features_list">
             {group.items.map((feature) => (

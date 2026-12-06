@@ -31,7 +31,10 @@ const channels = new Set(cars.map((c) => c.data.channel));
 {
   render && cars.length > 0 && (
     <div class="new-car-models_wrap">
-      <Filter countText="Showing {results} of {total} models" clearText="Show all">
+      <Filter
+        countText="Showing {results} of {total} models"
+        clearText="Show all"
+      >
         <FilterField
           slot="controls"
           variant="radio"
@@ -56,12 +59,16 @@ const channels = new Set(cars.map((c) => c.data.channel));
         />
         <Grid small={2} large={3}>
           {cars.map((car) => (
-            <FilterItem fields={{ body: car.data.bodyType, showroom: car.data.channel }}>
+            <FilterItem
+              fields={{ body: car.data.bodyType, showroom: car.data.channel }}
+            >
               <NewCarModelCard car={car} brand={brand} pageUrl={pageUrl} />
             </FilterItem>
           ))}
         </Grid>
-        <p slot="empty">No model matches both. Try another body type or showroom.</p>
+        <p slot="empty">
+          No model matches both. Try another body type or showroom.
+        </p>
       </Filter>
     </div>
   )

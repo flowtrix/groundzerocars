@@ -20,7 +20,10 @@ import {
   type SectionItem,
 } from "@/utils/content.ts";
 
-type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "paddingTop" | "paddingBottom"
+> & {
   /** The section entry. */
   section: SectionEntry;
   /** The reasons. */
@@ -31,7 +34,15 @@ type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "pad
   theme?: ComponentProps<typeof Section>["theme"];
 };
 
-const { render = true, section, items, variant = "cards", theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const {
+  render = true,
+  section,
+  items,
+  variant = "cards",
+  theme = "inherit",
+  paddingTop,
+  paddingBottom,
+} = Astro.props;
 const d = section.data;
 const bento = variant === "cards" && items.length === 4;
 
@@ -39,8 +50,15 @@ const bento = variant === "cards" && items.length === 4;
 // the middle one by score, so it reads as a typical car rather than the best.
 const stock = await getStock();
 const scored = stock
-  .filter((c) => c.data.cover && c.data.inspectionScore && c.data.inspectionEngine !== undefined)
-  .sort((a, b) => (a.data.inspectionScore ?? 0) - (b.data.inspectionScore ?? 0));
+  .filter(
+    (c) =>
+      c.data.cover &&
+      c.data.inspectionScore &&
+      c.data.inspectionEngine !== undefined,
+  )
+  .sort(
+    (a, b) => (a.data.inspectionScore ?? 0) - (b.data.inspectionScore ?? 0),
+  );
 const sample = scored[Math.floor((scored.length - 1) / 2)];
 const parts = sample
   ? (
@@ -54,135 +72,175 @@ const parts = sample
     ).filter(([, v]) => typeof v === "number")
   : [];
 const note = sample?.data.inspectionNotes?.split(/(?<=\.)\s/)[0];
-
 ---
 
-<Section render={render && items.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6" id={d.anchor} animate>
-  <SectionIntro eyebrow={d.eyebrow} heading={d.heading} subheading={d.subheading} buttonLabel={d.buttonLabel} buttonHref={d.buttonHref} variant="split" size={variant === "checklist" ? "h3" : "h2"} />
-  {variant === "checklist" ? (
-    <div class="why-us_check">
-      {sample && (
-        <a class="why-us_report is-panel" href={carUrl(sample)}>
-          <span class="why-us_report-head">
-            <span class="why-us_report-photo">
-              <CarVisual
-                image={sample.data.cover ? { src: sample.data.cover.src, alt: "" } : undefined}
-                bodyType={sample.data.bodyType}
-                ratio="1-1"
-                sizes="6rem"
-              />
-            </span>
-            <span class="why-us_report-car">
-              <span class="why-us_report-kicker">Inspection report · real car in stock</span>
-              <span class="why-us_report-name">
-                {sample.data.mfgYear} {carName(sample)}
+<Section
+  render={render && items.length > 0}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  gap="6"
+  id={d.anchor}
+  animate
+>
+  <SectionIntro
+    eyebrow={d.eyebrow}
+    heading={d.heading}
+    subheading={d.subheading}
+    buttonLabel={d.buttonLabel}
+    buttonHref={d.buttonHref}
+    variant="split"
+    size={variant === "checklist" ? "h3" : "h2"}
+  />
+  {
+    variant === "checklist" ? (
+      <div class="why-us_check">
+        {sample && (
+          <a class="why-us_report is-panel" href={carUrl(sample)}>
+            <span class="why-us_report-head">
+              <span class="why-us_report-photo">
+                <CarVisual
+                  image={
+                    sample.data.cover
+                      ? { src: sample.data.cover.src, alt: "" }
+                      : undefined
+                  }
+                  bodyType={sample.data.bodyType}
+                  ratio="1-1"
+                  sizes="6rem"
+                />
               </span>
-            </span>
-            <span class="why-us_report-score" style={`--_score: ${(sample.data.inspectionScore ?? 0) * 10}`}>
-              <span class="why-us_report-value">{sample.data.inspectionScore?.toFixed(1)}</span>
-              <span class="why-us_report-max">/10</span>
-            </span>
-          </span>
-          <span class="why-us_bars">
-            {parts.map(([label, value]) => (
-              <span class="why-us_bar" style={`--_v: ${value}`}>
-                <span class="why-us_bar-label">{label}</span>
-                <span class="why-us_bar-track" aria-hidden="true">
-                  <span class="why-us_bar-fill" />
+              <span class="why-us_report-car">
+                <span class="why-us_report-kicker">
+                  Inspection report · real car in stock
                 </span>
-                <span class="why-us_bar-value">{value}</span>
+                <span class="why-us_report-name">
+                  {sample.data.mfgYear} {carName(sample)}
+                </span>
               </span>
-            ))}
-          </span>
-          {note && (
-            <span class="why-us_note">
-              <Icon name="note-pencil" weight="bold" />
-              <span>{note}</span>
+              <span
+                class="why-us_report-score"
+                style={`--_score: ${(sample.data.inspectionScore ?? 0) * 10}`}
+              >
+                <span class="why-us_report-value">
+                  {sample.data.inspectionScore?.toFixed(1)}
+                </span>
+                <span class="why-us_report-max">/10</span>
+              </span>
             </span>
-          )}
-        </a>
-      )}
-      <ul class="why-us_list" role="list">
-        {items.map((item) => (
-          <li class="why-us_row">
-            {item.data.icon && (
-              <span class="why-us_icon">
-                <Icon name={item.data.icon} weight="bold" />
+            <span class="why-us_bars">
+              {parts.map(([label, value]) => (
+                <span class="why-us_bar" style={`--_v: ${value}`}>
+                  <span class="why-us_bar-label">{label}</span>
+                  <span class="why-us_bar-track" aria-hidden="true">
+                    <span class="why-us_bar-fill" />
+                  </span>
+                  <span class="why-us_bar-value">{value}</span>
+                </span>
+              ))}
+            </span>
+            {note && (
+              <span class="why-us_note">
+                <Icon name="note-pencil" weight="bold" />
+                <span>{note}</span>
               </span>
             )}
-            <div>
-              <h3 class="why-us_title">{item.data.title}</h3>
-              {item.data.text && <p class="why-us_text">{item.data.text}</p>}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  ) : (
-  <ul class:list={["why-us_wrap", bento && "bento"]}>
-    {
-      items.map((item, i) => {
-        const feature = bento && i === 0 && sample;
-        return (
-          <li class:list={["why-us_tile", feature && "feature", bento && i === 3 && "wide"]}>
-            <div class="why-us_copy">
+          </a>
+        )}
+        <ul class="why-us_list" role="list">
+          {items.map((item) => (
+            <li class="why-us_row">
               {item.data.icon && (
                 <span class="why-us_icon">
                   <Icon name={item.data.icon} weight="bold" />
                 </span>
               )}
-              <h3 class="why-us_title">{item.data.title}</h3>
-              {item.data.text && <p class="why-us_text">{item.data.text}</p>}
-            </div>
-
-            {feature && (
-              <a class="why-us_report" href={carUrl(sample)}>
-                <span class="why-us_report-head">
-                  <span class="why-us_report-photo">
-                    <CarVisual
-                      image={sample.data.cover ? { src: sample.data.cover.src, alt: "" } : undefined}
-                      bodyType={sample.data.bodyType}
-                      ratio="1-1"
-                      sizes="6rem"
-                    />
-                  </span>
-                  <span class="why-us_report-car">
-                    <span class="why-us_report-kicker">Sample report</span>
-                    <span class="why-us_report-name">
-                      {sample.data.mfgYear} {carName(sample)}
-                    </span>
-                  </span>
-                  <span class="why-us_report-score" style={`--_score: ${(sample.data.inspectionScore ?? 0) * 10}`}>
-                    <span class="why-us_report-value">{sample.data.inspectionScore?.toFixed(1)}</span>
-                    <span class="why-us_report-max">/10</span>
-                  </span>
-                </span>
-                <span class="why-us_bars">
-                  {parts.map(([label, value]) => (
-                    <span class="why-us_bar" style={`--_v: ${value}`}>
-                      <span class="why-us_bar-label">{label}</span>
-                      <span class="why-us_bar-track" aria-hidden="true">
-                        <span class="why-us_bar-fill" />
-                      </span>
-                      <span class="why-us_bar-value">{value}</span>
-                    </span>
-                  ))}
-                </span>
-                {note && (
-                  <span class="why-us_note">
-                    <Icon name="note-pencil" weight="bold" />
-                    <span>{note}</span>
+              <div>
+                <h3 class="why-us_title">{item.data.title}</h3>
+                {item.data.text && <p class="why-us_text">{item.data.text}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <ul class:list={["why-us_wrap", bento && "bento"]}>
+        {items.map((item, i) => {
+          const feature = bento && i === 0 && sample;
+          return (
+            <li
+              class:list={[
+                "why-us_tile",
+                feature && "feature",
+                bento && i === 3 && "wide",
+              ]}
+            >
+              <div class="why-us_copy">
+                {item.data.icon && (
+                  <span class="why-us_icon">
+                    <Icon name={item.data.icon} weight="bold" />
                   </span>
                 )}
-              </a>
-            )}
+                <h3 class="why-us_title">{item.data.title}</h3>
+                {item.data.text && <p class="why-us_text">{item.data.text}</p>}
+              </div>
 
-          </li>
-        );
-      })
-    }
-  </ul>
-  )}
+              {feature && (
+                <a class="why-us_report" href={carUrl(sample)}>
+                  <span class="why-us_report-head">
+                    <span class="why-us_report-photo">
+                      <CarVisual
+                        image={
+                          sample.data.cover
+                            ? { src: sample.data.cover.src, alt: "" }
+                            : undefined
+                        }
+                        bodyType={sample.data.bodyType}
+                        ratio="1-1"
+                        sizes="6rem"
+                      />
+                    </span>
+                    <span class="why-us_report-car">
+                      <span class="why-us_report-kicker">Sample report</span>
+                      <span class="why-us_report-name">
+                        {sample.data.mfgYear} {carName(sample)}
+                      </span>
+                    </span>
+                    <span
+                      class="why-us_report-score"
+                      style={`--_score: ${(sample.data.inspectionScore ?? 0) * 10}`}
+                    >
+                      <span class="why-us_report-value">
+                        {sample.data.inspectionScore?.toFixed(1)}
+                      </span>
+                      <span class="why-us_report-max">/10</span>
+                    </span>
+                  </span>
+                  <span class="why-us_bars">
+                    {parts.map(([label, value]) => (
+                      <span class="why-us_bar" style={`--_v: ${value}`}>
+                        <span class="why-us_bar-label">{label}</span>
+                        <span class="why-us_bar-track" aria-hidden="true">
+                          <span class="why-us_bar-fill" />
+                        </span>
+                        <span class="why-us_bar-value">{value}</span>
+                      </span>
+                    ))}
+                  </span>
+                  {note && (
+                    <span class="why-us_note">
+                      <Icon name="note-pencil" weight="bold" />
+                      <span>{note}</span>
+                    </span>
+                  )}
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
 </Section>
 
 <style is:global>
@@ -314,7 +372,6 @@ const note = sample?.data.inspectionNotes?.split(/(?<=\.)\s/)[0];
           flex-direction: row;
           align-items: stretch;
           justify-content: space-between;
-
         }
       }
     }
@@ -437,7 +494,10 @@ const note = sample?.data.inspectionNotes?.split(/(?<=\.)\s/)[0];
       border-radius: var(--radius-round);
       background:
         radial-gradient(closest-side, var(--background-2) 79%, transparent 80%),
-        conic-gradient(var(--positive-text) calc(var(--_score) * 1%), var(--background-3) 0);
+        conic-gradient(
+          var(--positive-text) calc(var(--_score) * 1%),
+          var(--background-3) 0
+        );
     }
 
     .why-us_report-value {
@@ -507,6 +567,5 @@ const note = sample?.data.inspectionNotes?.split(/(?<=\.)\s/)[0];
         margin-top: 0.1em;
       }
     }
-
   }
 </style>

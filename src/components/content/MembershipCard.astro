@@ -39,7 +39,11 @@ const {
 {
   render && (
     <div class:list={["member-card_wrap", variant !== "default" && variant]}>
-      <div class="member-card_card theme-brand" role="img" aria-label={`Ground Zero member card, ${memberId}${benefit ? `, ${benefitLabel} ${benefit}` : ""}`}>
+      <div
+        class="member-card_card theme-brand"
+        role="img"
+        aria-label={`Ground Zero member card, ${memberId}${benefit ? `, ${benefitLabel} ${benefit}` : ""}`}
+      >
         <div class="member-card_top">
           <Icon src={emblem} class="member-card_emblem" />
           <p class="member-card_brand">
@@ -69,8 +73,7 @@ const {
         <p class="member-card_receipt" aria-hidden="true">
           <Icon name="receipt" weight="bold" />
           <span>
-            Member benefit{" "}
-            <strong>applied on invoice</strong>
+            Member benefit <strong>applied on invoice</strong>
           </span>
           <Icon name="check-circle" weight="fill" class="member-card_tick" />
         </p>
@@ -111,7 +114,8 @@ const {
         linear-gradient(150deg, var(--background-3), var(--background-2) 70%);
       box-shadow:
         0 2rem 4rem -1.5rem var(--shadow-color),
-        inset 0 var(--border-width) 0 color-mix(in lab, var(--text) 14%, transparent);
+        inset 0 var(--border-width) 0
+          color-mix(in lab, var(--text) 14%, transparent);
       color: var(--text);
 
       /* A lime edge along the bottom, the one accent on the card. */
@@ -169,8 +173,18 @@ const {
       margin-inline-start: auto;
       border-radius: var(--radius-xsmall);
       background:
-        linear-gradient(90deg, transparent 45%, color-mix(in lab, var(--background) 35%, transparent) 45% 55%, transparent 55%),
-        linear-gradient(0deg, transparent 45%, color-mix(in lab, var(--background) 35%, transparent) 45% 55%, transparent 55%),
+        linear-gradient(
+          90deg,
+          transparent 45%,
+          color-mix(in lab, var(--background) 35%, transparent) 45% 55%,
+          transparent 55%
+        ),
+        linear-gradient(
+          0deg,
+          transparent 45%,
+          color-mix(in lab, var(--background) 35%, transparent) 45% 55%,
+          transparent 55%
+        ),
         color-mix(in lab, var(--accent-background) 70%, var(--text));
       opacity: 0.9;
     }

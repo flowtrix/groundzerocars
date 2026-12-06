@@ -9,7 +9,10 @@ import Section from "@/components/wrapper/Section.astro";
 import Icon from "@/components/media/Icon.astro";
 import type { Section as SectionEntry, SectionItem } from "@/utils/content.ts";
 
-type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "paddingTop" | "paddingBottom"
+> & {
   /** The section entry. */
   section: SectionEntry;
   /** The promises shown. */
@@ -32,8 +35,17 @@ const {
 const d = section.data;
 ---
 
-<Section render={render && items.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} id={d.anchor}>
-  <ul class:list={["trust-strip_wrap", variant === "compact" && "compact"]} aria-label={d.heading || "Our promises"}>
+<Section
+  render={render && items.length > 0}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  id={d.anchor}
+>
+  <ul
+    class:list={["trust-strip_wrap", variant === "compact" && "compact"]}
+    aria-label={d.heading || "Our promises"}
+  >
     {
       items.map((item) => (
         <li class="trust-strip_item">
@@ -44,7 +56,9 @@ const d = section.data;
           )}
           <span class="trust-strip_text">
             <span class="trust-strip_title">{item.data.title}</span>
-            {item.data.text && <span class="trust-strip_note">{item.data.text}</span>}
+            {item.data.text && (
+              <span class="trust-strip_note">{item.data.text}</span>
+            )}
           </span>
         </li>
       ))
@@ -79,7 +93,8 @@ const d = section.data;
           border-radius: 0;
           border: 0;
           background: none;
-          box-shadow: inset calc(var(--border-width) * -1) calc(var(--border-width) * -1) 0 var(--border);
+          box-shadow: inset calc(var(--border-width) * -1)
+            calc(var(--border-width) * -1) 0 var(--border);
         }
       }
     }

@@ -34,7 +34,14 @@ import {
   carEnquiry,
   type Car,
 } from "@/utils/content.ts";
-import { formatLakh, formatKm, formatMonthYear, ownerLabel, FUEL_LABEL, TRANSMISSION_LABEL } from "@/utils/inr.ts";
+import {
+  formatLakh,
+  formatKm,
+  formatMonthYear,
+  ownerLabel,
+  FUEL_LABEL,
+  TRANSMISSION_LABEL,
+} from "@/utils/inr.ts";
 import { carPhotos, getSimilarCars, specGroups } from "@/utils/car-detail.ts";
 import { product } from "@/utils/schema.ts";
 import { SITE_URL } from "@/consts.ts";
@@ -57,57 +64,131 @@ const features = await getFeatures(d.features);
 const similar = await getSimilarCars(car, 4);
 const specs = specGroups(car);
 const faqs = await Promise.all(
-  (await getFaqs(sold ? ["buying"] : ["buying", "paperwork"], 5)).map(async (faq) => ({ faq, ...(await render(faq)) })),
+  (await getFaqs(sold ? ["buying"] : ["buying", "paperwork"], 5)).map(
+    async (faq) => ({ faq, ...(await render(faq)) }),
+  ),
 );
 
 /* ---------------- paperwork ---------------- */
 
 const documents = [
-  { label: "RC (registration certificate)", value: "In hand", state: "yes", note: "Transfer to your name handled by us" },
-  { label: "Form 29 / 30", value: "Ready to sign", state: "yes", note: "Transfer of ownership forms" },
+  {
+    label: "RC (registration certificate)",
+    value: "In hand",
+    state: "yes",
+    note: "Transfer to your name handled by us",
+  },
+  {
+    label: "Form 29 / 30",
+    value: "Ready to sign",
+    state: "yes",
+    note: "Transfer of ownership forms",
+  },
   d.hypothecationCleared === undefined
-    ? { label: "Hypothecation cleared (Form 35 / bank NOC)", value: "Being confirmed", state: "info" }
+    ? {
+        label: "Hypothecation cleared (Form 35 / bank NOC)",
+        value: "Being confirmed",
+        state: "info",
+      }
     : d.hypothecationCleared
-      ? { label: "Hypothecation cleared (Form 35 / bank NOC)", value: "Cleared", state: "yes", note: "No hypothecation on the RC" }
-      : { label: "Hypothecation cleared (Form 35 / bank NOC)", value: "Being closed", state: "info", note: "Bank NOC before delivery" },
+      ? {
+          label: "Hypothecation cleared (Form 35 / bank NOC)",
+          value: "Cleared",
+          state: "yes",
+          note: "No hypothecation on the RC",
+        }
+      : {
+          label: "Hypothecation cleared (Form 35 / bank NOC)",
+          value: "Being closed",
+          state: "info",
+          note: "Bank NOC before delivery",
+        },
   d.registrationState === "assam"
-    ? { label: "NOC (Form 28)", value: "Not needed", state: "yes", note: "Registered in Assam" }
-    : { label: "NOC (Form 28)", value: "Arranged by us", state: "info", note: `Registered outside Assam (${d.rto ?? "other state"})` },
+    ? {
+        label: "NOC (Form 28)",
+        value: "Not needed",
+        state: "yes",
+        note: "Registered in Assam",
+      }
+    : {
+        label: "NOC (Form 28)",
+        value: "Arranged by us",
+        state: "info",
+        note: `Registered outside Assam (${d.rto ?? "other state"})`,
+      },
   d.insuranceType === "expired" || !d.insuranceType
-    ? { label: "Insurance", value: "Expired", state: "no", note: "Renewal arranged before delivery" }
+    ? {
+        label: "Insurance",
+        value: "Expired",
+        state: "no",
+        note: "Renewal arranged before delivery",
+      }
     : {
         label: "Insurance",
-        value: d.insuranceType === "comprehensive" ? "Comprehensive" : "Third party",
+        value:
+          d.insuranceType === "comprehensive" ? "Comprehensive" : "Third party",
         state: "yes",
-        note: d.insuranceValidTill ? `Valid till ${formatMonthYear(d.insuranceValidTill)}` : undefined,
+        note: d.insuranceValidTill
+          ? `Valid till ${formatMonthYear(d.insuranceValidTill)}`
+          : undefined,
       },
   d.ncbTransferable === undefined
     ? undefined
-    : { label: "No-claim bonus (NCB)", value: d.ncbTransferable ? "Transferable" : "Not transferable", state: d.ncbTransferable ? "yes" : "no" },
-  { label: "PUC (pollution certificate)", value: "Fresh at delivery", state: "info" },
+    : {
+        label: "No-claim bonus (NCB)",
+        value: d.ncbTransferable ? "Transferable" : "Not transferable",
+        state: d.ncbTransferable ? "yes" : "no",
+      },
+  {
+    label: "PUC (pollution certificate)",
+    value: "Fresh at delivery",
+    state: "info",
+  },
   d.serviceRecords === undefined
     ? undefined
     : {
         label: "Service records",
         value: d.serviceRecords ? "Available" : "Not available",
         state: d.serviceRecords ? "yes" : "no",
-        note: d.serviceHistory === "authorised" ? "Authorised workshop" : d.serviceHistory === "mixed" ? "Authorised and local workshops" : undefined,
+        note:
+          d.serviceHistory === "authorised"
+            ? "Authorised workshop"
+            : d.serviceHistory === "mixed"
+              ? "Authorised and local workshops"
+              : undefined,
       },
   d.spareKey === undefined
     ? undefined
-    : { label: "Spare key", value: d.spareKey ? "Available" : "Single key only", state: d.spareKey ? "yes" : "no" },
-].filter(Boolean) as { label: string; value: string; state: "yes" | "no" | "info"; note?: string }[];
+    : {
+        label: "Spare key",
+        value: d.spareKey ? "Available" : "Single key only",
+        state: d.spareKey ? "yes" : "no",
+      },
+].filter(Boolean) as {
+  label: string;
+  value: string;
+  state: "yes" | "no" | "info";
+  note?: string;
+}[];
 
 /* ---------------- SEO ---------------- */
 
-const ogImage = d.cover ? (await getImage({ src: d.cover.src, width: 1200, format: "jpg" })).src : undefined;
+const ogImage = d.cover
+  ? (await getImage({ src: d.cover.src, width: 1200, format: "jpg" })).src
+  : undefined;
 // BaseHead adds " | Ground Zero Cars" (20 characters), so the page's own part
 // keeps to 40 to stay inside the 60 a results page shows: the first that fits.
-const fit = (max: number, ...options: string[]) => options.find((o) => o.length <= max) ?? options[options.length - 1];
+const fit = (max: number, ...options: string[]) =>
+  options.find((o) => o.length <= max) ?? options[options.length - 1];
 const name = carName(car);
 const soldIn = d.soldToCity || settings.city;
 const title = sold
-  ? fit(40, `${d.mfgYear} ${name}, sold in ${soldIn}`, `${d.mfgYear} ${d.model}, sold in ${soldIn}`, `${d.mfgYear} ${d.model}, sold`)
+  ? fit(
+      40,
+      `${d.mfgYear} ${name}, sold in ${soldIn}`,
+      `${d.mfgYear} ${d.model}, sold in ${soldIn}`,
+      `${d.mfgYear} ${d.model}, sold`,
+    )
   : fit(
       40,
       `Used ${d.mfgYear} ${name}, ${price}, Golaghat`,
@@ -120,7 +201,9 @@ const title = sold
 // then the inspection score while it fits.
 const specLine = `${formatKm(d.km)}, ${FUEL_LABEL[d.fuel]} ${TRANSMISSION_LABEL[d.transmission].toLowerCase()}, ${ownerLabel(d.owners)}`;
 const priceLine = `${price}, RC transfer included.`;
-const checked = d.inspectionScore ? ` Ground Zero Checked ${d.inspectionScore.toFixed(1)}/10.` : "";
+const checked = d.inspectionScore
+  ? ` Ground Zero Checked ${d.inspectionScore.toFixed(1)}/10.`
+  : "";
 const description = sold
   ? `${d.title} delivered to a family in ${soldIn}. See similar checked used cars for sale at Ground Zero Cars, Golaghat.`
   : fit(
@@ -137,7 +220,11 @@ const base = product({
   image: ogImage,
   sku: d.stockId,
   brand: d.make,
-  offer: { price: d.price, priceCurrency: "INR", availability: sold ? "OutOfStock" : "InStock" },
+  offer: {
+    price: d.price,
+    priceCurrency: "INR",
+    availability: sold ? "OutOfStock" : "InStock",
+  },
 });
 const schema = {
   ...base,
@@ -152,15 +239,30 @@ const schema = {
   vehicleTransmission: TRANSMISSION_LABEL[d.transmission],
   numberOfPreviousOwners: d.owners,
   seatingCapacity: d.seats,
-  mileageFromOdometer: { "@type": "QuantitativeValue", value: d.km, unitCode: "KMT" },
+  mileageFromOdometer: {
+    "@type": "QuantitativeValue",
+    value: d.km,
+    unitCode: "KMT",
+  },
   vehicleEngine: d.engineCc
-    ? { "@type": "EngineSpecification", engineDisplacement: { "@type": "QuantitativeValue", value: d.engineCc, unitCode: "CMQ" } }
+    ? {
+        "@type": "EngineSpecification",
+        engineDisplacement: {
+          "@type": "QuantitativeValue",
+          value: d.engineCc,
+          unitCode: "CMQ",
+        },
+      }
     : undefined,
   offers: {
     ...(base.offers as object),
     itemCondition: "https://schema.org/UsedCondition",
     ...(status === "booked" && { availability: "https://schema.org/Reserved" }),
-    seller: { "@type": "AutoDealer", name: settings.businessName, telephone: `+91${settings.phone}` },
+    seller: {
+      "@type": "AutoDealer",
+      name: settings.businessName,
+      telephone: `+91${settings.phone}`,
+    },
   },
 };
 
@@ -179,7 +281,13 @@ const actionBar = sold
     };
 ---
 
-<Layout title={title} description={description} image={ogImage} schema={schema} actionBar={actionBar}>
+<Layout
+  title={title}
+  description={description}
+  image={ogImage}
+  schema={schema}
+  actionBar={actionBar}
+>
   {/* Breadcrumbs, photos, price panel and the car's details */}
   <Section paddingTop="xsmall" paddingBottom="small" gap="4">
     <Breadcrumbs
@@ -191,10 +299,29 @@ const actionBar = sold
         { label: carName(car) },
       ]}
     />
-    <CarDetailLayout panelLabel={sold ? "About this sale" : "Price and enquiry"}>
-      <CarDetailGallery slot="gallery" photos={photos} name={d.title} bodyType={d.bodyType} status={status} score={d.inspectionScore} credit={d.photoCredit} />
+    <CarDetailLayout
+      panelLabel={sold ? "About this sale" : "Price and enquiry"}
+    >
+      <CarDetailGallery
+        slot="gallery"
+        photos={photos}
+        name={d.title}
+        bodyType={d.bodyType}
+        status={status}
+        score={d.inspectionScore}
+        credit={d.photoCredit}
+      />
       <CarDetailSummary slot="panel" car={car} message={message} url={url} />
-      {!sold && <PincodeCheck slot="panel" variant="card" heading="Check delivery to your pincode" carName={d.title} />}
+      {
+        !sold && (
+          <PincodeCheck
+            slot="panel"
+            variant="card"
+            heading="Check delivery to your pincode"
+            carName={d.title}
+          />
+        )
+      }
 
       <CarDetailBlock id="overview" heading="Car overview">
         <CarDetailKeySpecs car={car} />
@@ -235,17 +362,29 @@ const actionBar = sold
             heading="Documents & paperwork"
             intro="Paperwork is where used-car deals go wrong. Here is where this car stands; we handle the RC transfer for you."
           >
-            <CarDetailTable caption={`Documents for the ${d.title}`} columns={["Document", "Status"]} rows={documents} />
+            <CarDetailTable
+              caption={`Documents for the ${d.title}`}
+              columns={["Document", "Status"]}
+              rows={documents}
+            />
           </CarDetailBlock>
         )
       }
 
-      <CarDetailBlock id="specifications" heading="Full specifications" note="Specs: manufacturer data">
+      <CarDetailBlock
+        id="specifications"
+        heading="Full specifications"
+        note="Specs: manufacturer data"
+      >
         <Accordion openFirst>
           {
             specs.map((group) => (
               <AccordionItem heading={group.title}>
-                <CarDetailTable caption={group.title} columns={["Specification", "Value"]} rows={group.rows} />
+                <CarDetailTable
+                  caption={group.title}
+                  columns={["Specification", "Value"]}
+                  rows={group.rows}
+                />
               </AccordionItem>
             ))
           }
@@ -254,7 +393,11 @@ const actionBar = sold
 
       {
         features.length > 0 && (
-          <CarDetailBlock id="features" heading="Features" intro={`${features.length} features we checked are working on this car.`}>
+          <CarDetailBlock
+            id="features"
+            heading="Features"
+            intro={`${features.length} features we checked are working on this car.`}
+          >
             <CarDetailFeatures features={features} />
           </CarDetailBlock>
         )
@@ -287,9 +430,20 @@ const actionBar = sold
           subheading={`Same body type or within ₹1.5 Lakh of ${price}, all Ground Zero Checked.`}
           size="h3"
         />
-        <Slider label="Similar cars" xsmall={1.15} small={2} medium={2.5} large={4} markers={false} loop={false}>
+        <Slider
+          label="Similar cars"
+          xsmall={1.15}
+          small={2}
+          medium={2.5}
+          large={4}
+          markers={false}
+          loop={false}
+        >
           {similar.map((other) => (
-            <CarCard car={other} sizes="(min-width: 62rem) 25vw, (min-width: 30rem) 50vw, 85vw" />
+            <CarCard
+              car={other}
+              sizes="(min-width: 62rem) 25vw, (min-width: 30rem) 50vw, 85vw"
+            />
           ))}
         </Slider>
         <ButtonWrapper marginTop="0">

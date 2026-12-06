@@ -11,7 +11,14 @@
 import Button from "@/components/Button.astro";
 import Icon from "@/components/media/Icon.astro";
 import CarDetailShare from "@/components/content/CarDetailShare.astro";
-import { carName, getSettings, telHref, displayPhone, whatsappHref, type Car } from "@/utils/content.ts";
+import {
+  carName,
+  getSettings,
+  telHref,
+  displayPhone,
+  whatsappHref,
+  type Car,
+} from "@/utils/content.ts";
 import {
   formatLakh,
   formatINR,
@@ -37,10 +44,18 @@ const { render = true, car, message, url } = Astro.props;
 const d = car.data;
 const settings = await getSettings();
 const status = d.status;
-const statusLabel = { available: "Available", booked: "Booked", sold: "Sold" }[status];
+const statusLabel = { available: "Available", booked: "Booked", sold: "Sold" }[
+  status
+];
 const price = formatLakh(d.price);
-const priceDrop = d.originalPrice && d.originalPrice > d.price ? d.originalPrice - d.price : 0;
-const facts = [formatKm(d.km), FUEL_LABEL[d.fuel], TRANSMISSION_LABEL[d.transmission], ownerLabel(d.owners)];
+const priceDrop =
+  d.originalPrice && d.originalPrice > d.price ? d.originalPrice - d.price : 0;
+const facts = [
+  formatKm(d.km),
+  FUEL_LABEL[d.fuel],
+  TRANSMISSION_LABEL[d.transmission],
+  ownerLabel(d.owners),
+];
 const place = [d.rto, d.rtoCity].filter(Boolean).join(" ");
 
 const insurance =
@@ -58,146 +73,194 @@ const shareText = `Have a look at this ${d.title} — ${price}, ${formatKm(d.km)
   render && (
     <div class:list={["car-summary_wrap", status]}>
       <div class="car-summary_head">
-      <div class="car-summary_top">
-        <span class:list={["car-summary_status", status]}>
-          <span class="car-summary_dot" aria-hidden="true" />
-          {statusLabel}
-        </span>
-        <span class="car-summary_id">
-          Stock ID <strong>{d.stockId}</strong>
-        </span>
-      </div>
+        <div class="car-summary_top">
+          <span class:list={["car-summary_status", status]}>
+            <span class="car-summary_dot" aria-hidden="true" />
+            {statusLabel}
+          </span>
+          <span class="car-summary_id">
+            Stock ID <strong>{d.stockId}</strong>
+          </span>
+        </div>
 
-      <h1 class="car-summary_title">
-        <span class="car-summary_make">
-          {d.mfgYear} {d.make}
-        </span>
-        <span class="car-summary_name">{carName(car)}</span>
-      </h1>
+        <h1 class="car-summary_title">
+          <span class="car-summary_make">
+            {d.mfgYear} {d.make}
+          </span>
+          <span class="car-summary_name">{carName(car)}</span>
+        </h1>
 
-      <ul class="car-summary_facts" aria-label="Key facts">
-        {facts.map((fact) => (
-          <li>{fact}</li>
-        ))}
-        {place && <li>{place}</li>}
-      </ul>
+        <ul class="car-summary_facts" aria-label="Key facts">
+          {facts.map((fact) => (
+            <li>{fact}</li>
+          ))}
+          {place && <li>{place}</li>}
+        </ul>
       </div>
 
       <div class="car-summary_box">
-      {status === "sold" ? (
-        <div class="car-summary_sold">
-          <p class="car-summary_delivered">
-            <Icon name="seal-check" weight="fill" />
-            <span>
-              Delivered to a family in {d.soldToCity || settings.city}
-              {d.soldOn && <> · {formatMonthYear(d.soldOn)}</>}
-            </span>
-          </p>
-          <p class="car-summary_was">Listed at {price}. Similar cars come in every month.</p>
-        </div>
-      ) : (
-        <div class="car-summary_price">
-          <p class="car-summary_amount">
-            {priceDrop > 0 && d.originalPrice && (
-              <s class="car-summary_strike">
-                <span class="sr-only">Was </span>
-                {formatLakh(d.originalPrice)}
-              </s>
-            )}
-            <span class="car-summary_lakh">
-              {priceDrop > 0 && <span class="sr-only">now </span>}
-              {price}
-            </span>
-          </p>
-          <p class="car-summary_full">
-            <span>{formatINR(d.price)}</span>
-            <span aria-hidden="true">·</span>
-            <span>Includes RC transfer &amp; paperwork</span>
-          </p>
-          {priceDrop > 0 && (
-            <p class="car-summary_drop">
-              <Icon name="arrow-down" weight="bold" /> Price dropped {formatINR(priceDrop)}
+        {status === "sold" ? (
+          <div class="car-summary_sold">
+            <p class="car-summary_delivered">
+              <Icon name="seal-check" weight="fill" />
+              <span>
+                Delivered to a family in {d.soldToCity || settings.city}
+                {d.soldOn && <> · {formatMonthYear(d.soldOn)}</>}
+              </span>
             </p>
-          )}
-        </div>
-      )}
+            <p class="car-summary_was">
+              Listed at {price}. Similar cars come in every month.
+            </p>
+          </div>
+        ) : (
+          <div class="car-summary_price">
+            <p class="car-summary_amount">
+              {priceDrop > 0 && d.originalPrice && (
+                <s class="car-summary_strike">
+                  <span class="sr-only">Was </span>
+                  {formatLakh(d.originalPrice)}
+                </s>
+              )}
+              <span class="car-summary_lakh">
+                {priceDrop > 0 && <span class="sr-only">now </span>}
+                {price}
+              </span>
+            </p>
+            <p class="car-summary_full">
+              <span>{formatINR(d.price)}</span>
+              <span aria-hidden="true">·</span>
+              <span>Includes RC transfer &amp; paperwork</span>
+            </p>
+            {priceDrop > 0 && (
+              <p class="car-summary_drop">
+                <Icon name="arrow-down" weight="bold" /> Price dropped{" "}
+                {formatINR(priceDrop)}
+              </p>
+            )}
+          </div>
+        )}
 
-      {status !== "sold" && (
-        <p class="car-summary_included">
-          <strong>What's included:</strong> {included.join(" · ")}
+        {status !== "sold" && (
+          <p class="car-summary_included">
+            <strong>What's included:</strong> {included.join(" · ")}
+          </p>
+        )}
+
+        <div class="car-summary_actions">
+          {status === "available" && (
+            <>
+              <Button
+                element="link"
+                emphasis="whatsapp"
+                size="large"
+                block
+                href={whatsappHref(settings.whatsapp, message)}
+                target="_blank"
+                rel="noopener"
+              >
+                <Icon name="whatsapp-logo" weight="fill" /> Chat on WhatsApp
+              </Button>
+              <Button
+                element="link"
+                emphasis="secondary"
+                block
+                href="#test-drive"
+                data-test-drive-link
+              >
+                <Icon name="calendar-check" weight="bold" /> Book a test drive
+              </Button>
+            </>
+          )}
+          {status === "booked" && (
+            <>
+              <Button
+                element="link"
+                emphasis="whatsapp"
+                size="large"
+                block
+                href={whatsappHref(settings.whatsapp, waitlistMessage)}
+                target="_blank"
+                rel="noopener"
+              >
+                <Icon name="whatsapp-logo" weight="fill" /> Join the waitlist
+              </Button>
+              <Button element="link" emphasis="secondary" block href="#similar">
+                See similar cars
+              </Button>
+            </>
+          )}
+          {status === "sold" && (
+            <>
+              <Button
+                element="link"
+                emphasis="whatsapp"
+                size="large"
+                block
+                href={whatsappHref(settings.whatsapp, similarMessage)}
+                target="_blank"
+                rel="noopener"
+              >
+                <Icon name="whatsapp-logo" weight="fill" /> Find me a similar
+                car
+              </Button>
+              <Button element="link" emphasis="secondary" block href="#similar">
+                See similar cars for sale
+              </Button>
+            </>
+          )}
+          <div class="car-summary_pair">
+            <Button
+              element="link"
+              emphasis="secondary"
+              block
+              href={telHref(settings.phone)}
+              aria-label={`Call ${displayPhone(settings.phone)}`}
+            >
+              <Icon name="phone" weight="bold" /> Call
+            </Button>
+            <CarDetailShare
+              title={d.title}
+              text={shareText}
+              url={url}
+              label={status === "sold" ? "Share" : "Share with family"}
+            />
+          </div>
+        </div>
+
+        <p class="car-summary_reply">
+          <Icon name="clock" weight="bold" />
+          <span>
+            {[settings.responseTime, settings.hoursWeekdays]
+              .filter(Boolean)
+              .join(" · ")}
+          </span>
         </p>
-      )}
 
-      <div class="car-summary_actions">
-        {status === "available" && (
-          <>
-            <Button element="link" emphasis="whatsapp" size="large" block href={whatsappHref(settings.whatsapp, message)} target="_blank" rel="noopener">
-              <Icon name="whatsapp-logo" weight="fill" /> Chat on WhatsApp
-            </Button>
-            <Button element="link" emphasis="secondary" block href="#test-drive" data-test-drive-link>
-              <Icon name="calendar-check" weight="bold" /> Book a test drive
-            </Button>
-          </>
-        )}
-        {status === "booked" && (
-          <>
-            <Button element="link" emphasis="whatsapp" size="large" block href={whatsappHref(settings.whatsapp, waitlistMessage)} target="_blank" rel="noopener">
-              <Icon name="whatsapp-logo" weight="fill" /> Join the waitlist
-            </Button>
-            <Button element="link" emphasis="secondary" block href="#similar">
-              See similar cars
-            </Button>
-          </>
-        )}
-        {status === "sold" && (
-          <>
-            <Button element="link" emphasis="whatsapp" size="large" block href={whatsappHref(settings.whatsapp, similarMessage)} target="_blank" rel="noopener">
-              <Icon name="whatsapp-logo" weight="fill" /> Find me a similar car
-            </Button>
-            <Button element="link" emphasis="secondary" block href="#similar">
-              See similar cars for sale
-            </Button>
-          </>
-        )}
-        <div class="car-summary_pair">
-          <Button element="link" emphasis="secondary" block href={telHref(settings.phone)} aria-label={`Call ${displayPhone(settings.phone)}`}>
-            <Icon name="phone" weight="bold" /> Call
-          </Button>
-          <CarDetailShare title={d.title} text={shareText} url={url} label={status === "sold" ? "Share" : "Share with family"} />
-        </div>
-      </div>
-
-      <p class="car-summary_reply">
-        <Icon name="clock" weight="bold" />
-        <span>
-          {[settings.responseTime, settings.hoursWeekdays].filter(Boolean).join(" · ")}
-        </span>
-      </p>
-
-      {status !== "sold" && (
-        <ul class="car-summary_trust" aria-label="Why buy this car from us">
-          {d.inspectionScore && (
+        {status !== "sold" && (
+          <ul class="car-summary_trust" aria-label="Why buy this car from us">
+            {d.inspectionScore && (
+              <li>
+                <a href="#inspection">
+                  <Icon name="seal-check" weight="fill" />
+                  <span>
+                    Ground Zero Checked{" "}
+                    <strong>{d.inspectionScore.toFixed(1)}/10</strong>
+                  </span>
+                </a>
+              </li>
+            )}
+            {d.floodFree && (
+              <li>
+                <Icon name="drop-slash" weight="bold" />
+                <span>Not flood-affected</span>
+              </li>
+            )}
             <li>
-              <a href="#inspection">
-                <Icon name="seal-check" weight="fill" />
-                <span>
-                  Ground Zero Checked <strong>{d.inspectionScore.toFixed(1)}/10</strong>
-                </span>
-              </a>
+              <Icon name="file-text" weight="bold" />
+              <span>RC transfer handled by us</span>
             </li>
-          )}
-          {d.floodFree && (
-            <li>
-              <Icon name="drop-slash" weight="bold" />
-              <span>Not flood-affected</span>
-            </li>
-          )}
-          <li>
-            <Icon name="file-text" weight="bold" />
-            <span>RC transfer handled by us</span>
-          </li>
-        </ul>
-      )}
+          </ul>
+        )}
       </div>
     </div>
   )
@@ -210,7 +273,11 @@ const shareText = `Have a look at this ${d.title} — ${price}, ${formatKm(d.km)
   mount<HTMLAnchorElement>("[data-test-drive-link]", (link) => {
     link.addEventListener("click", () => {
       requestAnimationFrame(() =>
-        document.querySelector<HTMLInputElement>("#test-drive input:not([type=hidden])")?.focus({ preventScroll: true }),
+        document
+          .querySelector<HTMLInputElement>(
+            "#test-drive input:not([type=hidden])",
+          )
+          ?.focus({ preventScroll: true }),
       );
     });
   });

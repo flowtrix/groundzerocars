@@ -16,13 +16,23 @@ import AccordionItem from "@/components/interactive/AccordionItem.astro";
 import SellForm from "@/components/content/SellForm.astro";
 import SellSteps from "@/components/content/SellSteps.astro";
 import SellChecklist from "@/components/content/SellChecklist.astro";
-import { getSettings, getSections, getFaqs, whatsappHref, telHref, displayPhone } from "@/utils/content.ts";
+import {
+  getSettings,
+  getSections,
+  getFaqs,
+  whatsappHref,
+  telHref,
+  displayPhone,
+} from "@/utils/content.ts";
 import { faqPage } from "@/utils/schema.ts";
 
 const s = await getSettings();
 // Owner-editable copy, once the lead adds these section entries (page "sell").
-const hero = (await getSections("sell")).find((x) => x.data.component === "hero")?.data;
-const sellMessage = "Hi Ground Zero Cars, I want to sell my car. Here are the details and photos:";
+const hero = (await getSections("sell")).find(
+  (x) => x.data.component === "hero",
+)?.data;
+const sellMessage =
+  "Hi Ground Zero Cars, I want to sell my car. Here are the details and photos:";
 
 const faqs = await Promise.all(
   (await getFaqs("selling")).map(async (f) => ({
@@ -60,28 +70,78 @@ const steps = [
 ];
 
 const checks = [
-  { icon: "engine", label: "Engine & gearbox", note: "Starting, idling, smoke, leaks and a short drive." },
-  { icon: "paint-brush", label: "Body & paint", note: "Dents, repaints and signs of an old accident." },
-  { icon: "drop-slash", label: "Flood check", note: "Silt, rust and water marks under the carpets." },
-  { icon: "lightning", label: "Electricals & AC", note: "Lights, windows, music system and cooling." },
-  { icon: "tire", label: "Tyres, brakes & suspension", note: "Tread left, brake feel, noises over bumps." },
-  { icon: "file-text", label: "Papers & service history", note: "RC, insurance, loan status and challans." },
+  {
+    icon: "engine",
+    label: "Engine & gearbox",
+    note: "Starting, idling, smoke, leaks and a short drive.",
+  },
+  {
+    icon: "paint-brush",
+    label: "Body & paint",
+    note: "Dents, repaints and signs of an old accident.",
+  },
+  {
+    icon: "drop-slash",
+    label: "Flood check",
+    note: "Silt, rust and water marks under the carpets.",
+  },
+  {
+    icon: "lightning",
+    label: "Electricals & AC",
+    note: "Lights, windows, music system and cooling.",
+  },
+  {
+    icon: "tire",
+    label: "Tyres, brakes & suspension",
+    note: "Tread left, brake feel, noises over bumps.",
+  },
+  {
+    icon: "file-text",
+    label: "Papers & service history",
+    note: "RC, insurance, loan status and challans.",
+  },
 ];
 
 const documents = [
-  { icon: "identification-card", label: "RC (registration certificate)", note: "Original smart card or book." },
-  { icon: "shield-check", label: "Insurance policy", note: "Even if it has lapsed — we'll check the NCB." },
-  { icon: "leaf", label: "PUC certificate", note: "Pollution under control, if you have it." },
-  { icon: "user-circle", label: "Your ID & address proof", note: "Aadhaar and PAN of the RC owner." },
-  { icon: "bank", label: "Bank NOC (Form 35)", note: "Only if the car had a loan. We can help get it." },
-  { icon: "key", label: "Both keys & service book", note: "A spare key adds to the price." },
+  {
+    icon: "identification-card",
+    label: "RC (registration certificate)",
+    note: "Original smart card or book.",
+  },
+  {
+    icon: "shield-check",
+    label: "Insurance policy",
+    note: "Even if it has lapsed — we'll check the NCB.",
+  },
+  {
+    icon: "leaf",
+    label: "PUC certificate",
+    note: "Pollution under control, if you have it.",
+  },
+  {
+    icon: "user-circle",
+    label: "Your ID & address proof",
+    note: "Aadhaar and PAN of the RC owner.",
+  },
+  {
+    icon: "bank",
+    label: "Bank NOC (Form 35)",
+    note: "Only if the car had a loan. We can help get it.",
+  },
+  {
+    icon: "key",
+    label: "Both keys & service book",
+    note: "A spare key adds to the price.",
+  },
 ];
 ---
 
 <Layout
   title="Sell your car in Golaghat, paid same day"
   description={`Sell your car to ${s.businessName}: free home inspection, a fair offer the same day, instant payment and the RC transfer handled. Golaghat and nearby.`}
-  schema={faqs.length ? [faqPage(faqs.map(({ question, answer }) => ({ question, answer })))] : undefined}
+  schema={faqs.length
+    ? [faqPage(faqs.map(({ question, answer }) => ({ question, answer })))]
+    : undefined}
   actionBar={{ message: sellMessage, whatsappLabel: "Sell on WhatsApp" }}
 >
   {/* Hero: the promise beside the form */}
@@ -91,7 +151,13 @@ const documents = [
         <ContentWrapper>
           <Eyebrow>{hero?.eyebrow ?? "Sell your car"}</Eyebrow>
           <Heading class="margin-top-3" tag="h1" maxWidth={14}>
-            {hero?.heading ?? <Fragment>Sell your car to Ground Zero. <em>Fair</em> price, same day.</Fragment>}
+            {
+              hero?.heading ?? (
+                <Fragment>
+                  Sell your car to Ground Zero. <em>Fair</em> price, same day.
+                </Fragment>
+              )
+            }
           </Heading>
           <Paragraph variant="large" maxWidth={46} class="color-text-2">
             {
@@ -124,7 +190,9 @@ const documents = [
   <Section paddingTop="medium" gap="9">
     <ContentWrapper>
       <Eyebrow>How it works</Eyebrow>
-      <Heading class="margin-top-3" tag="h2" maxWidth={20}>From WhatsApp to money in your account</Heading>
+      <Heading class="margin-top-3" tag="h2" maxWidth={20}
+        >From WhatsApp to money in your account</Heading
+      >
     </ContentWrapper>
     <SellSteps steps={steps} />
   </Section>
@@ -133,7 +201,9 @@ const documents = [
   <Section paddingTop="small" gap="7">
     <ContentWrapper>
       <Eyebrow>No surprises</Eyebrow>
-      <Heading class="margin-top-3" tag="h2" maxWidth={22}>What we look at, and what to keep ready</Heading>
+      <Heading class="margin-top-3" tag="h2" maxWidth={22}
+        >What we look at, and what to keep ready</Heading
+      >
     </ContentWrapper>
     <Row rowGap="4">
       <Col span={6}>
@@ -159,8 +229,12 @@ const documents = [
       <Col span={4}>
         <ContentWrapper>
           <Eyebrow>Questions</Eyebrow>
-          <Heading class="margin-top-3" tag="h2" variant="h3">Selling, answered</Heading>
-          <Paragraph class="color-text-2">Anything else? Ask us on WhatsApp. A real person replies.</Paragraph>
+          <Heading class="margin-top-3" tag="h2" variant="h3"
+            >Selling, answered</Heading
+          >
+          <Paragraph class="color-text-2"
+            >Anything else? Ask us on WhatsApp. A real person replies.</Paragraph
+          >
         </ContentWrapper>
       </Col>
       <Col span={7} offset={1}>
@@ -183,19 +257,35 @@ const documents = [
       <Col span={7}>
         <ContentWrapper>
           <Eyebrow>In a hurry?</Eyebrow>
-          <Heading class="margin-top-3" tag="h2" maxWidth={18}>Just send photos on WhatsApp</Heading>
+          <Heading class="margin-top-3" tag="h2" maxWidth={18}
+            >Just send photos on WhatsApp</Heading
+          >
           <Paragraph variant="large" maxWidth={44} class="color-text-2">
-            Five photos and the km reading are enough for a first offer. We'll take it from there.
+            Five photos and the km reading are enough for a first offer. We'll
+            take it from there.
           </Paragraph>
         </ContentWrapper>
       </Col>
       <Col span={5}>
         <ButtonWrapper>
-          <Button element="link" emphasis="whatsapp" size="large" href={whatsappHref(s.whatsapp, sellMessage)} target="_blank" rel="noopener">
+          <Button
+            element="link"
+            emphasis="whatsapp"
+            size="large"
+            href={whatsappHref(s.whatsapp, sellMessage)}
+            target="_blank"
+            rel="noopener"
+          >
             <Icon name="whatsapp-logo" weight="fill" /> Send photos on WhatsApp
           </Button>
-          <Button element="link" emphasis="secondary" size="large" href={telHref(s.phone)}>
-            <Icon name="phone" weight="bold" /> {displayPhone(s.phone)}
+          <Button
+            element="link"
+            emphasis="secondary"
+            size="large"
+            href={telHref(s.phone)}
+          >
+            <Icon name="phone" weight="bold" />
+            {displayPhone(s.phone)}
           </Button>
         </ButtonWrapper>
       </Col>

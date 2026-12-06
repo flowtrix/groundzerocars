@@ -40,14 +40,15 @@ const {
 
 // Side profiles in a 400 × 170 box: front at the left. [roof start, roof
 // end, roof height, rear deck height, length, bonnet height]
-const shapes: Record<string, [number, number, number, number, number, number]> = {
-  hatchback: [150, 280, 46, 86, 352, 86],
-  sedan: [145, 265, 48, 78, 384, 86],
-  "compact-suv": [130, 300, 36, 70, 360, 76],
-  suv: [125, 318, 30, 66, 380, 72],
-  muv: [118, 330, 34, 70, 388, 80],
-  van: [96, 340, 30, 40, 380, 70],
-};
+const shapes: Record<string, [number, number, number, number, number, number]> =
+  {
+    hatchback: [150, 280, 46, 86, 352, 86],
+    sedan: [145, 265, 48, 78, 384, 86],
+    "compact-suv": [130, 300, 36, 70, 360, 76],
+    suv: [125, 318, 30, 66, 380, 72],
+    muv: [118, 330, 34, 70, 388, 80],
+    van: [96, 340, 30, 40, 380, 70],
+  };
 const [r1, r2, roof, deck, len, bonnet] = shapes[bodyType] ?? shapes.hatchback;
 const x0 = (400 - len) / 2;
 const x1 = x0 + len;
@@ -87,14 +88,37 @@ const pillar = (r1 + r2) / 2 + 6;
       ) : (
         <div class="car-visual_drawing">
           <svg viewBox="0 0 400 170" aria-hidden="true" class="car-visual_svg">
-            <ellipse cx="200" cy={ground + 8} rx={len / 2 + 6} ry="7" class="car-visual_shadow" />
+            <ellipse
+              cx="200"
+              cy={ground + 8}
+              rx={len / 2 + 6}
+              ry="7"
+              class="car-visual_shadow"
+            />
             <path d={body} class="car-visual_body" />
             <path d={glass} class="car-visual_glass" />
-            <line x1={pillar} y1={roof + 8} x2={pillar} y2={bonnet - 6} class="car-visual_line" />
-            <line x1={x0 + 20} y1={ground - 32} x2={x1 - 16} y2={ground - 32} class="car-visual_line" />
+            <line
+              x1={pillar}
+              y1={roof + 8}
+              x2={pillar}
+              y2={bonnet - 6}
+              class="car-visual_line"
+            />
+            <line
+              x1={x0 + 20}
+              y1={ground - 32}
+              x2={x1 - 16}
+              y2={ground - 32}
+              class="car-visual_line"
+            />
             {[wheelF, wheelR].map((x) => (
               <g>
-                <circle cx={x} cy={ground - 10} r="25" class="car-visual_tyre" />
+                <circle
+                  cx={x}
+                  cy={ground - 10}
+                  r="25"
+                  class="car-visual_tyre"
+                />
                 <circle cx={x} cy={ground - 10} r="12" class="car-visual_rim" />
               </g>
             ))}
@@ -135,7 +159,11 @@ const pillar = (r1 + r2) / 2 + 6;
 
       &.drawn {
         background:
-          radial-gradient(55% 14% at 50% 82%, color-mix(in lab, var(--black) 10%, transparent), transparent 70%),
+          radial-gradient(
+            55% 14% at 50% 82%,
+            color-mix(in lab, var(--black) 10%, transparent),
+            transparent 70%
+          ),
           linear-gradient(to bottom, var(--surface), var(--background-3));
       }
     }

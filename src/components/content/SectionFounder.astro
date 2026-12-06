@@ -14,10 +14,17 @@ import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Button from "@/components/Button.astro";
 import Icon from "@/components/media/Icon.astro";
 import Img from "@/components/media/Img.astro";
-import { getSettings, whatsappHref, type Section as SectionEntry } from "@/utils/content.ts";
+import {
+  getSettings,
+  whatsappHref,
+  type Section as SectionEntry,
+} from "@/utils/content.ts";
 import { accentHtml } from "@/utils/sections.ts";
 
-type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "paddingTop" | "paddingBottom"
+> & {
   /** The section entry: photo, quote and story. */
   section: SectionEntry;
   /** How the note is laid out. */
@@ -26,20 +33,39 @@ type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "pad
   theme?: ComponentProps<typeof Section>["theme"];
 };
 
-const { render = true, section, variant = "split", theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const {
+  render = true,
+  section,
+  variant = "split",
+  theme = "inherit",
+  paddingTop,
+  paddingBottom,
+} = Astro.props;
 const d = section.data;
 const settings = await getSettings();
 const photo = d.image ?? settings.founderPhoto;
 const centered = variant === "centered";
 ---
 
-<Section render={render} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} id={d.anchor} animate>
+<Section
+  render={render}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  id={d.anchor}
+  animate
+>
   <Row align="center" rowGap="7">
     {
       photo && (
         <Col medium={12} large={centered ? 12 : 5}>
           <div class:list={["founder_photo", centered && "centered"]}>
-            <Img src={photo.src} alt={photo.alt} variant="constrained" sizes="(min-width: 62rem) 38vw, 100vw" />
+            <Img
+              src={photo.src}
+              alt={photo.alt}
+              variant="constrained"
+              sizes="(min-width: 62rem) 38vw, 100vw"
+            />
           </div>
         </Col>
       )
@@ -47,23 +73,41 @@ const centered = variant === "centered";
     <Col medium={12} large={centered ? 12 : 6} offset={centered ? 0 : 1}>
       <div class:list={["founder_copy", centered && "centered"]}>
         {d.eyebrow && <Eyebrow>{d.eyebrow}</Eyebrow>}
-        {d.heading && <h2 class="founder_quote text-style-h2" set:html={accentHtml(d.heading)} />}
+        {
+          d.heading && (
+            <h2
+              class="founder_quote text-style-h2"
+              set:html={accentHtml(d.heading)}
+            />
+          )
+        }
         {d.subheading && <p class="founder_story">{d.subheading}</p>}
-        {(settings.founderName || settings.founderRole) && (
-          <p class="founder_sign">
-            {settings.founderName && <span class="founder_name">{settings.founderName}</span>}
-            {settings.founderRole && <span class="founder_role">{settings.founderRole}</span>}
-          </p>
-        )}
+        {
+          (settings.founderName || settings.founderRole) && (
+            <p class="founder_sign">
+              {settings.founderName && (
+                <span class="founder_name">{settings.founderName}</span>
+              )}
+              {settings.founderRole && (
+                <span class="founder_role">{settings.founderRole}</span>
+              )}
+            </p>
+          )
+        }
         <ButtonWrapper marginTop="0">
-          {d.buttonLabel && d.buttonHref && (
-            <Button element="link" href={d.buttonHref} emphasis="primary">
-              {d.buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
-            </Button>
-          )}
+          {
+            d.buttonLabel && d.buttonHref && (
+              <Button element="link" href={d.buttonHref} emphasis="primary">
+                {d.buttonLabel} <Icon name="arrow-right" weight="bold" />
+              </Button>
+            )
+          }
           <Button
             element="link"
-            href={whatsappHref(settings.whatsapp, "Hi, I'd like to talk to the founder of Ground Zero Cars.")}
+            href={whatsappHref(
+              settings.whatsapp,
+              "Hi, I'd like to talk to the founder of Ground Zero Cars.",
+            )}
             emphasis="secondary"
             target="_blank"
             rel="noopener"

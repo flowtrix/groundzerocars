@@ -19,7 +19,8 @@ const STATES: [RegExp, string][] = [
 ];
 
 /** The Northeast state a pincode is in, or undefined outside it. */
-export const northeastState = (pin: string) => STATES.find(([re]) => re.test(pin))?.[1];
+export const northeastState = (pin: string) =>
+  STATES.find(([re]) => re.test(pin))?.[1];
 
 /** The states served, in the order a sentence lists them. */
 export const NORTHEAST_STATES = [

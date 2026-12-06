@@ -32,7 +32,15 @@ interface Props {
   credit?: string;
 }
 
-const { render = true, photos, name, bodyType, status = "available", score, credit } = Astro.props;
+const {
+  render = true,
+  photos,
+  name,
+  bodyType,
+  status = "available",
+  score,
+  credit,
+} = Astro.props;
 const credits = (credit ?? "")
   .split("\n")
   .map((line) => {
@@ -42,7 +50,8 @@ const credits = (credit ?? "")
   .filter((c) => c.who);
 const count = photos.length;
 const groups = photoGroups(photos);
-const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undefined;
+const chip =
+  status === "booked" ? "Booked" : status === "sold" ? "Sold" : undefined;
 ---
 
 {
@@ -50,11 +59,21 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
     <div class:list={["car-gallery_wrap", count === 0 && "empty"]} data-gallery>
       <div class="car-gallery_stage">
         {count > 0 ? (
-          <Slider label={`Photos of the ${name}`} variant="contained" xsmall={1} markers={false} loop={false}>
+          <Slider
+            label={`Photos of the ${name}`}
+            variant="contained"
+            xsmall={1}
+            markers={false}
+            loop={false}
+          >
             {photos.map((photo, i) => (
               <button
                 type="button"
-                class:list={["car-gallery_open", photo.src.height > photo.src.width * 0.9 && "portrait", photo.studio && "studio"]}
+                class:list={[
+                  "car-gallery_open",
+                  photo.src.height > photo.src.width * 0.9 && "portrait",
+                  photo.studio && "studio",
+                ]}
                 data-modal-open="car-photos"
                 data-gallery-open={i}
                 data-category={photo.category}
@@ -81,7 +100,12 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
           <div class="car-gallery_caption">
             <span data-gallery-category>{photos[0].category}</span>
             <span aria-hidden="true">·</span>
-            <button type="button" class="car-gallery_all" data-modal-open="car-photos" data-gallery-open="0">
+            <button
+              type="button"
+              class="car-gallery_all"
+              data-modal-open="car-photos"
+              data-gallery-open="0"
+            >
               View all {count} photos
             </button>
           </div>
@@ -96,7 +120,12 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
           </a>
         )}
         {count > 0 && (
-          <button type="button" class="car-gallery_count" data-modal-open="car-photos" data-gallery-open="0">
+          <button
+            type="button"
+            class="car-gallery_count"
+            data-modal-open="car-photos"
+            data-gallery-open="0"
+          >
             <Icon name="images" weight="bold" />
             <span class="sr-only">View all photos, now showing photo </span>
             <span data-gallery-current>1</span>
@@ -118,7 +147,13 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
                 aria-label={`Show photo ${i + 1}: ${photo.alt}`}
                 aria-current={i === 0 ? "true" : undefined}
               >
-                <Img src={photo.src} alt="" variant="constrained" width={240} sizes="8rem" />
+                <Img
+                  src={photo.src}
+                  alt=""
+                  variant="constrained"
+                  width={240}
+                  sizes="8rem"
+                />
               </button>
             </li>
           ))}
@@ -127,8 +162,8 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
 
       {credits.length > 0 && (
         <p class="car-gallery_credit">
-          Representative photos of this model, not the car for sale — ask us on WhatsApp for photos of this exact car.
-          Photo:{" "}
+          Representative photos of this model, not the car for sale — ask us on
+          WhatsApp for photos of this exact car. Photo:{" "}
           {credits.map((c, i) => (
             <>
               {i > 0 && "; "}
@@ -146,7 +181,12 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
       )}
 
       {count > 0 && (
-        <Modal id="car-photos" variant="full-screen" aria-labelledby="car-photos-title" class="theme-dark">
+        <Modal
+          id="car-photos"
+          variant="full-screen"
+          aria-labelledby="car-photos-title"
+          class="theme-dark"
+        >
           <div class="car-gallery_viewer">
             <header class="car-gallery_viewer-head">
               <h2 class="car-gallery_viewer-title" id="car-photos-title">
@@ -154,14 +194,29 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
               </h2>
               <p class="car-gallery_viewer-count">
                 {count} {count === 1 ? "photo" : "photos"}
-                {groups.length > 1 && <> · {groups.map((g) => `${g.photos.length} ${g.category.toLowerCase()}`).join(" · ")}</>}
+                {groups.length > 1 && (
+                  <>
+                    {" "}
+                    ·{" "}
+                    {groups
+                      .map(
+                        (g) => `${g.photos.length} ${g.category.toLowerCase()}`,
+                      )
+                      .join(" · ")}
+                  </>
+                )}
               </p>
             </header>
             {groups.map((group) => (
               <section class="car-gallery_group" aria-label={group.category}>
-                {groups.length > 1 && <h3 class="car-gallery_group-title">{group.category}</h3>}
+                {groups.length > 1 && (
+                  <h3 class="car-gallery_group-title">{group.category}</h3>
+                )}
                 {group.photos.map((photo) => (
-                  <figure class="car-gallery_figure" id={`car-photo-${photo.index}`}>
+                  <figure
+                    class="car-gallery_figure"
+                    id={`car-photo-${photo.index}`}
+                  >
                     <Img
                       src={photo.src}
                       alt={photo.alt}
@@ -189,7 +244,9 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
     const rail = root.querySelector<HTMLElement>(".slider_list");
     const current = root.querySelector("[data-gallery-current]");
     const category = root.querySelector("[data-gallery-category]");
-    const thumbs = [...root.querySelectorAll<HTMLButtonElement>("[data-gallery-go]")];
+    const thumbs = [
+      ...root.querySelectorAll<HTMLButtonElement>("[data-gallery-go]"),
+    ];
     const dialog = document.getElementById("car-photos");
     if (!rail) return;
     const slides = [...rail.children] as HTMLElement[];
@@ -198,7 +255,11 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
       const first = slides[0]?.getBoundingClientRect().width ?? 0;
       return first + parseFloat(getComputedStyle(rail).columnGap || "0");
     };
-    const index = () => Math.min(slides.length - 1, Math.max(0, Math.round(rail.scrollLeft / (width() || 1))));
+    const index = () =>
+      Math.min(
+        slides.length - 1,
+        Math.max(0, Math.round(rail.scrollLeft / (width() || 1))),
+      );
 
     let shown = -1;
     const mark = () => {
@@ -206,13 +267,23 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
       if (at === shown) return;
       shown = at;
       if (current) current.textContent = String(at + 1);
-      const label = slides[at]?.querySelector<HTMLElement>("[data-category]")?.dataset.category;
+      const label =
+        slides[at]?.querySelector<HTMLElement>("[data-category]")?.dataset
+          .category;
       if (category && label) category.textContent = label;
-      thumbs.forEach((thumb, i) => (i === at ? thumb.setAttribute("aria-current", "true") : thumb.removeAttribute("aria-current")));
+      thumbs.forEach((thumb, i) =>
+        i === at
+          ? thumb.setAttribute("aria-current", "true")
+          : thumb.removeAttribute("aria-current"),
+      );
       const strip = thumbs[at]?.closest("ul");
       if (strip && thumbs[at]) {
-        const { offsetLeft, offsetWidth } = thumbs[at].parentElement as HTMLElement;
-        if (offsetLeft < strip.scrollLeft || offsetLeft + offsetWidth > strip.scrollLeft + strip.clientWidth)
+        const { offsetLeft, offsetWidth } = thumbs[at]
+          .parentElement as HTMLElement;
+        if (
+          offsetLeft < strip.scrollLeft ||
+          offsetLeft + offsetWidth > strip.scrollLeft + strip.clientWidth
+        )
           strip.scrollTo({ left: offsetLeft - strip.offsetLeft });
       }
     };
@@ -229,20 +300,33 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
     for (const thumb of thumbs)
       thumb.addEventListener("click", () => {
         const i = Number(thumb.dataset.galleryGo);
-        rail.scrollTo({ left: i * width(), behavior: calm.matches ? "auto" : "smooth" });
+        rail.scrollTo({
+          left: i * width(),
+          behavior: calm.matches ? "auto" : "smooth",
+        });
       });
 
     // The viewer opens on the photo that was tapped, once the dialog is up.
     let wanted = 0;
     root.addEventListener("click", (event) => {
-      const opener = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-gallery-open]") : null;
-      if (opener) wanted = opener.closest(".car-gallery_stage > :not(.slider_wrap)") ? index() : Number(opener.dataset.galleryOpen);
+      const opener =
+        event.target instanceof Element
+          ? event.target.closest<HTMLElement>("[data-gallery-open]")
+          : null;
+      if (opener)
+        wanted = opener.closest(".car-gallery_stage > :not(.slider_wrap)")
+          ? index()
+          : Number(opener.dataset.galleryOpen);
     });
     dialog?.addEventListener(
       "modal-open",
       () => {
         if (wanted > 0)
-          requestAnimationFrame(() => document.getElementById(`car-photo-${wanted}`)?.scrollIntoView({ block: "start" }));
+          requestAnimationFrame(() =>
+            document
+              .getElementById(`car-photo-${wanted}`)
+              ?.scrollIntoView({ block: "start" }),
+          );
       },
       { signal },
     );
@@ -254,7 +338,11 @@ const chip = status === "booked" ? "Booked" : status === "sold" ? "Sold" : undef
     /* The studio cut-out stands on a soft sweep instead of filling the frame. */
     .car-gallery_open.studio {
       background:
-        radial-gradient(50% 12% at 50% 86%, color-mix(in lab, var(--black) 16%, transparent), transparent 70%),
+        radial-gradient(
+          50% 12% at 50% 86%,
+          color-mix(in lab, var(--black) 16%, transparent),
+          transparent 70%
+        ),
         linear-gradient(to bottom, var(--surface), var(--background-3));
 
       & img {

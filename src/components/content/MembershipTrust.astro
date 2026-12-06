@@ -19,10 +19,20 @@ const stats = [
   s.ratingValue && {
     icon: "star",
     value: `${s.ratingValue.toFixed(1)}`,
-    label: s.ratingCount ? `from ${s.ratingCount} Google reviews` : "Google rating",
+    label: s.ratingCount
+      ? `from ${s.ratingCount} Google reviews`
+      : "Google rating",
   },
-  s.deliveriesCount && { icon: "key", value: `${s.deliveriesCount}+`, label: "cars delivered in Assam" },
-  reply && { icon: "lightning", value: `${reply} min`, label: "usual reply time on WhatsApp" },
+  s.deliveriesCount && {
+    icon: "key",
+    value: `${s.deliveriesCount}+`,
+    label: "cars delivered in Assam",
+  },
+  reply && {
+    icon: "lightning",
+    value: `${reply} min`,
+    label: "usual reply time on WhatsApp",
+  },
 ].filter(Boolean) as { icon: string; value: string; label: string }[];
 ---
 

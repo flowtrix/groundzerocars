@@ -78,18 +78,63 @@ export function emi({
 
 /** Budget bands, fine-grained under ₹5 Lakh where most buyers shop. */
 export const BUDGET_BANDS = [
-  { id: "under-2", label: "Under ₹2 Lakh", short: "Under ₹2 L", min: 0, max: 200000 },
-  { id: "2-3", label: "₹2 – 3 Lakh", short: "₹2–3 L", min: 200000, max: 300000 },
-  { id: "3-4", label: "₹3 – 4 Lakh", short: "₹3–4 L", min: 300000, max: 400000 },
-  { id: "4-5", label: "₹4 – 5 Lakh", short: "₹4–5 L", min: 400000, max: 500000 },
-  { id: "5-7", label: "₹5 – 7 Lakh", short: "₹5–7 L", min: 500000, max: 700000 },
-  { id: "7-10", label: "₹7 – 10 Lakh", short: "₹7–10 L", min: 700000, max: 1000000 },
-  { id: "10-plus", label: "₹10 Lakh +", short: "₹10 L+", min: 1000000, max: Infinity },
+  {
+    id: "under-2",
+    label: "Under ₹2 Lakh",
+    short: "Under ₹2 L",
+    min: 0,
+    max: 200000,
+  },
+  {
+    id: "2-3",
+    label: "₹2 – 3 Lakh",
+    short: "₹2–3 L",
+    min: 200000,
+    max: 300000,
+  },
+  {
+    id: "3-4",
+    label: "₹3 – 4 Lakh",
+    short: "₹3–4 L",
+    min: 300000,
+    max: 400000,
+  },
+  {
+    id: "4-5",
+    label: "₹4 – 5 Lakh",
+    short: "₹4–5 L",
+    min: 400000,
+    max: 500000,
+  },
+  {
+    id: "5-7",
+    label: "₹5 – 7 Lakh",
+    short: "₹5–7 L",
+    min: 500000,
+    max: 700000,
+  },
+  {
+    id: "7-10",
+    label: "₹7 – 10 Lakh",
+    short: "₹7–10 L",
+    min: 700000,
+    max: 1000000,
+  },
+  {
+    id: "10-plus",
+    label: "₹10 Lakh +",
+    short: "₹10 L+",
+    min: 1000000,
+    max: Infinity,
+  },
 ] as const;
 export type BudgetBandId = (typeof BUDGET_BANDS)[number]["id"];
 
 export const budgetBandOf = (price: number): BudgetBandId =>
-  (BUDGET_BANDS.find((b) => price >= b.min && price < b.max) ?? BUDGET_BANDS[BUDGET_BANDS.length - 1]).id;
+  (
+    BUDGET_BANDS.find((b) => price >= b.min && price < b.max) ??
+    BUDGET_BANDS[BUDGET_BANDS.length - 1]
+  ).id;
 
 /** Monthly-EMI bands for the "Budget by EMI" toggle. */
 export const EMI_BANDS = [
@@ -101,7 +146,10 @@ export const EMI_BANDS = [
 export type EmiBandId = (typeof EMI_BANDS)[number]["id"];
 
 export const emiBandOf = (monthly: number): EmiBandId =>
-  (EMI_BANDS.find((b) => monthly >= b.min && monthly < b.max) ?? EMI_BANDS[EMI_BANDS.length - 1]).id;
+  (
+    EMI_BANDS.find((b) => monthly >= b.min && monthly < b.max) ??
+    EMI_BANDS[EMI_BANDS.length - 1]
+  ).id;
 
 /** Kilometre bands buyers look for ("under 50,000 km"). */
 export const KM_BANDS = [
@@ -110,7 +158,8 @@ export const KM_BANDS = [
   { id: "km-60-90k", label: "60,000 – 90,000 km", max: 90000 },
   { id: "km-90k-plus", label: "90,000 km +", max: Infinity },
 ] as const;
-export const kmBandOf = (km: number) => (KM_BANDS.find((b) => km < b.max) ?? KM_BANDS[KM_BANDS.length - 1]).id;
+export const kmBandOf = (km: number) =>
+  (KM_BANDS.find((b) => km < b.max) ?? KM_BANDS[KM_BANDS.length - 1]).id;
 
 /** "1st owner", "2nd owner", "3rd owner", "4th owner". */
 export function ownerLabel(n: number): string {
@@ -143,4 +192,8 @@ export const BODY_LABEL: Record<string, string> = {
 export const formatMonthYear = (d: Date) =>
   d.toLocaleDateString("en-IN", { month: "short", year: "numeric" });
 export const formatDateIN = (d: Date) =>
-  d.toLocaleDateString("en-IN", { day: "2-digit", month: "2-digit", year: "numeric" });
+  d.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });

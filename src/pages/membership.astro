@@ -14,9 +14,20 @@ import MembershipTicks from "@/components/content/MembershipTicks.astro";
 import SectionRenderer from "@/components/content/SectionRenderer.astro";
 import SectionIntro from "@/components/content/SectionIntro.astro";
 import MembershipFaq from "@/components/content/MembershipFaq.astro";
-import { getSettings, getNewCars, getSections, getFaqs, whatsappHref } from "@/utils/content.ts";
+import {
+  getSettings,
+  getNewCars,
+  getSections,
+  getFaqs,
+  whatsappHref,
+} from "@/utils/content.ts";
 import { formatINR } from "@/utils/inr.ts";
-import { getPartners, formatValidTill, formModels, plainText } from "@/utils/new-cars.ts";
+import {
+  getPartners,
+  formatValidTill,
+  formModels,
+  plainText,
+} from "@/utils/new-cars.ts";
 import { organization, faqPage } from "@/utils/schema.ts";
 import { SITE_URL } from "@/consts.ts";
 
@@ -25,13 +36,22 @@ const partners = await getPartners();
 const partner = partners[0];
 const cars = partner ? await getNewCars(partner.id) : [];
 const pageUrl = new URL("/membership", SITE_URL).href;
-const benefit = partner?.data.benefitUpTo ? formatINR(partner.data.benefitUpTo) : undefined;
-const validTill = partner?.data.validTill ? formatValidTill(partner.data.validTill) : undefined;
+const benefit = partner?.data.benefitUpTo
+  ? formatINR(partner.data.benefitUpTo)
+  : undefined;
+const validTill = partner?.data.validTill
+  ? formatValidTill(partner.data.validTill)
+  : undefined;
 const message = "Hi Ground Zero Cars, I'd like to become a Ground Zero member.";
 
-const how = (await getSections("new-cars")).find((s) => s.data.component === "how-it-works");
+const how = (await getSections("new-cars")).find(
+  (s) => s.data.component === "how-it-works",
+);
 const faqs = await getFaqs("membership");
-const faqItems = faqs.map((f) => ({ question: f.data.title, answer: f.body ?? "" }));
+const faqItems = faqs.map((f) => ({
+  question: f.data.title,
+  answer: f.body ?? "",
+}));
 
 // Why join. TODO(content): move to CMS section items for page "membership".
 const benefits = [
@@ -69,7 +89,16 @@ const benefits = [
 
 const schema = [
   organization(),
-  ...(faqItems.length ? [faqPage(faqItems.map((f) => ({ question: f.question, answer: plainText(f.answer) })))] : []),
+  ...(faqItems.length
+    ? [
+        faqPage(
+          faqItems.map((f) => ({
+            question: f.question,
+            answer: plainText(f.answer),
+          })),
+        ),
+      ]
+    : []),
 ];
 ---
 
@@ -85,13 +114,22 @@ const schema = [
     eyebrow="Ground Zero membership · Free"
     heading="Become a Ground Zero member. It's free."
     benefit={benefit}
-    benefitNote={partner ? `on a new ${partner.data.brand}, on top of showroom offers` : undefined}
+    benefitNote={partner
+      ? `on a new ${partner.data.brand}, on top of showroom offers`
+      : undefined}
     summary="One Member ID on WhatsApp opens up our member-only new-car discount, a first look at fresh stock and more. No fee, no card, no spam."
     validTill={validTill}
     formHref="#join"
     whatsappHref={whatsappHref(settings.whatsapp, message)}
-    ticks={["Free, for good", "Member ID on WhatsApp", "No spam, ever", "Leave anytime"]}
-    legal={partner ? `Ground Zero Cars is an independent referral partner and is not owned by ${partner.data.brand} India Limited.` : undefined}
+    ticks={[
+      "Free, for good",
+      "Member ID on WhatsApp",
+      "No spam, ever",
+      "Leave anytime",
+    ]}
+    legal={partner
+      ? `Ground Zero Cars is an independent referral partner and is not owned by ${partner.data.brand} India Limited.`
+      : undefined}
   />
 
   {/* Why join */}
@@ -99,11 +137,14 @@ const schema = [
     <Row align="end" rowGap="4">
       <Col span={7}>
         <Eyebrow>Why join</Eyebrow>
-        <Heading class="margin-top-3" tag="h2">What your Member ID gets you</Heading>
+        <Heading class="margin-top-3" tag="h2"
+          >What your Member ID gets you</Heading
+        >
       </Col>
       <Col span={5}>
         <Paragraph variant="large">
-          Membership costs nothing. It's how we look after the people who buy and sell with us.
+          Membership costs nothing. It's how we look after the people who buy
+          and sell with us.
         </Paragraph>
       </Col>
     </Row>
@@ -120,12 +161,26 @@ const schema = [
             heading="Get your free Member ID"
             subheading="Fill this in and send the WhatsApp message it opens. We reply with your Member ID, usually within minutes."
           />
-          <MembershipTicks items={["Name and number only", "No payment", "Your details stay with us", "Unsubscribe with one message"]} label="What joining involves" />
+          <MembershipTicks
+            items={[
+              "Name and number only",
+              "No payment",
+              "Your details stay with us",
+              "Unsubscribe with one message",
+            ]}
+            label="What joining involves"
+          />
           <MembershipTrust />
         </div>
       </Col>
       <Col span={7}>
-        <MembershipForm id="join" variant="membership" models={formModels(cars, partner?.data.brand ?? "")} partner={partner?.id} pageUrl={pageUrl} />
+        <MembershipForm
+          id="join"
+          variant="membership"
+          models={formModels(cars, partner?.data.brand ?? "")}
+          partner={partner?.id}
+          pageUrl={pageUrl}
+        />
       </Col>
     </Row>
   </Section>
@@ -135,6 +190,11 @@ const schema = [
 
   {/* FAQ */}
   <Section paddingTop="small" paddingBottom="large">
-    <MembershipFaq eyebrow="Questions" heading="About membership" faqs={faqItems} message={message} />
+    <MembershipFaq
+      eyebrow="Questions"
+      heading="About membership"
+      faqs={faqItems}
+      message={message}
+    />
   </Section>
 </Layout>

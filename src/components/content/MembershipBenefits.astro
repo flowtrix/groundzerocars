@@ -33,7 +33,9 @@ const { render = true, items, headingTag: H = "h3" } = Astro.props;
   render && items.length > 0 && (
     <ul class="member-benefits_wrap" role="list">
       {items.map((b, i) => (
-        <li class:list={["member-benefits_item", i === 0 && "lead theme-brand"]}>
+        <li
+          class:list={["member-benefits_item", i === 0 && "lead theme-brand"]}
+        >
           <div class="member-benefits_top">
             <span class="member-benefits_icon" aria-hidden="true">
               <Icon name={b.icon} weight="duotone" />
@@ -45,7 +47,8 @@ const { render = true, items, headingTag: H = "h3" } = Astro.props;
           <p class="member-benefits_text">{b.text}</p>
           {b.href && (
             <a class="member-benefits_link" href={b.href}>
-              {b.linkLabel ?? "Find out more"} <Icon name="arrow-right" weight="bold" />
+              {b.linkLabel ?? "Find out more"}{" "}
+              <Icon name="arrow-right" weight="bold" />
             </a>
           )}
         </li>

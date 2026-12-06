@@ -16,7 +16,10 @@ import Breadcrumbs from "@/components/global/Breadcrumbs.astro";
 import MembershipCard from "@/components/content/MembershipCard.astro";
 import MembershipTicks from "@/components/content/MembershipTicks.astro";
 
-type Props = Pick<ComponentProps<typeof Section>, "render" | "theme" | "paddingTop" | "paddingBottom"> & {
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "theme" | "paddingTop" | "paddingBottom"
+> & {
   /** The trail from the home page to this one. */
   breadcrumbs?: { label: string; href?: string }[];
   /** The small line above the headline. */
@@ -69,71 +72,114 @@ const {
 const parts = heading.split(/(member[-\s]only|members?)/i);
 ---
 
-<Section render={render} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6">
+<Section
+  render={render}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  gap="6"
+>
   <Breadcrumbs items={breadcrumbs} render={breadcrumbs.length > 0} />
   <Row align="center" rowGap="8">
     <Col span={7}>
       <div class="new-car-hero_copy">
-        {eyebrow && (
-          <p class="new-car-hero_eyebrow">
-            <Icon name="seal-percent" weight="fill" />
-            {eyebrow}
-          </p>
-        )}
+        {
+          eyebrow && (
+            <p class="new-car-hero_eyebrow">
+              <Icon name="seal-percent" weight="fill" />
+              {eyebrow}
+            </p>
+          )
+        }
         <Heading tag="h1" variant="h1">
-          {parts.map((part, i) => (i % 2 ? <em class="new-car-hero_accent">{part}</em> : part))}
+          {
+            parts.map((part, i) =>
+              i % 2 ? <em class="new-car-hero_accent">{part}</em> : part,
+            )
+          }
         </Heading>
-        {benefit && (
-          <p class="new-car-hero_benefit">
-            <span class="new-car-hero_benefit-label">Extra member benefit, up to</span>
-            <span class="new-car-hero_benefit-figure">{benefit}</span>
-            <span class="new-car-hero_benefit-note">{benefitNote}</span>
-          </p>
-        )}
-        {summary && (
-          <p class="new-car-hero_summary text-style-large">{summary}</p>
-        )}
-        {validTill && (
-          <p class="new-car-hero_valid">
-            <Icon name="calendar-check" weight="bold" />
-            <span>
-              Valid till <strong>{validTill}</strong> · T&amp;C apply
-            </span>
-          </p>
-        )}
+        {
+          benefit && (
+            <p class="new-car-hero_benefit">
+              <span class="new-car-hero_benefit-label">
+                Extra member benefit, up to
+              </span>
+              <span class="new-car-hero_benefit-figure">{benefit}</span>
+              <span class="new-car-hero_benefit-note">{benefitNote}</span>
+            </p>
+          )
+        }
+        {
+          summary && (
+            <p class="new-car-hero_summary text-style-large">{summary}</p>
+          )
+        }
+        {
+          validTill && (
+            <p class="new-car-hero_valid">
+              <Icon name="calendar-check" weight="bold" />
+              <span>
+                Valid till <strong>{validTill}</strong> · T&amp;C apply
+              </span>
+            </p>
+          )
+        }
         <ButtonWrapper marginTop="0">
           <Button element="link" href={formHref} size="large" data-member-jump>
             Get my free Member ID
           </Button>
-          <Button element="link" href={whatsappHref} emphasis="whatsapp" size="large" target="_blank" rel="noopener">
+          <Button
+            element="link"
+            href={whatsappHref}
+            emphasis="whatsapp"
+            size="large"
+            target="_blank"
+            rel="noopener"
+          >
             <Icon name="whatsapp-logo" weight="fill" /> Ask on WhatsApp
           </Button>
         </ButtonWrapper>
         <div class="new-car-hero_fine">
-          {dealer && (
-            <p class="new-car-hero_dealer">
-              <Icon name="storefront" weight="bold" />
-              <span>{dealer}</span>
-            </p>
-          )}
+          {
+            dealer && (
+              <p class="new-car-hero_dealer">
+                <Icon name="storefront" weight="bold" />
+                <span>{dealer}</span>
+              </p>
+            )
+          }
           {legal && <p class="new-car-hero_legal">{legal}</p>}
-          {provisional && (
-            <p class="new-car-hero_legal">
-              Benefit amounts are being finalised with the showroom. Yours is confirmed in writing before you book.
-            </p>
-          )}
+          {
+            provisional && (
+              <p class="new-car-hero_legal">
+                Benefit amounts are being finalised with the showroom. Yours is
+                confirmed in writing before you book.
+              </p>
+            )
+          }
         </div>
       </div>
     </Col>
     <Col span={5}>
-      <MembershipCard variant="hero" benefit={benefit} validTill={validTill} memberId="GZ-M-0042" />
+      <MembershipCard
+        variant="hero"
+        benefit={benefit}
+        validTill={validTill}
+        memberId="GZ-M-0042"
+      />
     </Col>
   </Row>
-  {ticks.length > 0 && (
-    <div class="new-car-hero_ticks">
-      <MembershipTicks items={ticks} label="Why book through Ground Zero" spread />
-    </div>
-  )}
+  {
+    ticks.length > 0 && (
+      <div class="new-car-hero_ticks">
+        <MembershipTicks
+          items={ticks}
+          label="Why book through Ground Zero"
+          spread
+        />
+      </div>
+    )
+  }
 </Section>
 
 <style is:global>

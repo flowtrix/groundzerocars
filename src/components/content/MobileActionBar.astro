@@ -5,7 +5,12 @@
  * them. Hidden from 62rem, where the nav carries the same actions.
  */
 import Icon from "@/components/media/Icon.astro";
-import { getSettings, whatsappHref, telHref, displayPhone } from "@/utils/content.ts";
+import {
+  getSettings,
+  whatsappHref,
+  telHref,
+  displayPhone,
+} from "@/utils/content.ts";
 
 interface Props {
   /** Set `false` to output nothing. */
@@ -35,14 +40,22 @@ const settings = render ? await getSettings() : undefined;
   render && settings && (
     <>
       <div class="action-bar_spacer" aria-hidden="true" />
-      <div class:list={["action-bar_wrap", title && "priced"]} role="region" aria-label="Quick contact">
+      <div
+        class:list={["action-bar_wrap", title && "priced"]}
+        role="region"
+        aria-label="Quick contact"
+      >
         {title && (
           <div class="action-bar_info">
             <p class="action-bar_title">{title}</p>
             {caption && <p class="action-bar_caption">{caption}</p>}
           </div>
         )}
-        <a class="action-bar_call" href={telHref(settings.phone)} aria-label={`Call ${displayPhone(settings.phone)}`}>
+        <a
+          class="action-bar_call"
+          href={telHref(settings.phone)}
+          aria-label={`Call ${displayPhone(settings.phone)}`}
+        >
           <Icon name="phone" weight="bold" />
           {!title && <span>Call</span>}
         </a>
@@ -78,7 +91,8 @@ const settings = render ? await getSettings() : undefined;
       display: flex;
       align-items: center;
       gap: var(--space-2);
-      padding: var(--space-2) var(--site-margin) calc(var(--space-2) + env(safe-area-inset-bottom));
+      padding: var(--space-2) var(--site-margin)
+        calc(var(--space-2) + env(safe-area-inset-bottom));
       background-color: color-mix(in lab, var(--background-2) 94%, transparent);
       color: var(--text);
       border-top: var(--border-width) solid var(--border);

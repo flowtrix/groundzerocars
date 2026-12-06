@@ -35,9 +35,16 @@ const initials = (name: string) =>
         <li class="sold-quotes_item">
           <figure class="sold-quotes_figure">
             {t.rating && (
-              <p class="sold-quotes_stars" role="img" aria-label={`Rated ${t.rating} out of 5`}>
+              <p
+                class="sold-quotes_stars"
+                role="img"
+                aria-label={`Rated ${t.rating} out of 5`}
+              >
                 {Array.from({ length: 5 }, (_, i) => (
-                  <Icon name="star" weight={i < t.rating! ? "fill" : "regular"} />
+                  <Icon
+                    name="star"
+                    weight={i < t.rating! ? "fill" : "regular"}
+                  />
                 ))}
               </p>
             )}
@@ -47,7 +54,13 @@ const initials = (name: string) =>
             <figcaption class="sold-quotes_who">
               <span class="sold-quotes_avatar" aria-hidden="true">
                 {t.photo ? (
-                  <Img src={t.photo.src} variant="constrained" width={120} sizes="3rem" class="sold-quotes_photo" />
+                  <Img
+                    src={t.photo.src}
+                    variant="constrained"
+                    width={120}
+                    sizes="3rem"
+                    class="sold-quotes_photo"
+                  />
                 ) : (
                   initials(t.name)
                 )}
@@ -69,11 +82,21 @@ const initials = (name: string) =>
       ))}
       {shareHref && (
         <li class="sold-quotes_item">
-          <a class="sold-quotes_share" href={shareHref} target="_blank" rel="noopener">
-            <Icon name="chat-circle-text" weight="duotone" class="sold-quotes_share-icon" />
+          <a
+            class="sold-quotes_share"
+            href={shareHref}
+            target="_blank"
+            rel="noopener"
+          >
+            <Icon
+              name="chat-circle-text"
+              weight="duotone"
+              class="sold-quotes_share-icon"
+            />
             <span class="sold-quotes_share-title">Bought a car from us?</span>
             <span class="sold-quotes_share-text">
-              Send us a line and a photo with your car on WhatsApp. We'd love to share your story.
+              Send us a line and a photo with your car on WhatsApp. We'd love to
+              share your story.
             </span>
             <span class="sold-quotes_share-action">
               Share your story <Icon name="arrow-right" weight="bold" />

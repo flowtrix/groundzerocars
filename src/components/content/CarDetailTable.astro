@@ -6,7 +6,12 @@
  */
 import Icon from "@/components/media/Icon.astro";
 
-type Row = { label: string; value: string; state?: "yes" | "no" | "info"; note?: string };
+type Row = {
+  label: string;
+  value: string;
+  state?: "yes" | "no" | "info";
+  note?: string;
+};
 
 interface Props {
   /** Set `false` to output nothing. */
@@ -21,7 +26,13 @@ interface Props {
   captionVisible?: boolean;
 }
 
-const { render = true, caption, rows, columns = ["Item", "Detail"], captionVisible = false } = Astro.props;
+const {
+  render = true,
+  caption,
+  rows,
+  columns = ["Item", "Detail"],
+  captionVisible = false,
+} = Astro.props;
 const marks = {
   yes: { icon: "check-circle", weight: "fill", label: "Yes" },
   no: { icon: "minus-circle", weight: "bold", label: "No" },
@@ -32,7 +43,9 @@ const marks = {
 {
   render && rows.length > 0 && (
     <table class="car-table_wrap">
-      <caption class:list={["car-table_caption", !captionVisible && "sr-only"]}>{caption}</caption>
+      <caption class:list={["car-table_caption", !captionVisible && "sr-only"]}>
+        {caption}
+      </caption>
       <thead class="sr-only">
         <tr>
           <th scope="col">{columns[0]}</th>

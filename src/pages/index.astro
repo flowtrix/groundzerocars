@@ -23,6 +23,10 @@ const business = localBusiness({
 });
 ---
 
-<Layout title={s.seo?.title} description={s.seo?.description} schema={[organization(), website(), business]}>
+<Layout
+  title={s.seo?.title}
+  description={s.seo?.description}
+  schema={[organization(), website(), business]}
+>
   <SectionRenderer page="home" />
 </Layout>

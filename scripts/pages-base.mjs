@@ -23,27 +23,57 @@ const files = (d) =>
   });
 
 // A root-relative URL not already under base and not protocol-relative.
-const fix = (url) => (url.startsWith("/") && !url.startsWith("//") && !url.startsWith(base + "/") && url !== base ? base + url : url);
+const fix = (url) =>
+  url.startsWith("/") &&
+  !url.startsWith("//") &&
+  !url.startsWith(base + "/") &&
+  url !== base
+    ? base + url
+    : url;
 
 let changed = 0;
 for (const file of files(dir)) {
   if (file.endsWith(".html")) {
     let s = readFileSync(file, "utf8");
     const before = s;
-    s = s.replace(/(\s(?:href|src|action|poster|data-src)=)(["'])(\/[^"']*)\2/g, (_, a, q, url) => a + q + fix(url) + q);
-    s = s.replace(/(\ssrcset=)(["'])([^"']*)\2/g, (_, a, q, set) =>
-      a + q + set.split(",").map((part) => part.replace(/^(\s*)(\/\S*)/, (m, sp, url) => sp + fix(url))).join(",") + q,
+    s = s.replace(
+      /(\s(?:href|src|action|poster|data-src)=)(["'])(\/[^"']*)\2/g,
+      (_, a, q, url) => a + q + fix(url) + q,
     );
-    s = s.replace(/url\((["']?)(\/[^)"']*)\1\)/g, (_, q, url) => `url(${q}${fix(url)}${q})`);
-    if (!s.includes('name="robots"')) s = s.replace("<head>", '<head><meta name="robots" content="noindex">');
-    else s = s.replace(/<meta name="robots" content="[^"]*"/, '<meta name="robots" content="noindex"');
+    s = s.replace(
+      /(\ssrcset=)(["'])([^"']*)\2/g,
+      (_, a, q, set) =>
+        a +
+        q +
+        set
+          .split(",")
+          .map((part) =>
+            part.replace(/^(\s*)(\/\S*)/, (m, sp, url) => sp + fix(url)),
+          )
+          .join(",") +
+        q,
+    );
+    s = s.replace(
+      /url\((["']?)(\/[^)"']*)\1\)/g,
+      (_, q, url) => `url(${q}${fix(url)}${q})`,
+    );
+    if (!s.includes('name="robots"'))
+      s = s.replace("<head>", '<head><meta name="robots" content="noindex">');
+    else
+      s = s.replace(
+        /<meta name="robots" content="[^"]*"/,
+        '<meta name="robots" content="noindex"',
+      );
     if (s !== before) {
       writeFileSync(file, s);
       changed++;
     }
   } else if (file.endsWith(".css")) {
     const s = readFileSync(file, "utf8");
-    const t = s.replace(/url\((["']?)(\/[^)"']*)\1\)/g, (_, q, url) => `url(${q}${fix(url)}${q})`);
+    const t = s.replace(
+      /url\((["']?)(\/[^)"']*)\1\)/g,
+      (_, q, url) => `url(${q}${fix(url)}${q})`,
+    );
     if (t !== s) writeFileSync(file, t);
   }
 }

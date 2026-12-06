@@ -26,7 +26,9 @@ const s = await getSettings();
 const topics = ["buying", "paperwork"];
 const pool = await getFaqs(topics);
 const picked = [0, 1]
-  .flatMap((i) => topics.map((t) => pool.filter((f) => f.data.category === t)[i]))
+  .flatMap((i) =>
+    topics.map((t) => pool.filter((f) => f.data.category === t)[i]),
+  )
   .filter((f) => f !== undefined);
 const faqs = await Promise.all(
   picked.map(async (f) => ({
@@ -66,10 +68,12 @@ const schema = [
   <Section paddingTop="small" paddingBottom="small" gap="7">
     <ContentWrapper>
       <Eyebrow>Contact</Eyebrow>
-      <Heading class="margin-top-3" tag="h1" maxWidth={16}>Talk to a real person. We reply in <em>minutes.</em></Heading>
+      <Heading class="margin-top-3" tag="h1" maxWidth={16}
+        >Talk to a real person. We reply in <em>minutes.</em></Heading
+      >
       <Paragraph variant="large" maxWidth={50} class="color-text-2">
-        WhatsApp is fastest. Call if you'd rather talk. Or send a request and we'll call you back
-        when it suits you.
+        WhatsApp is fastest. Call if you'd rather talk. Or send a request and
+        we'll call you back when it suits you.
       </Paragraph>
     </ContentWrapper>
     <ContactChoices />
@@ -93,15 +97,21 @@ const schema = [
       <Col span={4}>
         <ContentWrapper>
           <Eyebrow>Before you ask</Eyebrow>
-          <Heading class="margin-top-3" tag="h2" variant="h3">Quick answers</Heading>
+          <Heading class="margin-top-3" tag="h2" variant="h3"
+            >Quick answers</Heading
+          >
           <Paragraph class="color-text-2">
-            The questions people ask us most. Anything else, just ask on WhatsApp.
+            The questions people ask us most. Anything else, just ask on
+            WhatsApp.
           </Paragraph>
           <ButtonWrapper>
             <Button
               element="link"
               emphasis="secondary"
-              href={whatsappHref(s.whatsapp, "Hi Ground Zero Cars, I have a question.")}
+              href={whatsappHref(
+                s.whatsapp,
+                "Hi Ground Zero Cars, I have a question.",
+              )}
               target="_blank"
               rel="noopener"
             >

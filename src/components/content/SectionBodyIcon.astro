@@ -18,8 +18,19 @@ const o = bodyOutline(type);
 
 {
   render && (
-    <svg class="body-icon_wrap" viewBox="0 0 400 170" aria-hidden="true" focusable="false">
-      <ellipse cx={o.shadow.cx} cy={o.shadow.cy} rx={o.shadow.rx} ry="7" class="body-icon_shadow" />
+    <svg
+      class="body-icon_wrap"
+      viewBox="0 0 400 170"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <ellipse
+        cx={o.shadow.cx}
+        cy={o.shadow.cy}
+        rx={o.shadow.rx}
+        ry="7"
+        class="body-icon_shadow"
+      />
       <path d={o.body} class="body-icon_body" />
       <path d={o.glass} class="body-icon_glass" />
       {o.wheels.map((x) => (

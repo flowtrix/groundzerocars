@@ -400,11 +400,7 @@
     "emissionNorm": "bs6",
     "drivetrain": "rwd",
     "safetyRating": null,
-    "variantFeatures": [
-      "abs-ebd",
-      "rear-parking-sensors",
-      "manual-ac"
-    ],
+    "variantFeatures": ["abs-ebd", "rear-parking-sensors", "manual-ac"],
     "sources": [
       "https://www.cardekho.com/overview/Maruti_Eeco/Maruti_Eeco_CNG_5_Seater_AC.htm",
       "https://autocarindia.com/car-news/bs6-maruti-suzuki-eeco-cng-launched-at-rs-495-lakh-416575",

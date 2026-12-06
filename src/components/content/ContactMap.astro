@@ -19,11 +19,18 @@ const { render = true, headingTag: H = "h2" } = Astro.props;
 
 const s = await getSettings();
 const place = [s.city, s.state].filter(Boolean).join(", ");
-const address = [s.addressLine, `${place}${s.pincode ? ` ${s.pincode}` : ""}`].filter(Boolean);
+const address = [
+  s.addressLine,
+  `${place}${s.pincode ? ` ${s.pincode}` : ""}`,
+].filter(Boolean);
 const rows = [
   { icon: "clock", label: "Showroom & calls", value: s.hoursWeekdays },
   { icon: "whatsapp-logo", label: "WhatsApp", value: s.responseTime },
-  { icon: "steering-wheel", label: "Test drive at home", value: s.homeTestDriveArea },
+  {
+    icon: "steering-wheel",
+    label: "Test drive at home",
+    value: s.homeTestDriveArea,
+  },
 ].filter((r) => r.value);
 ---
 
@@ -67,7 +74,14 @@ const rows = [
             </div>
           ))}
         </dl>
-        <Button element="link" href={s.mapUrl} target="_blank" rel="noopener" emphasis="secondary" block>
+        <Button
+          element="link"
+          href={s.mapUrl}
+          target="_blank"
+          rel="noopener"
+          emphasis="secondary"
+          block
+        >
           <Icon name="map-trifold" weight="bold" /> Open in Google Maps
         </Button>
       </div>
@@ -117,7 +131,8 @@ const rows = [
       inset: -40% -10% auto 45%;
       height: 160%;
       border-radius: 50%;
-      border-inline-start: 1.25rem solid color-mix(in lab, var(--info-text) 22%, transparent);
+      border-inline-start: 1.25rem solid
+        color-mix(in lab, var(--info-text) 22%, transparent);
       rotate: 18deg;
     }
 

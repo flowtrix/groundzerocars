@@ -56,7 +56,16 @@ const km = [
   "80,000 km – 1 lakh km",
   "Over 1 lakh km",
 ];
-const towns = ["Golaghat", "Jorhat", "Dergaon", "Bokakhat", "Numaligarh", "Sarupathar", "Kamarbandha", "Barpathar"];
+const towns = [
+  "Golaghat",
+  "Jorhat",
+  "Dergaon",
+  "Bokakhat",
+  "Numaligarh",
+  "Sarupathar",
+  "Kamarbandha",
+  "Barpathar",
+];
 const thisYear = new Date().getFullYear();
 ---
 
@@ -75,7 +84,11 @@ const thisYear = new Date().getFullYear();
     `We call you with a fair offer, usually the same day (${settings.hoursWeekdays?.toLowerCase() ?? "9 AM – 8 PM"}).`,
   ]}
 >
-  <Fieldset legend="Tell us about your car" legendStyle="hidden" data-lead-step="1">
+  <Fieldset
+    legend="Tell us about your car"
+    legendStyle="hidden"
+    data-lead-step="1"
+  >
     <Fieldset legend="Make and model" legendStyle="hidden" variant="columns">
       <Select
         label="Make"
@@ -95,7 +108,11 @@ const thisYear = new Date().getFullYear();
         data-lead-label="Model"
       />
     </Fieldset>
-    <Fieldset legend="Year and kilometres" legendStyle="hidden" variant="columns">
+    <Fieldset
+      legend="Year and kilometres"
+      legendStyle="hidden"
+      variant="columns"
+    >
       <Select
         variant="year"
         label="Year of manufacture"
@@ -159,11 +176,17 @@ const thisYear = new Date().getFullYear();
         data-lead-rupees
         data-lead-label="Expected price"
       />
-      <p class="lead-form_hint" id="sell-price-hint">Not sure? Leave it blank and we'll suggest a fair price.</p>
+      <p class="lead-form_hint" id="sell-price-hint">
+        Not sure? Leave it blank and we'll suggest a fair price.
+      </p>
     </div>
   </Fieldset>
 
-  <Fieldset legend="Where can we reach you?" legendStyle="hidden" data-lead-step="2">
+  <Fieldset
+    legend="Where can we reach you?"
+    legendStyle="hidden"
+    data-lead-step="2"
+  >
     <Input
       label="Your name"
       name="name"
@@ -175,7 +198,9 @@ const thisYear = new Date().getFullYear();
       error="Please tell us your name."
       data-lead-label="Name"
     />
-    <LeadFormPhone hint="We'll send the offer on WhatsApp, or call this number." />
+    <LeadFormPhone
+      hint="We'll send the offer on WhatsApp, or call this number."
+    />
     <div class="lead-form_item">
       <Input
         label="Your town"
@@ -189,7 +214,9 @@ const thisYear = new Date().getFullYear();
         aria-describedby="sell-town-hint"
         data-lead-label="Town"
       />
-      <p class="lead-form_hint" id="sell-town-hint">We inspect at your home in and around {settings.city}.</p>
+      <p class="lead-form_hint" id="sell-town-hint">
+        We inspect at your home in and around {settings.city}.
+      </p>
       <datalist id="sell-towns">
         {towns.map((t) => <option value={t} />)}
       </datalist>
@@ -197,8 +224,8 @@ const thisYear = new Date().getFullYear();
     <p class="lead-form_tip">
       <Icon name="camera" weight="fill" />
       <span>
-        <strong>Photos come next.</strong> After you send, share 4–6 photos of the car on WhatsApp. No need to
-        upload anything here.
+        <strong>Photos come next.</strong> After you send, share 4–6 photos of the
+        car on WhatsApp. No need to upload anything here.
       </span>
     </p>
   </Fieldset>

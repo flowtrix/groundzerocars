@@ -52,11 +52,18 @@ const hasAction = Boolean(buttonLabel && buttonHref);
     <div class:list={["section-intro_wrap", variant !== "stack" && variant]}>
       <div class="section-intro_text">
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-        {heading && <H class:list={["section-intro_title", `text-style-${size}`]} set:html={accentHtml(heading)} />}
+        {heading && (
+          <H
+            class:list={["section-intro_title", `text-style-${size}`]}
+            set:html={accentHtml(heading)}
+          />
+        )}
         {subheading && <p class="section-intro_lede">{subheading}</p>}
       </div>
       {hasAction && (
-        <div class:list={["section-intro_action", !mobileAction && "desktop-only"]}>
+        <div
+          class:list={["section-intro_action", !mobileAction && "desktop-only"]}
+        >
           <a class="section-intro_link" href={buttonHref}>
             {buttonLabel}
             <Icon name="arrow-right" weight="bold" />

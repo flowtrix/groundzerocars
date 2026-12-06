@@ -25,11 +25,19 @@ const { render = true, href } = Astro.props;
       <div class="wishlist-card_body">
         <p class="wishlist-card_title">More brands coming soon</p>
         <p class="wishlist-card_text">
-          Want Hyundai, Tata, Mahindra or another brand? Tell us the model and we'll try to get you a member deal too.
+          Want Hyundai, Tata, Mahindra or another brand? Tell us the model and
+          we'll try to get you a member deal too.
         </p>
       </div>
       <div class="wishlist-card_action">
-        <Button element="link" href={href} emphasis="whatsapp" block target="_blank" rel="noopener">
+        <Button
+          element="link"
+          href={href}
+          emphasis="whatsapp"
+          block
+          target="_blank"
+          rel="noopener"
+        >
           <Icon name="whatsapp-logo" weight="fill" /> Tell us on WhatsApp
         </Button>
       </div>

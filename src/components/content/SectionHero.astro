@@ -11,12 +11,20 @@ import Section from "@/components/wrapper/Section.astro";
 import Icon from "@/components/media/Icon.astro";
 import BrandLogo from "@/components/media/BrandLogo.astro";
 import SectionBodyIcon from "@/components/content/SectionBodyIcon.astro";
-import { getSettings, getStock, getPartner, type Section as SectionEntry } from "@/utils/content.ts";
+import {
+  getSettings,
+  getStock,
+  getPartner,
+  type Section as SectionEntry,
+} from "@/utils/content.ts";
 import { formatINR } from "@/utils/inr.ts";
 import { budgetBands, plainHeading } from "@/utils/sections.ts";
 import { uid } from "@/utils/unique-id.ts";
 
-type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "paddingTop" | "paddingBottom"
+> & {
   /** The section entry: its text and buttons. */
   section: SectionEntry;
   /** How the hero is laid out. */
@@ -25,10 +33,21 @@ type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "pad
   theme?: ComponentProps<typeof Section>["theme"];
 };
 
-const { render = true, section, variant = "split", theme = "inherit", paddingTop = "xsmall", paddingBottom = "small" } = Astro.props;
+const {
+  render = true,
+  section,
+  variant = "split",
+  theme = "inherit",
+  paddingTop = "xsmall",
+  paddingBottom = "small",
+} = Astro.props;
 const d = section.data;
 
-const [settings, stock, partner] = await Promise.all([getSettings(), getStock(), getPartner("maruti-suzuki")]);
+const [settings, stock, partner] = await Promise.all([
+  getSettings(),
+  getStock(),
+  getPartner("maruti-suzuki"),
+]);
 const prices = (await budgetBands(stock)).filter((b) => b.count > 0);
 
 // What the search can open: every make and every make + model in stock.
@@ -43,12 +62,18 @@ for (const c of stock) {
     counts.set(key, hit);
   }
 }
-const options = [...counts.entries()].sort((a, b) => b[1].n - a[1].n).map(([value]) => value);
+const options = [...counts.entries()]
+  .sort((a, b) => b[1].n - a[1].n)
+  .map(([value]) => value);
 const popular = [...counts.entries()]
   .filter(([key, v]) => key !== v.make)
   .sort((a, b) => b[1].n - a[1].n)
   .slice(0, 6)
-  .map(([key, v]) => ({ key, make: v.make, model: key.slice(v.make.length + 1) }));
+  .map(([key, v]) => ({
+    key,
+    make: v.make,
+    model: key.slice(v.make.length + 1),
+  }));
 
 const searchId = uid("hero-search");
 const listId = uid("hero-options");
@@ -57,7 +82,9 @@ const city = settings.city ?? "Golaghat";
 // "{place}" in the heading cycles through the places we serve; a visitor
 // who has checked a pincode sees their own state there instead.
 const headParts = plainHeading(d.heading ?? "").split("{place}");
-const places = String((settings as { serviceAreas?: string }).serviceAreas ?? "")
+const places = String(
+  (settings as { serviceAreas?: string }).serviceAreas ?? "",
+)
   .split(",")
   .map((x) => x.trim())
   .filter(Boolean);
@@ -73,29 +100,45 @@ const places = String((settings as { serviceAreas?: string }).serviceAreas ?? ""
   <div class:list={["hero-home_wrap", variant === "centered" && "centered"]}>
     <div class="hero-home_main">
       <h1 class="hero-home_title">
-        {headParts.length === 2 ? (
-          <>
-            {headParts[0]}
-            <span class="sr-only">Northeast India</span>
-            <span class="hero-home_place" aria-hidden="true" data-hero-places={JSON.stringify(places)}>
-              <span class="hero-home_place-word" data-hero-place>
-                Northeast India
+        {
+          headParts.length === 2 ? (
+            <>
+              {headParts[0]}
+              <span class="sr-only">Northeast India</span>
+              <span
+                class="hero-home_place"
+                aria-hidden="true"
+                data-hero-places={JSON.stringify(places)}
+              >
+                <span class="hero-home_place-word" data-hero-place>
+                  Northeast India
+                </span>
               </span>
-            </span>
-            {headParts[1]}
-          </>
-        ) : (
-          plainHeading(d.heading) || `Used cars in ${city}`
-        )}
+              {headParts[1]}
+            </>
+          ) : (
+            plainHeading(d.heading) || `Used cars in ${city}`
+          )
+        }
       </h1>
       <p class="hero-home_lede">
         <strong>{stock.length} cars in stock</strong>
         {d.subheading && <> · {d.subheading}</>}
       </p>
 
-      <form class="hero-home_search" action="/cars" method="get" role="search" data-hero-search>
+      <form
+        class="hero-home_search"
+        action="/cars"
+        method="get"
+        role="search"
+        data-hero-search
+      >
         <label class="sr-only" for={searchId}>Search by brand or model</label>
-        <Icon name="magnifying-glass" weight="bold" class="hero-home_search-icon" />
+        <Icon
+          name="magnifying-glass"
+          weight="bold"
+          class="hero-home_search-icon"
+        />
         <input
           class="hero-home_input"
           id={searchId}
@@ -107,9 +150,7 @@ const places = String((settings as { serviceAreas?: string }).serviceAreas ?? ""
           enterkeyhint="search"
         />
         <datalist id={listId}>
-          {options.map((o) => (
-            <option value={o} />
-          ))}
+          {options.map((o) => <option value={o} />)}
         </datalist>
         <button class="hero-home_submit" type="submit">
           <span>Search</span>
@@ -119,46 +160,60 @@ const places = String((settings as { serviceAreas?: string }).serviceAreas ?? ""
       <div class="hero-home_group">
         <p class="hero-home_label">Budget</p>
         <ul class="hero-home_pills" role="list">
-          {prices.map((b) => (
-            <li>
-              <a class="hero-home_pill" href={b.href}>
-                {b.short}
-              </a>
-            </li>
-          ))}
+          {
+            prices.map((b) => (
+              <li>
+                <a class="hero-home_pill" href={b.href}>
+                  {b.short}
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </div>
 
-      {popular.length > 0 && (
-        <div class="hero-home_group">
-          <p class="hero-home_label">Popular</p>
-          <ul class="hero-home_pills" role="list">
-            {popular.map((m) => (
-              <li>
-                <a class="hero-home_pill has-logo" href={`/cars?brand=${encodeURIComponent(m.key)}`}>
-                  <BrandLogo make={m.make} class="hero-home_pill-logo" />
-                  {m.model}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {
+        popular.length > 0 && (
+          <div class="hero-home_group">
+            <p class="hero-home_label">Popular</p>
+            <ul class="hero-home_pills" role="list">
+              {popular.map((m) => (
+                <li>
+                  <a
+                    class="hero-home_pill has-logo"
+                    href={`/cars?brand=${encodeURIComponent(m.key)}`}
+                  >
+                    <BrandLogo make={m.make} class="hero-home_pill-logo" />
+                    {m.model}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
 
       <ul class="hero-home_proof" role="list">
-        {settings.ratingValue && (
-          <li>
-            <Icon name="star" weight="fill" class="hero-home_star" />
-            <strong>{settings.ratingValue.toFixed(1)}</strong>
-            {settings.ratingCount && <span>({settings.ratingCount} Google reviews)</span>}
-          </li>
-        )}
-        {settings.deliveriesCount && (
-          <li>
-            <Icon name="key" weight="bold" />
-            <strong>{settings.deliveriesCount}+</strong> <span>cars delivered</span>
-          </li>
-        )}
+        {
+          settings.ratingValue && (
+            <li>
+              <Icon name="star" weight="fill" class="hero-home_star" />
+              <strong>{settings.ratingValue.toFixed(1)}</strong>
+              {settings.ratingCount && (
+                <span>({settings.ratingCount} Google reviews)</span>
+              )}
+            </li>
+          )
+        }
+        {
+          settings.deliveriesCount && (
+            <li>
+              <Icon name="key" weight="bold" />
+              <strong>{settings.deliveriesCount}+</strong>{" "}
+              <span>cars delivered</span>
+            </li>
+          )
+        }
         <li>
           <Icon name="drop-slash" weight="bold" />
           <span>Flood-free checked</span>
@@ -167,43 +222,70 @@ const places = String((settings as { serviceAreas?: string }).serviceAreas ?? ""
     </div>
 
     <div class="hero-home_banners">
-      {p && p.active !== false && (
-        <a class="hero-home_banner is-offer" href={d.buttonHref ?? "/new-cars"}>
-          <span class="hero-home_banner-kicker">
-            <Icon name="seal-percent" weight="fill" /> New {p.brand} · Member offer
-          </span>
-          <span class="hero-home_banner-title">
-            {p.benefitUpTo ? <>Extra {formatINR(p.benefitUpTo)} off</> : <>Extra member discount</>}
-            <span> on a new {p.brand.replace(" Suzuki", "")}</span>
-          </span>
-          <span class="hero-home_banner-text">On top of the showroom's own offers, at our partner Arena showroom in {city}.</span>
-          <span class="hero-home_banner-cta">
-            {d.buttonLabel ?? "See member prices"} <Icon name="arrow-right" weight="bold" />
-          </span>
-          <span class="hero-home_banner-art" aria-hidden="true">
-            <SectionBodyIcon type="compact-suv" />
-          </span>
-        </a>
-      )}
-      {d.button2Label && d.button2Href && (
-        <a class="hero-home_banner is-sell" href={d.button2Href}>
-          <span class="hero-home_banner-icon" aria-hidden="true">
-            <Icon name="hand-coins" weight="duotone" />
-          </span>
-          <span class="hero-home_banner-body">
-            <span class="hero-home_banner-title small">{d.button2Label}</span>
-            <span class="hero-home_banner-text">Instant offer on WhatsApp · paid the same day · RC transfer by us</span>
-          </span>
-          <Icon name="caret-right" weight="bold" class="hero-home_banner-go" />
-        </a>
-      )}
+      {
+        p && p.active !== false && (
+          <a
+            class="hero-home_banner is-offer"
+            href={d.buttonHref ?? "/new-cars"}
+          >
+            <span class="hero-home_banner-kicker">
+              <Icon name="seal-percent" weight="fill" /> New {p.brand} · Member
+              offer
+            </span>
+            <span class="hero-home_banner-title">
+              {p.benefitUpTo ? (
+                <>Extra {formatINR(p.benefitUpTo)} off</>
+              ) : (
+                <>Extra member discount</>
+              )}
+              <span> on a new {p.brand.replace(" Suzuki", "")}</span>
+            </span>
+            <span class="hero-home_banner-text">
+              On top of the showroom's own offers, at our partner Arena showroom
+              in {city}.
+            </span>
+            <span class="hero-home_banner-cta">
+              {d.buttonLabel ?? "See member prices"}{" "}
+              <Icon name="arrow-right" weight="bold" />
+            </span>
+            <span class="hero-home_banner-art" aria-hidden="true">
+              <SectionBodyIcon type="compact-suv" />
+            </span>
+          </a>
+        )
+      }
+      {
+        d.button2Label && d.button2Href && (
+          <a class="hero-home_banner is-sell" href={d.button2Href}>
+            <span class="hero-home_banner-icon" aria-hidden="true">
+              <Icon name="hand-coins" weight="duotone" />
+            </span>
+            <span class="hero-home_banner-body">
+              <span class="hero-home_banner-title small">{d.button2Label}</span>
+              <span class="hero-home_banner-text">
+                Instant offer on WhatsApp · paid the same day · RC transfer by
+                us
+              </span>
+            </span>
+            <Icon
+              name="caret-right"
+              weight="bold"
+              class="hero-home_banner-go"
+            />
+          </a>
+        )
+      }
     </div>
   </div>
 </Section>
 
 <script>
   import { mount } from "@/utils/mount.ts";
-  import { northeastState, PINCODE_EVENT, PINCODE_KEY } from "@/utils/pincode.ts";
+  import {
+    northeastState,
+    PINCODE_EVENT,
+    PINCODE_KEY,
+  } from "@/utils/pincode.ts";
 
   // The headline's place: the visitor's own state once they have checked a
   // pincode, otherwise each place we serve in turn. Screen readers hear one
@@ -249,7 +331,9 @@ const places = String((settings as { serviceAreas?: string }).serviceAreas ?? ""
   // word ("swift") picks the best match in stock; nothing found opens all.
   mount("[data-hero-search]", (form: HTMLFormElement, signal) => {
     const input = form.querySelector<HTMLInputElement>("input");
-    const options = [...form.querySelectorAll<HTMLOptionElement>("datalist option")].map((o) => o.value);
+    const options = [
+      ...form.querySelectorAll<HTMLOptionElement>("datalist option"),
+    ].map((o) => o.value);
     form.addEventListener(
       "submit",
       (event) => {
@@ -258,7 +342,10 @@ const places = String((settings as { serviceAreas?: string }).serviceAreas ?? ""
         const words = q.split(/\s+/).filter(Boolean);
         const exact = options.find((o) => o.toLowerCase() === q);
         const near = options
-          .filter((o) => words.length && words.every((w) => o.toLowerCase().includes(w)))
+          .filter(
+            (o) =>
+              words.length && words.every((w) => o.toLowerCase().includes(w)),
+          )
           .sort((a, b) => a.length - b.length)[0];
         const hit = exact ?? near;
         const url = new URL(form.action);

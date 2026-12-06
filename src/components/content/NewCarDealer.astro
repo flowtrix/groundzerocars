@@ -4,7 +4,12 @@
  * reach Ground Zero about it, with the referral-partner disclaimer.
  */
 import Icon from "@/components/media/Icon.astro";
-import { getSettings, whatsappHref, telHref, displayPhone } from "@/utils/content.ts";
+import {
+  getSettings,
+  whatsappHref,
+  telHref,
+  displayPhone,
+} from "@/utils/content.ts";
 
 interface Props {
   /** Set `false` to output nothing. */
@@ -38,7 +43,11 @@ const settings = await getSettings();
           </p>
         )}
         <p class="dealer-card_contact">
-          <a href={whatsappHref(settings.whatsapp, message)} target="_blank" rel="noopener">
+          <a
+            href={whatsappHref(settings.whatsapp, message)}
+            target="_blank"
+            rel="noopener"
+          >
             <Icon name="whatsapp-logo" weight="fill" /> WhatsApp us
           </a>
           <a href={telHref(settings.phone)}>

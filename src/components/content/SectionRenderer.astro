@@ -88,7 +88,8 @@ const blocks = await Promise.all(
   entries.map(async (entry) => {
     const id = entry.data.component;
     // Every block takes this shape; one with no items ignores them.
-    const Block = REGISTRY[id as keyof typeof REGISTRY] as unknown as ((props: BlockProps) => unknown) | undefined;
+    const Block = REGISTRY[id as keyof typeof REGISTRY] as unknown as
+      ((props: BlockProps) => unknown) | undefined;
     if (!Block) return undefined;
     const items = WITH_ITEMS.has(id) ? await getSectionItems(entry.id) : [];
     const theme = entry.data.theme ?? "inherit";
@@ -111,7 +112,8 @@ const blocks = await Promise.all(
           items={b.items}
           variant={b.entry.data.variant}
           theme={b.theme}
-          {...(b.entry.data.component === "hero" || b.entry.data.component === "trust-strip"
+          {...(b.entry.data.component === "hero" ||
+          b.entry.data.component === "trust-strip"
             ? {}
             : { paddingTop: b.space, paddingBottom: b.space })}
         />

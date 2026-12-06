@@ -21,7 +21,14 @@ interface Props {
   headingTag?: "h2" | "h3" | "h4";
 }
 
-const { render = true, heading, text, items, variant = "card", headingTag: H = "h3" } = Astro.props;
+const {
+  render = true,
+  heading,
+  text,
+  items,
+  variant = "card",
+  headingTag: H = "h3",
+} = Astro.props;
 const card = variant === "card";
 ---
 
@@ -38,7 +45,10 @@ const card = variant === "card";
         {items.map((item) => (
           <li class="sell-list_item">
             <span class="sell-list_icon" aria-hidden="true">
-              <Icon name={item.icon ?? "check"} weight={card ? "regular" : "bold"} />
+              <Icon
+                name={item.icon ?? "check"}
+                weight={card ? "regular" : "bold"}
+              />
             </span>
             <span class="sell-list_words">
               <span class="sell-list_label">{item.label}</span>

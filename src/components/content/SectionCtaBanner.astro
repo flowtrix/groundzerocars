@@ -13,7 +13,10 @@ import Icon from "@/components/media/Icon.astro";
 import type { Section as SectionEntry } from "@/utils/content.ts";
 import { accentHtml } from "@/utils/sections.ts";
 
-type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "paddingTop" | "paddingBottom"
+> & {
   /** The section entry. */
   section: SectionEntry;
   /** How the banner is laid out. */
@@ -22,29 +25,61 @@ type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "pad
   theme?: ComponentProps<typeof Section>["theme"];
 };
 
-const { render = true, section, variant = "default", theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const {
+  render = true,
+  section,
+  variant = "default",
+  theme = "inherit",
+  paddingTop,
+  paddingBottom,
+} = Astro.props;
 const d = section.data;
-const panelTheme = theme && theme !== "inherit" ? `theme-${theme}` : "theme-brand";
+const panelTheme =
+  theme && theme !== "inherit" ? `theme-${theme}` : "theme-brand";
 ---
 
-<Section render={render && Boolean(d.heading)} paddingTop={paddingTop} paddingBottom={paddingBottom} id={d.anchor} animate>
-  <div class:list={["cta-banner_wrap", panelTheme, variant === "centered" && "centered"]}>
+<Section
+  render={render && Boolean(d.heading)}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  id={d.anchor}
+  animate
+>
+  <div
+    class:list={[
+      "cta-banner_wrap",
+      panelTheme,
+      variant === "centered" && "centered",
+    ]}
+  >
     <div class="cta-banner_copy">
       {d.eyebrow && <Eyebrow>{d.eyebrow}</Eyebrow>}
-      <h2 class="cta-banner_title text-style-h2" set:html={accentHtml(d.heading)} />
+      <h2
+        class="cta-banner_title text-style-h2"
+        set:html={accentHtml(d.heading)}
+      />
       {d.subheading && <p class="cta-banner_lede">{d.subheading}</p>}
     </div>
     <ButtonWrapper marginTop="0">
-      {d.buttonLabel && d.buttonHref && (
-        <Button element="link" href={d.buttonHref} size="large">
-          {d.buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
-        </Button>
-      )}
-      {d.button2Label && d.button2Href && (
-        <Button element="link" href={d.button2Href} emphasis="secondary" size="large">
-          {d.button2Label}
-        </Button>
-      )}
+      {
+        d.buttonLabel && d.buttonHref && (
+          <Button element="link" href={d.buttonHref} size="large">
+            {d.buttonLabel} <Icon name="arrow-right" weight="bold" />
+          </Button>
+        )
+      }
+      {
+        d.button2Label && d.button2Href && (
+          <Button
+            element="link"
+            href={d.button2Href}
+            emphasis="secondary"
+            size="large"
+          >
+            {d.button2Label}
+          </Button>
+        )
+      }
     </ButtonWrapper>
   </div>
 </Section>

@@ -253,12 +253,7 @@
           "label": "Where it shows",
           "source": "location",
           "type": "option",
-          "options": [
-            "header",
-            "footer-buy",
-            "footer-company",
-            "footer-help"
-          ],
+          "options": ["header", "footer-buy", "footer-company", "footer-help"],
           "required": true
         },
         {
@@ -512,12 +507,7 @@
           "label": "Group",
           "source": "group",
           "type": "option",
-          "options": [
-            "safety",
-            "comfort",
-            "technology",
-            "exterior"
-          ],
+          "options": ["safety", "comfort", "technology", "exterior"],
           "required": true
         },
         {
@@ -905,11 +895,7 @@
           "label": "Status",
           "source": "status",
           "type": "option",
-          "options": [
-            "available",
-            "booked",
-            "sold"
-          ],
+          "options": ["available", "booked", "sold"],
           "required": true
         },
         {
@@ -998,13 +984,7 @@
           "label": "Fuel",
           "source": "fuel",
           "type": "option",
-          "options": [
-            "petrol",
-            "diesel",
-            "cng",
-            "electric",
-            "hybrid"
-          ],
+          "options": ["petrol", "diesel", "cng", "electric", "hybrid"],
           "required": true
         },
         {
@@ -1012,11 +992,7 @@
           "label": "Transmission",
           "source": "transmission",
           "type": "option",
-          "options": [
-            "manual",
-            "amt",
-            "automatic"
-          ],
+          "options": ["manual", "amt", "automatic"],
           "required": true
         },
         {
@@ -1031,13 +1007,7 @@
           "label": "Body type",
           "source": "bodyType",
           "type": "option",
-          "options": [
-            "hatchback",
-            "sedan",
-            "suv",
-            "muv",
-            "compact-suv"
-          ],
+          "options": ["hatchback", "sedan", "suv", "muv", "compact-suv"],
           "required": true
         },
         {
@@ -1113,12 +1083,7 @@
           "label": "Drivetrain",
           "source": "drivetrain",
           "type": "option",
-          "options": [
-            "fwd",
-            "rwd",
-            "awd",
-            "4wd"
-          ],
+          "options": ["fwd", "rwd", "awd", "4wd"],
           "required": false
         },
         {
@@ -1126,12 +1091,7 @@
           "label": "Emission norm",
           "source": "emissionNorm",
           "type": "option",
-          "options": [
-            "bs3",
-            "bs4",
-            "bs6",
-            "bs6-2"
-          ],
+          "options": ["bs3", "bs4", "bs6", "bs6-2"],
           "required": false
         },
         {
@@ -1193,10 +1153,7 @@
           "label": "Wheels",
           "source": "wheelType",
           "type": "option",
-          "options": [
-            "alloy",
-            "steel"
-          ],
+          "options": ["alloy", "steel"],
           "required": false
         },
         {
@@ -1222,11 +1179,7 @@
           "label": "Service history",
           "source": "serviceHistory",
           "type": "option",
-          "options": [
-            "authorised",
-            "mixed",
-            "none"
-          ],
+          "options": ["authorised", "mixed", "none"],
           "required": false
         },
         {
@@ -1264,10 +1217,7 @@
           "label": "Registered in",
           "source": "registrationState",
           "type": "option",
-          "options": [
-            "assam",
-            "other-state"
-          ],
+          "options": ["assam", "other-state"],
           "required": true
         },
         {
@@ -1275,11 +1225,7 @@
           "label": "Insurance",
           "source": "insuranceType",
           "type": "option",
-          "options": [
-            "comprehensive",
-            "third-party",
-            "expired"
-          ],
+          "options": ["comprehensive", "third-party", "expired"],
           "required": false
         },
         {
@@ -1975,9 +1921,7 @@
             "inspectionTyres": 8,
             "inspectionInterior": 8,
             "inspectionNotes": "Demo listing — inspection notes to be added.",
-            "features": [
-              "manual-ac"
-            ],
+            "features": ["manual-ac"],
             "highlights": "",
             "founderNote": "",
             "photos": [
@@ -2076,11 +2020,7 @@
             "inspectionTyres": 8,
             "inspectionInterior": 8,
             "inspectionNotes": "Demo listing — inspection notes to be added.",
-            "features": [
-              "central-locking",
-              "manual-ac",
-              "power-windows"
-            ],
+            "features": ["central-locking", "manual-ac", "power-windows"],
             "highlights": "",
             "founderNote": "",
             "photos": [
@@ -4460,11 +4400,7 @@
             "inspectionTyres": 8,
             "inspectionInterior": 8,
             "inspectionNotes": "Demo listing — inspection notes to be added.",
-            "features": [
-              "abs-ebd",
-              "rear-parking-sensors",
-              "manual-ac"
-            ],
+            "features": ["abs-ebd", "rear-parking-sensors", "manual-ac"],
             "highlights": "",
             "founderNote": "",
             "photos": [
@@ -7971,11 +7907,7 @@
           "label": "Channel",
           "source": "channel",
           "type": "option",
-          "options": [
-            "arena",
-            "nexa",
-            "other"
-          ],
+          "options": ["arena", "nexa", "other"],
           "required": true
         },
         {
@@ -8085,10 +8017,7 @@
           "label": "Showroom",
           "source": "channel",
           "type": "option",
-          "options": [
-            "arena",
-            "nexa"
-          ],
+          "options": ["arena", "nexa"],
           "required": true
         },
         {
@@ -8096,14 +8025,7 @@
           "label": "Body type",
           "source": "bodyType",
           "type": "option",
-          "options": [
-            "hatchback",
-            "sedan",
-            "suv",
-            "muv",
-            "compact-suv",
-            "van"
-          ],
+          "options": ["hatchback", "sedan", "suv", "muv", "compact-suv", "van"],
           "required": true
         },
         {
@@ -8583,12 +8505,7 @@
           "label": "Category",
           "source": "category",
           "type": "option",
-          "options": [
-            "buying",
-            "paperwork",
-            "selling",
-            "membership"
-          ],
+          "options": ["buying", "paperwork", "selling", "membership"],
           "required": true
         },
         {
@@ -8867,12 +8784,7 @@
           "label": "Colour theme",
           "source": "theme",
           "type": "option",
-          "options": [
-            "inherit",
-            "light",
-            "dark",
-            "brand"
-          ],
+          "options": ["inherit", "light", "dark", "brand"],
           "required": false
         },
         {

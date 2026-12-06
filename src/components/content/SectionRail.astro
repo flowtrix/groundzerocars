@@ -19,10 +19,19 @@ interface Props {
   itemWidth?: "wide" | "medium" | "narrow";
 }
 
-const { render = true, items, label, medium = 2, large = 3, itemWidth = "wide" } = Astro.props;
+const {
+  render = true,
+  items,
+  label,
+  medium = 2,
+  large = 3,
+  itemWidth = "wide",
+} = Astro.props;
 
 const drawn = render
-  ? await Promise.all(items.map((item, i) => Astro.slots.render("default", [item, i])))
+  ? await Promise.all(
+      items.map((item, i) => Astro.slots.render("default", [item, i])),
+    )
   : [];
 ---
 

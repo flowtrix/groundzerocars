@@ -18,8 +18,20 @@ import Filter from "@/components/interactive/Filter.astro";
 import FilterItem from "@/components/interactive/FilterItem.astro";
 import CarCard from "@/components/content/CarCard.astro";
 import ListingFilters from "@/components/content/ListingFilters.astro";
-import { carUrl, getSection, getSettings, getStock, whatsappHref, type Car } from "@/utils/content.ts";
-import { listingFacets, listingFields, rtoLabels, SORT_OPTIONS } from "@/utils/listing.ts";
+import {
+  carUrl,
+  getSection,
+  getSettings,
+  getStock,
+  whatsappHref,
+  type Car,
+} from "@/utils/content.ts";
+import {
+  listingFacets,
+  listingFields,
+  rtoLabels,
+  SORT_OPTIONS,
+} from "@/utils/listing.ts";
 import { formatNumber } from "@/utils/inr.ts";
 import { uid } from "@/utils/unique-id.ts";
 import { SITE_URL } from "@/consts.ts";
@@ -42,7 +54,14 @@ interface Props {
   pageSize?: number;
 }
 
-const { render = true, heading, intro, breadcrumbs, preset = {}, pageSize = 24 } = Astro.props;
+const {
+  render = true,
+  heading,
+  intro,
+  breadcrumbs,
+  preset = {},
+  pageSize = 24,
+} = Astro.props;
 
 const stock = render ? await getStock() : [];
 const inPreset = (car: Car) =>
@@ -50,7 +69,9 @@ const inPreset = (car: Car) =>
   (preset.maxPrice === undefined || car.data.price <= preset.maxPrice);
 const cars = stock.filter(inPreset);
 const rows = await Promise.all(cars.map((car) => listingFields(car)));
-const facets = cars.length ? await listingFacets(rows, rtoLabels(cars)) : undefined;
+const facets = cars.length
+  ? await listingFacets(rows, rtoLabels(cars))
+  : undefined;
 const settings = await getSettings();
 const sell = await getSection("home-sell");
 const city = settings.city ?? "Golaghat";
@@ -67,12 +88,20 @@ const nearest =
         .slice(0, 3)
     : [];
 
-const askMessage = "Hi Ground Zero Cars, I'm looking for a used car. Can you help me find one?";
+const askMessage =
+  "Hi Ground Zero Cars, I'm looking for a used car. Can you help me find one?";
 const promoAfter = 6;
 
 const sortId = uid("listing-sort");
 const sheetId = uid("listing-sheet");
-const sortControl = JSON.stringify({ kind: "sort", key: "sort", label: "Sort by", fields: [], op: "equal", match: "any" });
+const sortControl = JSON.stringify({
+  kind: "sort",
+  key: "sort",
+  label: "Sort by",
+  fields: [],
+  op: "equal",
+  match: "any",
+});
 
 // The pills on phones: each opens the sheet at its group.
 const pills = [
@@ -121,8 +150,18 @@ const itemList = {
           <Fragment slot="controls">
             <ListingFilters id={sheetId} facets={facets} />
 
-            <div class="car-listing_pills" role="group" aria-label="Filter and sort">
-              <button type="button" class="car-listing_pill is-main" data-lf-open="price" aria-haspopup="dialog" aria-controls={sheetId}>
+            <div
+              class="car-listing_pills"
+              role="group"
+              aria-label="Filter and sort"
+            >
+              <button
+                type="button"
+                class="car-listing_pill is-main"
+                data-lf-open="price"
+                aria-haspopup="dialog"
+                aria-controls={sheetId}
+              >
                 <Icon name="funnel-simple" weight="bold" />
                 Filter
                 <span class="car-listing_badge" data-listing-badge hidden />
@@ -147,7 +186,11 @@ const itemList = {
                 Sort by
               </label>
               <span class="car-listing_select">
-                <Icon name="arrows-down-up" weight="bold" class="car-listing_sort-icon" />
+                <Icon
+                  name="arrows-down-up"
+                  weight="bold"
+                  class="car-listing_sort-icon"
+                />
                 <select id={sortId} name="sort" class="car-listing_sort-field">
                   {SORT_OPTIONS.map((o, i) => (
                     <option value={o.value} selected={i === 0}>
@@ -155,7 +198,11 @@ const itemList = {
                     </option>
                   ))}
                 </select>
-                <Icon name="caret-down" weight="bold" class="car-listing_sort-caret" />
+                <Icon
+                  name="caret-down"
+                  weight="bold"
+                  class="car-listing_sort-caret"
+                />
               </span>
             </div>
 
@@ -163,7 +210,12 @@ const itemList = {
               <button type="button" class="car-listing_clear" data-lf-clear>
                 Clear all
               </button>
-              <ul class="car-listing_chips" role="list" aria-label="Applied filters" data-listing-chips />
+              <ul
+                class="car-listing_chips"
+                role="list"
+                aria-label="Applied filters"
+                data-listing-chips
+              />
             </div>
           </Fragment>
 
@@ -178,20 +230,36 @@ const itemList = {
                     sizes="(min-width: 80rem) 20rem, (min-width: 48rem) 45vw, 100vw"
                   />
                 </FilterItem>
-                {i === promoAfter - 1 && cars.length > promoAfter + 1 && sell && (
-                  <aside class="car-listing_promo" data-listing-promo aria-label="Sell your car">
-                    <span class="car-listing_promo-mark" aria-hidden="true">
-                      <Icon name="hand-coins" weight="duotone" />
-                    </span>
-                    <div class="car-listing_promo-text">
-                      <p class="car-listing_promo-title">{sell.data.heading}</p>
-                      {sell.data.subheading && <p class="car-listing_promo-sub">{sell.data.subheading}</p>}
-                    </div>
-                    <Button element="link" href={sell.data.buttonHref ?? "/sell-your-car"} emphasis="accent">
-                      {sell.data.buttonLabel ?? "Get my offer"}
-                    </Button>
-                  </aside>
-                )}
+                {i === promoAfter - 1 &&
+                  cars.length > promoAfter + 1 &&
+                  sell && (
+                    <aside
+                      class="car-listing_promo"
+                      data-listing-promo
+                      aria-label="Sell your car"
+                    >
+                      <span class="car-listing_promo-mark" aria-hidden="true">
+                        <Icon name="hand-coins" weight="duotone" />
+                      </span>
+                      <div class="car-listing_promo-text">
+                        <p class="car-listing_promo-title">
+                          {sell.data.heading}
+                        </p>
+                        {sell.data.subheading && (
+                          <p class="car-listing_promo-sub">
+                            {sell.data.subheading}
+                          </p>
+                        )}
+                      </div>
+                      <Button
+                        element="link"
+                        href={sell.data.buttonHref ?? "/sell-your-car"}
+                        emphasis="accent"
+                      >
+                        {sell.data.buttonLabel ?? "Get my offer"}
+                      </Button>
+                    </aside>
+                  )}
               </>
             ))}
           </div>
@@ -213,7 +281,8 @@ const itemList = {
                 rel="noopener"
                 data-listing-wa
               >
-                <Icon name="whatsapp-logo" weight="fill" /> WhatsApp us what you want
+                <Icon name="whatsapp-logo" weight="fill" /> WhatsApp us what you
+                want
               </Button>
               <Button emphasis="secondary" data-lf-clear>
                 Clear filters
@@ -227,10 +296,12 @@ const itemList = {
             <span class="car-listing_empty-mark" aria-hidden="true">
               <Icon name="car-profile" weight="duotone" />
             </span>
-            <p class="car-listing_empty-title">Nothing in this budget right now.</p>
+            <p class="car-listing_empty-title">
+              Nothing in this budget right now.
+            </p>
             <p class="car-listing_empty-text">
-              Stock changes every week. Tell us your budget on WhatsApp and we'll message you the moment a
-              car comes in.
+              Stock changes every week. Tell us your budget on WhatsApp and
+              we'll message you the moment a car comes in.
             </p>
             <div class="car-listing_empty-actions">
               <Button
@@ -286,16 +357,19 @@ const itemList = {
       fn: (e: Event) => void,
       capture = false,
     ) => el?.addEventListener(type, fn, { signal, capture });
-    const all = <T extends Element = HTMLElement>(sel: string, root: ParentNode = wrap) => [
-      ...root.querySelectorAll<T>(sel),
-    ];
-    const fire = (input: HTMLInputElement) => input.dispatchEvent(new Event("input", { bubbles: true }));
+    const all = <T extends Element = HTMLElement>(
+      sel: string,
+      root: ParentNode = wrap,
+    ) => [...root.querySelectorAll<T>(sel)];
+    const fire = (input: HTMLInputElement) =>
+      input.dispatchEvent(new Event("input", { bubbles: true }));
     const text = (el: Element | null | undefined, value: string) => {
       if (el && el.textContent !== value) el.textContent = value;
     };
 
     const status = filter.querySelector<HTMLElement>(".filter_count");
-    const engineClear = filter.querySelector<HTMLButtonElement>(".filter_clear");
+    const engineClear =
+      filter.querySelector<HTMLButtonElement>(".filter_clear");
     const grid = filter.querySelector<HTMLElement>(".car-listing_grid");
     const main = filter.querySelector<HTMLElement>(".filter_main");
     const promo = filter.querySelector<HTMLElement>("[data-listing-promo]");
@@ -310,15 +384,20 @@ const itemList = {
     /* ---------- Sheet and tabs ---------- */
     const activate = (group: string) => {
       for (const tab of all("[data-lf-tab]", panel))
-        if (tab.dataset.lfTab === group) tab.setAttribute("aria-current", "true");
+        if (tab.dataset.lfTab === group)
+          tab.setAttribute("aria-current", "true");
         else tab.removeAttribute("aria-current");
-      for (const g of all("[data-lf-group]", panel)) g.toggleAttribute("data-active", g.dataset.lfGroup === group);
+      for (const g of all("[data-lf-group]", panel))
+        g.toggleAttribute("data-active", g.dataset.lfGroup === group);
       panel.querySelector(".lf_groups")?.scrollTo({ top: 0 });
     };
     const open = (group: string) => {
       if (wide.matches) {
-        const g = panel.querySelector<HTMLElement>(`[data-lf-group="${group}"]`);
-        if (g && !g.hasAttribute("data-open")) g.querySelector<HTMLButtonElement>("[data-lf-toggle]")?.click();
+        const g = panel.querySelector<HTMLElement>(
+          `[data-lf-group="${group}"]`,
+        );
+        if (g && !g.hasAttribute("data-open"))
+          g.querySelector<HTMLButtonElement>("[data-lf-toggle]")?.click();
         g?.scrollIntoView({ block: "nearest" });
         return;
       }
@@ -330,11 +409,16 @@ const itemList = {
       if (!panel.open) return;
       panel.close();
       if (main && main.getBoundingClientRect().top < 0)
-        main.scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" });
+        main.scrollIntoView({
+          block: "start",
+          behavior: reduce.matches ? "auto" : "smooth",
+        });
     };
-    for (const b of all("[data-lf-open]")) on(b, "click", () => open(b.dataset.lfOpen ?? "price"));
+    for (const b of all("[data-lf-open]"))
+      on(b, "click", () => open(b.dataset.lfOpen ?? "price"));
     for (const b of all("[data-lf-close]", panel)) on(b, "click", close);
-    for (const t of all("[data-lf-tab]", panel)) on(t, "click", () => activate(t.dataset.lfTab ?? ""));
+    for (const t of all("[data-lf-tab]", panel))
+      on(t, "click", () => activate(t.dataset.lfTab ?? ""));
     // Leaving the phone layout puts the sidebar back in the page.
     on(wide, "change", () => panel.open && panel.close());
 
@@ -346,10 +430,12 @@ const itemList = {
         toggle.setAttribute("aria-expanded", String(opened));
       });
 
-    for (const b of all("[data-lf-clear]")) on(b, "click", () => engineClear?.click());
+    for (const b of all("[data-lf-clear]"))
+      on(b, "click", () => engineClear?.click());
 
     /* ---------- Brand + model ---------- */
-    const brandBoxes = () => all<HTMLInputElement>('input[name="brand"]', panel);
+    const brandBoxes = () =>
+      all<HTMLInputElement>('input[name="brand"]', panel);
     // Capture runs before Filter hears the same event on the form.
     on(
       panel,
@@ -360,9 +446,11 @@ const itemList = {
         const make = box.closest<HTMLElement>("[data-lf-make]");
         if (!make) return;
         if (box.hasAttribute("data-lf-make-box"))
-          for (const m of all<HTMLInputElement>("[data-lf-model-box]", make)) m.checked = false;
+          for (const m of all<HTMLInputElement>("[data-lf-model-box]", make))
+            m.checked = false;
         else {
-          const whole = make.querySelector<HTMLInputElement>("[data-lf-make-box]");
+          const whole =
+            make.querySelector<HTMLInputElement>("[data-lf-make-box]");
           if (whole) whole.checked = false;
         }
       },
@@ -370,7 +458,9 @@ const itemList = {
     );
     for (const btn of all<HTMLButtonElement>("[data-lf-expand]", panel))
       on(btn, "click", () => {
-        const list = btn.closest("[data-lf-make]")?.querySelector<HTMLElement>(".lf_models");
+        const list = btn
+          .closest("[data-lf-make]")
+          ?.querySelector<HTMLElement>(".lf_models");
         const opened = btn.getAttribute("aria-expanded") !== "true";
         btn.setAttribute("aria-expanded", String(opened));
         if (list) list.hidden = !opened;
@@ -393,36 +483,53 @@ const itemList = {
       });
 
     const find = panel.querySelector<HTMLInputElement>("[data-lf-find]");
-    on(find, "input", (e) => {
-      e.stopPropagation();
-      const q = (find?.value ?? "").trim().toLowerCase();
-      brandBox?.toggleAttribute("data-searching", !!q);
-      let any = false;
-      for (const make of all("[data-lf-make]", panel)) {
-        const name = (make.dataset.lfMake ?? "").toLowerCase();
-        const models = all("[data-lf-model]", make);
-        const hits = models.filter((m) => (m.dataset.lfModel ?? "").toLowerCase().includes(q));
-        const show = !q || name.includes(q) || hits.length > 0;
-        make.hidden = !show;
-        any ||= show;
-        const list = make.querySelector<HTMLElement>(".lf_models");
-        const expand = make.querySelector<HTMLButtonElement>("[data-lf-expand]");
-        for (const m of models) m.hidden = !!q && !name.includes(q) && !hits.includes(m);
-        if (q && hits.length && list && expand) {
-          list.hidden = false;
-          expand.setAttribute("aria-expanded", "true");
+    on(
+      find,
+      "input",
+      (e) => {
+        e.stopPropagation();
+        const q = (find?.value ?? "").trim().toLowerCase();
+        brandBox?.toggleAttribute("data-searching", !!q);
+        let any = false;
+        for (const make of all("[data-lf-make]", panel)) {
+          const name = (make.dataset.lfMake ?? "").toLowerCase();
+          const models = all("[data-lf-model]", make);
+          const hits = models.filter((m) =>
+            (m.dataset.lfModel ?? "").toLowerCase().includes(q),
+          );
+          const show = !q || name.includes(q) || hits.length > 0;
+          make.hidden = !show;
+          any ||= show;
+          const list = make.querySelector<HTMLElement>(".lf_models");
+          const expand =
+            make.querySelector<HTMLButtonElement>("[data-lf-expand]");
+          for (const m of models)
+            m.hidden = !!q && !name.includes(q) && !hits.includes(m);
+          if (q && hits.length && list && expand) {
+            list.hidden = false;
+            expand.setAttribute("aria-expanded", "true");
+          }
         }
-      }
-      const none = panel.querySelector<HTMLElement>("[data-lf-nothing]");
-      if (none) none.hidden = any;
-    }, true);
+        const none = panel.querySelector<HTMLElement>("[data-lf-nothing]");
+        if (none) none.hidden = any;
+      },
+      true,
+    );
 
-    const findFeature = panel.querySelector<HTMLInputElement>("[data-lf-find-feature]");
-    on(findFeature, "input", (e) => {
-      e.stopPropagation();
-      const q = (findFeature?.value ?? "").trim().toLowerCase();
-      for (const li of all("[data-lf-feature]", panel)) li.hidden = !!q && !(li.dataset.lfFeature ?? "").includes(q);
-    }, true);
+    const findFeature = panel.querySelector<HTMLInputElement>(
+      "[data-lf-find-feature]",
+    );
+    on(
+      findFeature,
+      "input",
+      (e) => {
+        e.stopPropagation();
+        const q = (findFeature?.value ?? "").trim().toLowerCase();
+        for (const li of all("[data-lf-feature]", panel))
+          li.hidden = !!q && !(li.dataset.lfFeature ?? "").includes(q);
+      },
+      true,
+    );
 
     /* ---------- Price slider ---------- */
     const price = panel.querySelector<HTMLElement>("[data-lf-price]");
@@ -471,8 +578,12 @@ const itemList = {
       on(p, "click", () => {
         if (!low || !high) return;
         const pressed = p.getAttribute("aria-pressed") === "true";
-        const a = pressed ? min : Math.max(min, Number(p.dataset.lfPresetFrom || min));
-        const b = pressed ? max : Math.min(max, Number(p.dataset.lfPresetTo || max));
+        const a = pressed
+          ? min
+          : Math.max(min, Number(p.dataset.lfPresetFrom || min));
+        const b = pressed
+          ? max
+          : Math.min(max, Number(p.dataset.lfPresetTo || max));
         low.value = String(a);
         high.value = String(b);
         paint();
@@ -485,8 +596,14 @@ const itemList = {
       paint();
       for (const p of all<HTMLButtonElement>("[data-lf-preset-from]", panel)) {
         const match =
-          (from?.value || "") === (Number(p.dataset.lfPresetFrom || min) > min ? p.dataset.lfPresetFrom : "") &&
-          (to?.value || "") === (Number(p.dataset.lfPresetTo || max) < max ? p.dataset.lfPresetTo : "") &&
+          (from?.value || "") ===
+            (Number(p.dataset.lfPresetFrom || min) > min
+              ? p.dataset.lfPresetFrom
+              : "") &&
+          (to?.value || "") ===
+            (Number(p.dataset.lfPresetTo || max) < max
+              ? p.dataset.lfPresetTo
+              : "") &&
           !!(from?.value || to?.value);
         p.setAttribute("aria-pressed", String(match));
       }
@@ -501,7 +618,11 @@ const itemList = {
         const b = Number(to?.value || max);
         list.push({
           group: "price",
-          label: !from?.value ? `Up to ${lakh(b)}` : !to?.value ? `From ${lakh(a)}` : `${lakh(a)} – ${lakh(b)}`,
+          label: !from?.value
+            ? `Up to ${lakh(b)}`
+            : !to?.value
+              ? `From ${lakh(a)}`
+              : `${lakh(a)} – ${lakh(b)}`,
           remove: () => {
             if (from) from.value = "";
             if (to) to.value = "";
@@ -509,16 +630,24 @@ const itemList = {
           },
         });
       }
-      for (const input of all<HTMLInputElement>("input[type=checkbox]:checked, input[type=radio]:checked", panel)) {
+      for (const input of all<HTMLInputElement>(
+        "input[type=checkbox]:checked, input[type=radio]:checked",
+        panel,
+      )) {
         if (!input.name || !input.value) continue;
-        const group = input.closest<HTMLElement>("[data-lf-group]")?.dataset.lfGroup ?? "";
-        const label = (input.closest<HTMLElement>("label")?.dataset.lfLabel ?? input.value).trim();
+        const group =
+          input.closest<HTMLElement>("[data-lf-group]")?.dataset.lfGroup ?? "";
+        const label = (
+          input.closest<HTMLElement>("label")?.dataset.lfLabel ?? input.value
+        ).trim();
         list.push({
           group,
           label,
           remove: () => {
             if (input.type === "radio") {
-              const any = panel.querySelector<HTMLInputElement>(`input[name="${input.name}"][value=""]`);
+              const any = panel.querySelector<HTMLInputElement>(
+                `input[name="${input.name}"][value=""]`,
+              );
               if (any) {
                 any.checked = true;
                 fire(any);
@@ -531,10 +660,16 @@ const itemList = {
         });
       }
       // Min / max dropdowns (year, km): each chosen end is a chip.
-      for (const select of all<HTMLSelectElement>("select[data-lf-chip]", panel)) {
+      for (const select of all<HTMLSelectElement>(
+        "select[data-lf-chip]",
+        panel,
+      )) {
         if (!select.value) continue;
-        const group = select.closest<HTMLElement>("[data-lf-group]")?.dataset.lfGroup ?? "";
-        const shown = /km/.test(select.name) ? Number(select.value).toLocaleString("en-IN") : select.value;
+        const group =
+          select.closest<HTMLElement>("[data-lf-group]")?.dataset.lfGroup ?? "";
+        const shown = /km/.test(select.name)
+          ? Number(select.value).toLocaleString("en-IN")
+          : select.value;
         list.push({
           group,
           label: (select.dataset.lfChip ?? "{v}").replace("{v}", shown),
@@ -558,7 +693,8 @@ const itemList = {
         const n = per.get(el.dataset.lfCount ?? "") ?? 0;
         text(el, n ? `${n} selected` : "");
       }
-      for (const pill of all("[data-lf-pill]")) pill.classList.toggle("is-on", per.has(pill.dataset.lfPill ?? ""));
+      for (const pill of all("[data-lf-pill]"))
+        pill.classList.toggle("is-on", per.has(pill.dataset.lfPill ?? ""));
       if (badge) {
         text(badge, String(chosen.length));
         badge.hidden = chosen.length === 0;
@@ -566,8 +702,11 @@ const itemList = {
 
       // Brand rows: a make with some of its models ticked reads "partly".
       for (const make of all("[data-lf-make]", panel)) {
-        const whole = make.querySelector<HTMLInputElement>("[data-lf-make-box]");
-        const some = all<HTMLInputElement>("[data-lf-model-box]", make).some((m) => m.checked);
+        const whole =
+          make.querySelector<HTMLInputElement>("[data-lf-make-box]");
+        const some = all<HTMLInputElement>("[data-lf-model-box]", make).some(
+          (m) => m.checked,
+        );
         if (whole) whole.indeterminate = !whole.checked && some;
       }
       for (const chip of all<HTMLButtonElement>("[data-lf-pick]", panel)) {
@@ -587,7 +726,11 @@ const itemList = {
             b.setAttribute("aria-label", `Remove ${c.label}`);
             b.addEventListener("click", () => {
               c.remove();
-              (chipList.querySelector("button:not(:focus)") as HTMLElement | null)?.focus();
+              (
+                chipList.querySelector(
+                  "button:not(:focus)",
+                ) as HTMLElement | null
+              )?.focus();
             });
             li.append(b);
             return li;
@@ -598,12 +741,18 @@ const itemList = {
 
       const found = /^([\d,]+)/.exec((status?.textContent ?? "").trim());
       text(total, found ? found[1] : "0");
-      text(wrap.querySelector("[data-lf-apply]"), found && found[1] !== "0" ? `Show ${found[1]} cars` : "No cars match");
+      text(
+        wrap.querySelector("[data-lf-apply]"),
+        found && found[1] !== "0" ? `Show ${found[1]} cars` : "No cars match",
+      );
 
       // The sell-your-car card follows the sixth car on screen, or steps out.
       if (promo && grid) {
         const shown = [...grid.children].filter(
-          (el): el is HTMLElement => el instanceof HTMLElement && el.hasAttribute("data-filter-item") && !el.hidden,
+          (el): el is HTMLElement =>
+            el instanceof HTMLElement &&
+            el.hasAttribute("data-filter-item") &&
+            !el.hidden,
         );
         const hide = shown.length <= 7;
         if (promo.hidden !== hide) promo.hidden = hide;
@@ -633,7 +782,12 @@ const itemList = {
     };
     // Filter rewrites the count line on every update, clear-all included.
     const watcher = status ? new MutationObserver(schedule) : undefined;
-    if (status) watcher?.observe(status, { childList: true, characterData: true, subtree: true });
+    if (status)
+      watcher?.observe(status, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
     on(form, "input", schedule);
     signal.addEventListener("abort", () => {
       watcher?.disconnect();
@@ -700,7 +854,8 @@ const itemList = {
       align-items: center;
     }
 
-    .car-listing_filter :is(.filter_controls, .filter_form, .filter_main, .filter_bar) {
+    .car-listing_filter
+      :is(.filter_controls, .filter_form, .filter_main, .filter_bar) {
       display: contents;
     }
 
@@ -1109,6 +1264,5 @@ const itemList = {
       display: grid;
       gap: var(--space-6);
     }
-
   }
 </style>

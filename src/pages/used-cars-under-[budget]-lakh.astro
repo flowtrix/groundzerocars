@@ -18,9 +18,11 @@ const max = lakh * 100000;
 const settings = await getSettings();
 const city = settings.city ?? "Golaghat";
 const stock = await getStock();
-const under = (l: string) => stock.filter((c) => c.data.price <= Number(l) * 100000).length;
+const under = (l: string) =>
+  stock.filter((c) => c.data.price <= Number(l) * 100000).length;
 const inBudget = under(budget!);
-const carsText = (n: number) => (n ? `${n} car${n === 1 ? "" : "s"}` : "new stock soon");
+const carsText = (n: number) =>
+  n ? `${n} car${n === 1 ? "" : "s"}` : "new stock soon";
 
 // Each budget page says something of its own, for buyers and for search.
 const copy: Record<string, { intro: string; about: string }> = {
@@ -47,11 +49,9 @@ const others = ["2", "3", "5", "8"].filter((b) => b !== budget);
 
 <Layout
   title={`Used cars under ₹${lakh} Lakh in ${city}`}
-  description={
-    inBudget
-      ? `${inBudget} checked used car${inBudget === 1 ? "" : "s"} under ₹${lakh} Lakh in ${city}, Assam. Fixed prices in Lakh, flood-free and RC transfer done for you.`
-      : `Used cars under ₹${lakh} Lakh in ${city}, Assam: new stock every week, each one checked and flood-free, with the full price shown and RC transfer done for you.`
-  }
+  description={inBudget
+    ? `${inBudget} checked used car${inBudget === 1 ? "" : "s"} under ₹${lakh} Lakh in ${city}, Assam. Fixed prices in Lakh, flood-free and RC transfer done for you.`
+    : `Used cars under ₹${lakh} Lakh in ${city}, Assam: new stock every week, each one checked and flood-free, with the full price shown and RC transfer done for you.`}
   actionBar={inBudget === 0}
 >
   <Section paddingTop="xsmall" paddingBottom="large">
@@ -76,11 +76,18 @@ const others = ["2", "3", "5", "8"].filter((b) => b !== budget);
       <Paragraph maxWidth={70}>{page.about}</Paragraph>
     </div>
     <ButtonWrapper marginTop="0">
-      {others.map((b) => (
-        <Button element="link" href={`/used-cars-under-${b}-lakh`} emphasis="secondary" size="small">
-          Under ₹{b} Lakh · {carsText(under(b))}
-        </Button>
-      ))}
+      {
+        others.map((b) => (
+          <Button
+            element="link"
+            href={`/used-cars-under-${b}-lakh`}
+            emphasis="secondary"
+            size="small"
+          >
+            Under ₹{b} Lakh · {carsText(under(b))}
+          </Button>
+        ))
+      }
       <Button element="link" href="/cars" emphasis="secondary" size="small">
         All used cars · {stock.length}
       </Button>

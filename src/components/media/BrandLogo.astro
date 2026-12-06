@@ -28,7 +28,26 @@ const slug = make
 const raw = files[`/src/assets/brands/${slug}.svg`];
 // Each maker's own logo colour, a token in tokens.css (--make-<slug>); dark
 // themes lift it (--logo-lighten) so a navy or black mark stays visible.
-const KNOWN = new Set(["maruti-suzuki", "hyundai", "tata", "mahindra", "toyota", "honda", "kia", "mg", "renault", "nissan", "skoda", "volkswagen", "ford", "jeep", "bmw", "audi", "mercedes-benz", "citroen"]);
+const KNOWN = new Set([
+  "maruti-suzuki",
+  "hyundai",
+  "tata",
+  "mahindra",
+  "toyota",
+  "honda",
+  "kia",
+  "mg",
+  "renault",
+  "nissan",
+  "skoda",
+  "volkswagen",
+  "ford",
+  "jeep",
+  "bmw",
+  "audi",
+  "mercedes-benz",
+  "citroen",
+]);
 const colour = KNOWN.has(slug) ? `var(--make-${slug})` : undefined;
 // Strip the file's own size, title and ids so it scales and never clashes.
 const svg = raw
@@ -47,7 +66,10 @@ const svg = raw
         set:html={svg}
       />
     ) : (
-      <span class:list={["brand-logo_wrap", "is-initial", className]} aria-hidden="true">
+      <span
+        class:list={["brand-logo_wrap", "is-initial", className]}
+        aria-hidden="true"
+      >
         {make.charAt(0)}
       </span>
     ))
@@ -62,7 +84,11 @@ const svg = raw
       flex: none;
       width: var(--_size);
       height: var(--_size);
-      color: color-mix(in oklab, var(--_brand, var(--text)), white var(--logo-lighten, 0%));
+      color: color-mix(
+        in oklab,
+        var(--_brand, var(--text)),
+        white var(--logo-lighten, 0%)
+      );
 
       & svg {
         width: 100%;

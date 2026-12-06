@@ -9,7 +9,12 @@ import AccordionItem from "@/components/interactive/AccordionItem.astro";
 import Button from "@/components/Button.astro";
 import Icon from "@/components/media/Icon.astro";
 import SectionIntro from "@/components/content/SectionIntro.astro";
-import { getSettings, whatsappHref, telHref, displayPhone } from "@/utils/content.ts";
+import {
+  getSettings,
+  whatsappHref,
+  telHref,
+  displayPhone,
+} from "@/utils/content.ts";
 
 interface Props {
   /** Set `false` to output nothing. */
@@ -47,12 +52,24 @@ const settings = await getSettings();
         <SectionIntro eyebrow={eyebrow} heading={heading} />
         <div class="member-faq_help">
           <p class="member-faq_help-title">Still unsure?</p>
-          <p class="member-faq_help-text">Ask us anything about the offer. {settings.responseTime}.</p>
+          <p class="member-faq_help-text">
+            Ask us anything about the offer. {settings.responseTime}.
+          </p>
           <div class="member-faq_help-actions">
-            <Button element="link" href={whatsappHref(settings.whatsapp, message)} emphasis="whatsapp" target="_blank" rel="noopener">
+            <Button
+              element="link"
+              href={whatsappHref(settings.whatsapp, message)}
+              emphasis="whatsapp"
+              target="_blank"
+              rel="noopener"
+            >
               <Icon name="whatsapp-logo" weight="fill" /> WhatsApp
             </Button>
-            <Button element="link" href={telHref(settings.phone)} emphasis="secondary">
+            <Button
+              element="link"
+              href={telHref(settings.phone)}
+              emphasis="secondary"
+            >
               <Icon name="phone" weight="bold" /> {displayPhone(settings.phone)}
             </Button>
           </div>

@@ -28,7 +28,14 @@ interface Props {
   pageUrl?: string;
 }
 
-const { render = true, car, brand, formHref = "#member-price", headingTag: H = "h3", pageUrl = "" } = Astro.props;
+const {
+  render = true,
+  car,
+  brand,
+  formHref = "#member-price",
+  headingTag: H = "h3",
+  pageUrl = "",
+} = Astro.props;
 
 const d = car.data;
 const settings = await getSettings();
@@ -37,15 +44,19 @@ const benefit = d.memberBenefit ? formatINR(d.memberBenefit) : undefined;
 const showroom = d.channel === "nexa" ? "Nexa" : "Arena";
 const seats = d.seats ? `${d.seats} seats` : undefined;
 const chips = [d.fuels, d.transmissions, seats].filter(Boolean) as string[];
-const message = `Hi Ground Zero Cars, I'd like the member price on a new ${brand} ${d.model} (ex-showroom ${range}${
-  benefit ? `, member benefit ${benefit}` : ""
-}). ${pageUrl}`.trim();
+const message =
+  `Hi Ground Zero Cars, I'd like the member price on a new ${brand} ${d.model} (ex-showroom ${range}${
+    benefit ? `, member benefit ${benefit}` : ""
+  }). ${pageUrl}`.trim();
 const headingId = `model-${car.id}`;
 ---
 
 {
   render && (
-    <article class:list={["new-car-card_wrap", d.channel]} aria-labelledby={headingId}>
+    <article
+      class:list={["new-car-card_wrap", d.channel]}
+      aria-labelledby={headingId}
+    >
       <div class="new-car-card_media">
         <CarVisual bodyType={d.bodyType} ratio="3-2" note={false} />
         {d.popular && <span class="new-car-card_tag">Popular</span>}
@@ -53,7 +64,9 @@ const headingId = `model-${car.id}`;
       <div class="new-car-card_info">
         <p class="new-car-card_kicker">
           <span>{BODY_LABEL[d.bodyType] ?? d.bodyType}</span>
-          <span class:list={["new-car-card_channel", d.channel]}>{showroom}</span>
+          <span class:list={["new-car-card_channel", d.channel]}>
+            {showroom}
+          </span>
         </p>
         <H id={headingId} class="new-car-card_title">
           {d.model}
@@ -80,7 +93,13 @@ const headingId = `model-${car.id}`;
         </p>
       )}
       <div class="new-car-card_actions">
-        <Button element="link" href={formHref} block data-member-model={car.id} aria-label={`Get member price on the ${d.model}`}>
+        <Button
+          element="link"
+          href={formHref}
+          block
+          data-member-model={car.id}
+          aria-label={`Get member price on the ${d.model}`}
+        >
           Get member price
         </Button>
         <a

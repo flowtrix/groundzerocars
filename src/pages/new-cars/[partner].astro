@@ -24,13 +24,21 @@ import {
   type Partner,
 } from "@/utils/content.ts";
 import { formatINR, formatLakh } from "@/utils/inr.ts";
-import { getPartners, formatValidTill, formModels, plainText } from "@/utils/new-cars.ts";
+import {
+  getPartners,
+  formatValidTill,
+  formModels,
+  plainText,
+} from "@/utils/new-cars.ts";
 import { organization, faqPage } from "@/utils/schema.ts";
 import { SITE_URL } from "@/consts.ts";
 
 export async function getStaticPaths() {
   const partners = await getPartners();
-  return partners.map((partner) => ({ params: { partner: partner.id }, props: { partner } }));
+  return partners.map((partner) => ({
+    params: { partner: partner.id },
+    props: { partner },
+  }));
 }
 
 const { partner } = Astro.props as { partner: Partner };
@@ -50,12 +58,18 @@ const heroMessage = `Hi Ground Zero Cars, I'd like to know about the Ground Zero
 const sections = await getSections("new-cars");
 const how = sections.find((s) => s.data.component === "how-it-works");
 const faqSection = sections.find((s) => s.data.component === "faq");
-const faqs = faqSection ? await getFaqs(faqSection.data.filter || "membership") : [];
-const faqItems = faqs.map((f) => ({ question: f.data.title, answer: f.body ?? "" }));
+const faqs = faqSection
+  ? await getFaqs(faqSection.data.filter || "membership")
+  : [];
+const faqItems = faqs.map((f) => ({
+  question: f.data.title,
+  answer: f.body ?? "",
+}));
 
 // The savings example: a popular model at its starting price, with an
 // illustrative showroom offer. Clearly labelled as an example on the page.
-const example = cars.find((c) => c.data.popular && c.data.memberBenefit) ?? cars[0];
+const example =
+  cars.find((c) => c.data.popular && c.data.memberBenefit) ?? cars[0];
 const EXAMPLE_SHOWROOM_OFFER = 20000;
 
 const offer = {
@@ -69,9 +83,18 @@ const offer = {
   validThrough: p.validTill?.toISOString(),
   areaServed: { "@type": "City", name: settings.city },
   priceSpecification: p.benefitUpTo
-    ? { "@type": "PriceSpecification", maxPrice: p.benefitUpTo, priceCurrency: "INR", description: `Member benefit up to ${benefit}` }
+    ? {
+        "@type": "PriceSpecification",
+        maxPrice: p.benefitUpTo,
+        priceCurrency: "INR",
+        description: `Member benefit up to ${benefit}`,
+      }
     : undefined,
-  offeredBy: { "@type": "Organization", name: settings.businessName, url: new URL("/", SITE_URL).href },
+  offeredBy: {
+    "@type": "Organization",
+    name: settings.businessName,
+    url: new URL("/", SITE_URL).href,
+  },
   itemOffered: {
     "@type": "Service",
     name: `Ground Zero member benefit on new ${p.brand} cars`,
@@ -81,7 +104,16 @@ const offer = {
 const schema = [
   organization(),
   offer,
-  ...(faqItems.length ? [faqPage(faqItems.map((f) => ({ question: f.question, answer: plainText(f.answer) })))] : []),
+  ...(faqItems.length
+    ? [
+        faqPage(
+          faqItems.map((f) => ({
+            question: f.question,
+            answer: plainText(f.answer),
+          })),
+        ),
+      ]
+    : []),
 ];
 ---
 
@@ -99,9 +131,14 @@ const schema = [
 >
   {/* Offer hero */}
   <NewCarHero
-    breadcrumbs={[{ label: "Home", href: "/" }, { label: "New cars", href: "/new-cars" }, { label: p.brand }]}
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "New cars", href: "/new-cars" },
+      { label: p.brand },
+    ]}
     eyebrow={`Ground Zero × ${p.brand} · ${settings.city}`}
-    heading={p.offerHeadline ?? `New ${p.brand}, with an extra member-only discount`}
+    heading={p.offerHeadline ??
+      `New ${p.brand}, with an extra member-only discount`}
     benefit={benefit}
     summary={p.offerSummary}
     validTill={validTill}
@@ -109,7 +146,12 @@ const schema = [
     dealer={p.dealerName}
     legal={legal}
     whatsappHref={whatsappHref(settings.whatsapp, heroMessage)}
-    ticks={["Free to join", "On top of showroom offers", "Confirmed in writing", "Applied on your invoice"]}
+    ticks={[
+      "Free to join",
+      "On top of showroom offers",
+      "Confirmed in writing",
+      "Applied on your invoice",
+    ]}
   />
 
   {/* Model grid */}
@@ -121,15 +163,19 @@ const schema = [
       </Col>
       <Col span={5}>
         <Paragraph variant="large">
-          {cars.length} models from {formatLakh(lowest)}. Every one carries an extra Ground Zero member benefit on top of
-          the showroom's offer.
+          {cars.length} models from {formatLakh(lowest)}. Every one carries an
+          extra Ground Zero member benefit on top of the showroom's offer.
         </Paragraph>
       </Col>
     </Row>
     <NewCarModels cars={cars} brand={p.brand} pageUrl={pageUrl} />
     <Paragraph variant="small" maxWidth={90} class="color-text-2">
-      Indicative ex-showroom prices for {settings.city}; confirm at the showroom. Member benefits vary by variant and are
-      confirmed in writing before you book.{hasNexa && " Nexa models are sold through Nexa showrooms; we confirm the member benefit on these case by case."}
+      Indicative ex-showroom prices for {settings.city}; confirm at the
+      showroom. Member benefits vary by variant and are confirmed in writing
+      before you book.{
+        hasNexa &&
+          " Nexa models are sold through Nexa showrooms; we confirm the member benefit on these case by case."
+      }
     </Paragraph>
   </Section>
 
@@ -143,12 +189,14 @@ const schema = [
         <Row align="end" rowGap="4">
           <Col span={7}>
             <Eyebrow>An example</Eyebrow>
-            <Heading class="margin-top-3" tag="h2">Showroom offer + member benefit = your saving</Heading>
+            <Heading class="margin-top-3" tag="h2">
+              Showroom offer + member benefit = your saving
+            </Heading>
           </Col>
           <Col span={5}>
             <Paragraph>
-              You still get every offer the showroom runs that month. Your Ground Zero member benefit comes off on top,
-              on the same invoice.
+              You still get every offer the showroom runs that month. Your
+              Ground Zero member benefit comes off on top, on the same invoice.
             </Paragraph>
           </Col>
         </Row>
@@ -173,14 +221,28 @@ const schema = [
             subheading="Tell us the model. We'll send your Ground Zero Member ID and the exact member benefit on WhatsApp, confirmed in writing before you book."
           />
           <MembershipTicks
-            items={["Free, no obligation", "Reply on WhatsApp", "Works with exchange", `Showroom in ${settings.city}`]}
+            items={[
+              "Free, no obligation",
+              "Reply on WhatsApp",
+              "Works with exchange",
+              `Showroom in ${settings.city}`,
+            ]}
             label="What to expect"
           />
-          <NewCarDealer dealer={p.dealerName ?? `${p.brand} partner showroom`} address={p.dealerAddress} legal={legal} message={heroMessage} />
+          <NewCarDealer
+            dealer={p.dealerName ?? `${p.brand} partner showroom`}
+            address={p.dealerAddress}
+            legal={legal}
+            message={heroMessage}
+          />
         </div>
       </Col>
       <Col span={7}>
-        <MembershipForm models={formModels(cars, p.brand)} partner={partner.id} pageUrl={pageUrl} />
+        <MembershipForm
+          models={formModels(cars, p.brand)}
+          partner={partner.id}
+          pageUrl={pageUrl}
+        />
       </Col>
     </Row>
   </Section>
@@ -193,7 +255,9 @@ const schema = [
       faqs={faqItems}
       terms={partner.body}
       termsNotes={[
-        validTill ? `Offer valid till ${validTill}, or until the partner showroom ends it.` : "",
+        validTill
+          ? `Offer valid till ${validTill}, or until the partner showroom ends it.`
+          : "",
         "Ex-showroom prices shown are indicative. Final on-road price, offers and availability are set by the showroom.",
         `${p.dealerName ?? "The partner showroom"}${p.dealerAddress ? `, ${p.dealerAddress}` : ""}.`,
         legal,

@@ -22,7 +22,8 @@ const points = (highlights ?? "")
   .split("\n")
   .map((line) => line.trim())
   .filter(Boolean);
-const named = settings.founderName && !/^founder name$/i.test(settings.founderName);
+const named =
+  settings.founderName && !/^founder name$/i.test(settings.founderName);
 ---
 
 {
@@ -47,11 +48,19 @@ const named = settings.founderName && !/^founder name$/i.test(settings.founderNa
           <figcaption class="car-founder_by">
             {settings.founderPhoto && (
               <span class="car-founder_photo">
-                <Img src={settings.founderPhoto.src} alt="" variant="constrained" width={112} sizes="3.5rem" />
+                <Img
+                  src={settings.founderPhoto.src}
+                  alt=""
+                  variant="constrained"
+                  width={112}
+                  sizes="3.5rem"
+                />
               </span>
             )}
             <span class="car-founder_name">
-              <strong>{named ? settings.founderName : "From the founder"}</strong>
+              <strong>
+                {named ? settings.founderName : "From the founder"}
+              </strong>
               <span>{settings.founderRole}</span>
             </span>
           </figcaption>

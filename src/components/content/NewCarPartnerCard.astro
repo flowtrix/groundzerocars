@@ -25,11 +25,16 @@ const { render = true, partner, cars, headingTag: H = "h2" } = Astro.props;
 const p = partner.data;
 const href = `/new-cars/${partner.id}`;
 const lowest = cars.length ? Math.min(...cars.map((c) => c.data.priceFrom)) : 0;
-const channels = [...new Set(cars.map((c) => (c.data.channel === "nexa" ? "Nexa" : "Arena")))].join(" & ");
+const channels = [
+  ...new Set(cars.map((c) => (c.data.channel === "nexa" ? "Nexa" : "Arena"))),
+].join(" & ");
 // Three different body types for the drawing, popular models first.
 const shown: NewCar[] = [];
-for (const car of [...cars].sort((a, b) => Number(b.data.popular ?? 0) - Number(a.data.popular ?? 0))) {
-  if (!shown.some((s) => s.data.bodyType === car.data.bodyType)) shown.push(car);
+for (const car of [...cars].sort(
+  (a, b) => Number(b.data.popular ?? 0) - Number(a.data.popular ?? 0),
+)) {
+  if (!shown.some((s) => s.data.bodyType === car.data.bodyType))
+    shown.push(car);
   if (shown.length === 3) break;
 }
 const names = cars.slice(0, 8).map((c) => c.data.model);
@@ -41,7 +46,9 @@ const names = cars.slice(0, 8).map((c) => c.data.model);
       <div class="partner-card_body">
         <p class="partner-card_kicker">
           <span class="partner-card_live">Live offer</span>
-          <span>{channels} · {p.dealerAddress ?? "Golaghat"}</span>
+          <span>
+            {channels} · {p.dealerAddress ?? "Golaghat"}
+          </span>
         </p>
         <H class="partner-card_title">
           <a class="partner-card_link" href={href}>
@@ -56,11 +63,13 @@ const names = cars.slice(0, 8).map((c) => c.data.model);
         )}
         <ul class="partner-card_facts" aria-label="The offer in brief">
           <li>
-            <Icon name="car-simple" weight="bold" /> {cars.length} models from {formatLakh(lowest)}
+            <Icon name="car-simple" weight="bold" /> {cars.length} models from{" "}
+            {formatLakh(lowest)}
           </li>
           {p.validTill && (
             <li>
-              <Icon name="calendar-check" weight="bold" /> Valid till {formatValidTill(p.validTill)}
+              <Icon name="calendar-check" weight="bold" /> Valid till{" "}
+              {formatValidTill(p.validTill)}
             </li>
           )}
           {p.dealerName && (
@@ -69,7 +78,10 @@ const names = cars.slice(0, 8).map((c) => c.data.model);
             </li>
           )}
         </ul>
-        <p class="partner-card_models">{names.join(" · ")}{cars.length > names.length ? " and more" : ""}</p>
+        <p class="partner-card_models">
+          {names.join(" · ")}
+          {cars.length > names.length ? " and more" : ""}
+        </p>
         <span class="partner-card_cta" aria-hidden="true">
           See models and member prices <Icon name="arrow-right" weight="bold" />
         </span>

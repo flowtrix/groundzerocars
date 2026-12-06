@@ -11,7 +11,10 @@ import Button from "@/components/Button.astro";
 import SectionIntro from "@/components/content/SectionIntro.astro";
 import type { Section as SectionEntry, SectionItem } from "@/utils/content.ts";
 
-type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "paddingTop" | "paddingBottom"
+> & {
   /** The section entry. */
   section: SectionEntry;
   /** The steps, in order. */
@@ -22,18 +25,45 @@ type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "pad
   theme?: ComponentProps<typeof Section>["theme"];
 };
 
-const { render = true, section, items, variant = "steps", theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const {
+  render = true,
+  section,
+  items,
+  variant = "steps",
+  theme = "inherit",
+  paddingTop,
+  paddingBottom,
+} = Astro.props;
 const d = section.data;
 ---
 
-<Section render={render && items.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="7" id={d.anchor} animate>
-  <SectionIntro eyebrow={d.eyebrow} heading={d.heading} subheading={d.subheading} />
-  <ol class:list={["steps_wrap", variant === "cards" && "cards"]} style={`--_count: ${items.length}`}>
+<Section
+  render={render && items.length > 0}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  gap="7"
+  id={d.anchor}
+  animate
+>
+  <SectionIntro
+    eyebrow={d.eyebrow}
+    heading={d.heading}
+    subheading={d.subheading}
+  />
+  <ol
+    class:list={["steps_wrap", variant === "cards" && "cards"]}
+    style={`--_count: ${items.length}`}
+  >
     {
       items.map((item, i) => (
         <li class="steps_item">
           <span class="steps_marker" aria-hidden="true">
-            {item.data.icon ? <Icon name={item.data.icon} weight="bold" /> : String(i + 1)}
+            {item.data.icon ? (
+              <Icon name={item.data.icon} weight="bold" />
+            ) : (
+              String(i + 1)
+            )}
           </span>
           <span class="steps_body">
             <span class="steps_number">Step {i + 1}</span>
@@ -47,7 +77,7 @@ const d = section.data;
   {
     d.buttonLabel && d.buttonHref && (
       <Button element="link" href={d.buttonHref} emphasis="secondary">
-        {d.buttonLabel}{" "}<Icon name="arrow-right" weight="bold" />
+        {d.buttonLabel} <Icon name="arrow-right" weight="bold" />
       </Button>
     )
   }

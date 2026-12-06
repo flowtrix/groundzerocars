@@ -149,7 +149,8 @@ function collectionsOf(d: Car["data"], priceDrop: number) {
   if (d.owners === 1) tags.push("first-owner");
   if (d.km < 30000) tags.push("low-km");
   if ((d.seats ?? 0) >= 7) tags.push("family");
-  if ((d.mileageKmpl ?? 0) >= 20 || d.fuel === "cng" || d.fuel === "electric") tags.push("fuel-saver");
+  if ((d.mileageKmpl ?? 0) >= 20 || d.fuel === "cng" || d.fuel === "electric")
+    tags.push("fuel-saver");
   if (d.transmission !== "manual") tags.push("automatic");
   if (d.price < 400000) tags.push("first-car");
   return tags;
@@ -162,9 +163,13 @@ const ncapStars = (rating?: string | null) => {
 };
 
 /** "Year & above" steps, newest first. */
-export const YEAR_STEPS = [2024, 2022, 2020, 2018, 2016, 2014, 2012, 2010] as const;
+export const YEAR_STEPS = [
+  2024, 2022, 2020, 2018, 2016, 2014, 2012, 2010,
+] as const;
 /** "Or less" kilometre steps. */
-export const KM_STEPS = [10000, 30000, 50000, 75000, 100000, 125000, 150000] as const;
+export const KM_STEPS = [
+  10000, 30000, 50000, 75000, 100000, 125000, 150000,
+] as const;
 
 /** Sort orders: `field-direction`, the first the default. */
 export const SORT_OPTIONS: Option[] = [
@@ -175,8 +180,13 @@ export const SORT_OPTIONS: Option[] = [
   { value: "year-desc", label: "Newest model year" },
 ];
 
-const bandOf = <T extends readonly { id: string; max: number }[]>(bands: T, n?: number) =>
-  n === undefined || n <= 0 ? undefined : (bands.find((b) => n < b.max) ?? bands[bands.length - 1]).id;
+const bandOf = <T extends readonly { id: string; max: number }[]>(
+  bands: T,
+  n?: number,
+) =>
+  n === undefined || n <= 0
+    ? undefined
+    : (bands.find((b) => n < b.max) ?? bands[bands.length - 1]).id;
 
 const HALF_YEAR = 182 * 24 * 60 * 60 * 1000;
 
@@ -186,8 +196,13 @@ export async function listingFields(car: Car) {
   const facts = await carFacts(car);
   const airbags = d.airbags ?? 0;
   const insurance: string[] = [];
-  if (d.insuranceType === "comprehensive" || d.insuranceType === "third-party") insurance.push(d.insuranceType);
-  if (d.insuranceType !== "expired" && d.insuranceValidTill && +d.insuranceValidTill - Date.now() >= HALF_YEAR)
+  if (d.insuranceType === "comprehensive" || d.insuranceType === "third-party")
+    insurance.push(d.insuranceType);
+  if (
+    d.insuranceType !== "expired" &&
+    d.insuranceValidTill &&
+    +d.insuranceValidTill - Date.now() >= HALF_YEAR
+  )
     insurance.push("valid-6m");
 
   return {
@@ -212,7 +227,8 @@ export async function listingFields(car: Car) {
     listed: d.listedOn,
     colour: d.colourFamily,
     feature: d.features.map((f) => f.id),
-    airbags: airbags >= 6 ? "6" : airbags >= 4 ? "4" : airbags >= 1 ? "2" : undefined,
+    airbags:
+      airbags >= 6 ? "6" : airbags >= 4 ? "4" : airbags >= 1 ? "2" : undefined,
     engine: bandOf(ENGINE_BANDS, d.engineCc),
     mileage: MILEAGE_STEPS.filter((s) => (d.mileageKmpl ?? 0) >= s).map(String),
     power: bandOf(POWER_BANDS, d.powerPs),
@@ -221,13 +237,17 @@ export async function listingFields(car: Car) {
     registration: d.registrationState,
     rto: d.rto,
     insurance,
-    score: SCORE_STEPS.filter((s) => (d.inspectionScore ?? 0) >= Number(s.value)).map((s) => s.value),
+    score: SCORE_STEPS.filter(
+      (s) => (d.inspectionScore ?? 0) >= Number(s.value),
+    ).map((s) => s.value),
     status: d.status === "sold" ? undefined : d.status,
     deal: facts.priceDrop >= 40000 ? "price-drop" : undefined,
     ncap: ncapStars(d.safetyRating),
     wheels: d.wheelType,
     service: d.serviceHistory === "none" ? undefined : d.serviceHistory,
-    text: [d.make, d.model, d.variant, d.colour, d.title, d.stockId].filter(Boolean).join(" "),
+    text: [d.make, d.model, d.variant, d.colour, d.title, d.stockId]
+      .filter(Boolean)
+      .join(" "),
   };
 }
 
@@ -248,12 +268,16 @@ const fromLabels = (labels: Record<string, string>, present: Set<string>) =>
  * Bands keep every step (an empty one shows disabled, so the scale reads
  * whole); lists such as makes and colours keep only what is in stock.
  */
-export async function listingFacets(rows: ListingFields[], rtoNames: Record<string, string> = {}) {
+export async function listingFacets(
+  rows: ListingFields[],
+  rtoNames: Record<string, string> = {},
+) {
   const seen = (key: keyof ListingFields) => {
     const set = new Set<string>();
     for (const row of rows) {
       const v = row[key];
-      for (const x of Array.isArray(v) ? v : [v]) if (x !== undefined && x !== null && x !== "") set.add(String(x));
+      for (const x of Array.isArray(v) ? v : [v])
+        if (x !== undefined && x !== null && x !== "") set.add(String(x));
     }
     return set;
   };
@@ -263,10 +287,14 @@ export async function listingFacets(rows: ListingFields[], rtoNames: Record<stri
   // Models in make order, then by name; each remembers its make.
   const modelMake = new Map(rows.map((r) => [r.model, r.make] as const));
   const models = [...modelMake.keys()].sort(
-    (a, b) => makes.indexOf(modelMake.get(a)!) - makes.indexOf(modelMake.get(b)!) || a.localeCompare(b),
+    (a, b) =>
+      makes.indexOf(modelMake.get(a)!) - makes.indexOf(modelMake.get(b)!) ||
+      a.localeCompare(b),
   );
 
-  const featureEntries = (await getFeatures([...seen("feature")])).sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+  const featureEntries = (await getFeatures([...seen("feature")])).sort(
+    (a, b) => (a.data.order ?? 0) - (b.data.order ?? 0),
+  );
 
   const years = [...seen("year")].map(Number).sort((a, b) => b - a);
 
@@ -319,24 +347,43 @@ export async function listingFacets(rows: ListingFields[], rtoNames: Record<stri
     fuel: Object.entries(FUEL_LABEL)
       .filter(([v]) => v !== "hybrid" || seen("fuel").has(v))
       .map(([value, label]) => ({ value, label })),
-    transmission: Object.entries(TRANSMISSION_LABEL).map(([value, label]) => ({ value, label })),
+    transmission: Object.entries(TRANSMISSION_LABEL).map(([value, label]) => ({
+      value,
+      label,
+    })),
     owners: OWNER_OPTIONS,
     km: KM_BANDS.map((b) => ({ value: b.id, label: b.label })),
     seats: any("seats") ? SEAT_OPTIONS : [],
     years,
     colour: COLOURS.filter((c) => seen("colour").has(c.value)),
-    feature: featureEntries.map((f) => ({ value: f.id, label: f.data.title, icon: f.data.icon, group: f.data.group })),
+    feature: featureEntries.map((f) => ({
+      value: f.id,
+      label: f.data.title,
+      icon: f.data.icon,
+      group: f.data.group,
+    })),
     ncap: ["5", "4", "3", "2", "1"].filter((n) => seen("ncap").has(n)),
     airbags: any("airbags") ? AIRBAG_OPTIONS : [],
-    engine: any("engine") ? ENGINE_BANDS.map((b) => ({ value: b.id, label: b.label })) : [],
-    mileage: any("mileage") ? MILEAGE_STEPS.map((s) => ({ value: String(s), label: `${s}+ km/l` })) : [],
-    power: any("power") ? POWER_BANDS.map((b) => ({ value: b.id, label: b.label })) : [],
+    engine: any("engine")
+      ? ENGINE_BANDS.map((b) => ({ value: b.id, label: b.label }))
+      : [],
+    mileage: any("mileage")
+      ? MILEAGE_STEPS.map((s) => ({ value: String(s), label: `${s}+ km/l` }))
+      : [],
+    power: any("power")
+      ? POWER_BANDS.map((b) => ({ value: b.id, label: b.label }))
+      : [],
     emission: fromLabels(EMISSION_LABEL, seen("emission")),
     drivetrain: fromLabels(DRIVETRAIN_LABEL, seen("drivetrain")),
     registration: fromLabels(REGISTRATION_LABEL, seen("registration")),
-    rto: [...seen("rto")].sort().map((value) => ({ value, label: rtoNames[value] ?? value })),
+    rto: [...seen("rto")]
+      .sort()
+      .map((value) => ({ value, label: rtoNames[value] ?? value })),
     insurance: pick(
-      Object.entries(INSURANCE_LABEL).map(([value, label]) => ({ value, label })),
+      Object.entries(INSURANCE_LABEL).map(([value, label]) => ({
+        value,
+        label,
+      })),
       seen("insurance"),
     ),
     score: any("score") ? SCORE_STEPS.map((s) => ({ ...s })) : [],
@@ -350,5 +397,10 @@ export async function listingFacets(rows: ListingFields[], rtoNames: Record<stri
 /** "AS-05 Golaghat" for the RTO options, from the cars themselves. */
 export const rtoLabels = (cars: Car[]) =>
   Object.fromEntries(
-    cars.filter((c) => c.data.rto).map((c) => [c.data.rto!, `${c.data.rto} ${c.data.rtoCity ?? ""}`.trim()]),
+    cars
+      .filter((c) => c.data.rto)
+      .map((c) => [
+        c.data.rto!,
+        `${c.data.rto} ${c.data.rtoCity ?? ""}`.trim(),
+      ]),
   );

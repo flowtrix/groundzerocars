@@ -21,7 +21,12 @@ interface Props {
   carName?: string;
 }
 
-const { render = true, variant = "compact", heading = "Delivery location", carName } = Astro.props;
+const {
+  render = true,
+  variant = "compact",
+  heading = "Delivery location",
+  carName,
+} = Astro.props;
 const settings = await getSettings();
 const id = uid("pincode");
 const wa = whatsappHref(settings.whatsapp);
@@ -29,12 +34,25 @@ const wa = whatsappHref(settings.whatsapp);
 
 {
   render && (
-    <div class:list={["pincode_wrap", variant]} data-pincode data-wa={wa} data-car={carName}>
-      <p class:list={["pincode_heading", variant === "compact" && "sr-only"]} id={`${id}-label`}>
+    <div
+      class:list={["pincode_wrap", variant]}
+      data-pincode
+      data-wa={wa}
+      data-car={carName}
+    >
+      <p
+        class:list={["pincode_heading", variant === "compact" && "sr-only"]}
+        id={`${id}-label`}
+      >
         <Icon name="map-pin" weight="bold" />
         {heading}
       </p>
-      <div class="pincode_form" role="group" aria-labelledby={`${id}-label`} data-pincode-form>
+      <div
+        class="pincode_form"
+        role="group"
+        aria-labelledby={`${id}-label`}
+        data-pincode-form
+      >
         <label class="sr-only" for={id}>
           Your 6-digit pincode
         </label>
@@ -54,8 +72,16 @@ const wa = whatsappHref(settings.whatsapp);
           Check
         </button>
       </div>
-      <div class="pincode_result" id={`${id}-result`} role="status" aria-live="polite" data-pincode-result>
-        <p class="pincode_hint">We deliver across the Northeast. Enter your pincode to check.</p>
+      <div
+        class="pincode_result"
+        id={`${id}-result`}
+        role="status"
+        aria-live="polite"
+        data-pincode-result
+      >
+        <p class="pincode_hint">
+          We deliver across the Northeast. Enter your pincode to check.
+        </p>
       </div>
     </div>
   )
@@ -63,7 +89,11 @@ const wa = whatsappHref(settings.whatsapp);
 
 <script>
   import { mount } from "@/utils/mount.ts";
-  import { northeastState as stateOf, PINCODE_EVENT as EVENT, PINCODE_KEY as KEY } from "@/utils/pincode.ts";
+  import {
+    northeastState as stateOf,
+    PINCODE_EVENT as EVENT,
+    PINCODE_KEY as KEY,
+  } from "@/utils/pincode.ts";
 
   const el = (tag: string, cls: string, text?: string) => {
     const e = document.createElement(tag);
@@ -88,14 +118,19 @@ const wa = whatsappHref(settings.whatsapp);
       }
       if (!/^\d{6}$/.test(pin) || pin.startsWith("0")) {
         wrap.classList.add("is-error");
-        result.replaceChildren(el("p", "pincode_message", "Enter a valid 6-digit pincode."));
+        result.replaceChildren(
+          el("p", "pincode_message", "Enter a valid 6-digit pincode."),
+        );
         return;
       }
       const state = stateOf(pin);
       if (state) {
         wrap.classList.add("is-yes");
         const msg = el("p", "pincode_message");
-        msg.append(el("strong", "", `Available in ${state} (${pin}).`), " We deliver here, with the RC transfer and paperwork handled.");
+        msg.append(
+          el("strong", "", `Available in ${state} (${pin}).`),
+          " We deliver here, with the RC transfer and paperwork handled.",
+        );
         result.replaceChildren(msg);
       } else {
         wrap.classList.add("is-no");
@@ -110,7 +145,11 @@ const wa = whatsappHref(settings.whatsapp);
           "text",
           `Hi Ground Zero Cars, I'm interested in${car} but I'm outside the Northeast (pincode ${pin}). Please let me know when you deliver to my area.`,
         );
-        const link = el("a", "pincode_register", "Register interest on WhatsApp") as HTMLAnchorElement;
+        const link = el(
+          "a",
+          "pincode_register",
+          "Register interest on WhatsApp",
+        ) as HTMLAnchorElement;
         link.href = url.href;
         link.target = "_blank";
         link.rel = "noopener";
@@ -147,7 +186,9 @@ const wa = whatsappHref(settings.whatsapp);
         show(pin);
         if (/^\d{6}$/.test(pin)) {
           localStorage.setItem(KEY, pin);
-          window.dispatchEvent(new CustomEvent(EVENT, { detail: { pin, from: wrap } }));
+          window.dispatchEvent(
+            new CustomEvent(EVENT, { detail: { pin, from: wrap } }),
+          );
         }
       },
       { signal },

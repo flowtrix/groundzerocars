@@ -9,9 +9,12 @@ import type { NewCar, Partner } from "@/utils/content.ts";
 
 /** Every live partner, in title order. */
 export async function getPartners(): Promise<Partner[]> {
-  return (await getCollection("partners", (p) => !p.data.draft && p.data.active !== false)).sort((a, b) =>
-    a.data.title.localeCompare(b.data.title),
-  );
+  return (
+    await getCollection(
+      "partners",
+      (p) => !p.data.draft && p.data.active !== false,
+    )
+  ).sort((a, b) => a.data.title.localeCompare(b.data.title));
 }
 
 /** "₹5.79 Lakh – ₹8.8 Lakh", or just the from price. */
@@ -22,11 +25,17 @@ export const priceRange = (car: NewCar) =>
 
 /** "Swift · member benefit ₹10,000" for selects and messages. */
 export const modelOption = (car: NewCar) =>
-  car.data.memberBenefit ? `${car.data.model} · member benefit ${formatINR(car.data.memberBenefit)}` : car.data.model;
+  car.data.memberBenefit
+    ? `${car.data.model} · member benefit ${formatINR(car.data.memberBenefit)}`
+    : car.data.model;
 
 /** "31 Jan 2027". */
 export const formatValidTill = (d: Date) =>
-  d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  d.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 
 /** The body types present in a list of models, in a sensible order, with labels. */
 export function bodyTypesOf(cars: NewCar[]) {

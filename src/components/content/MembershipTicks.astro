@@ -16,12 +16,20 @@ interface Props {
   spread?: boolean;
 }
 
-const { render = true, items, label = "What you get", spread = false } = Astro.props;
+const {
+  render = true,
+  items,
+  label = "What you get",
+  spread = false,
+} = Astro.props;
 ---
 
 {
   render && items.length > 0 && (
-    <ul class:list={["member-ticks_wrap", spread && "spread"]} aria-label={label}>
+    <ul
+      class:list={["member-ticks_wrap", spread && "spread"]}
+      aria-label={label}
+    >
       {items.map((item) => (
         <li class="member-ticks_item">
           <Icon name="check-circle" weight="fill" class="member-ticks_icon" />

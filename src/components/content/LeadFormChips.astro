@@ -43,7 +43,10 @@ const id = uid("chips");
 
 {
   render && options.length > 0 && (
-    <fieldset class="lead-chips_wrap" data-lead-required={required ? "" : undefined}>
+    <fieldset
+      class="lead-chips_wrap"
+      data-lead-required={required ? "" : undefined}
+    >
       <legend class="field-label text-style-main lead-chips_legend">
         <span>{legend}</span>
         {required && (

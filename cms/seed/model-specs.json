@@ -22,12 +22,7 @@
     "emissionNorm": "bs4",
     "drivetrain": "fwd",
     "safetyRating": "Global NCAP 2-star (2018)",
-    "variantFeatures": [
-      "dual-airbags",
-      "abs-ebd",
-      "isofix",
-      "manual-ac"
-    ],
+    "variantFeatures": ["dual-airbags", "abs-ebd", "isofix", "manual-ac"],
     "sources": [
       "https://www.cardekho.com/overview/Maruti_Swift/Maruti_Swift_LXI_2018.htm",
       "https://www.autocarindia.com/car-reviews/2018-maruti-suzuki-swift-review-road-test-407881/features",
@@ -198,9 +193,7 @@
     "emissionNorm": "bs4",
     "drivetrain": "fwd",
     "safetyRating": "Global NCAP 0-star (2014)",
-    "variantFeatures": [
-      "manual-ac"
-    ],
+    "variantFeatures": ["manual-ac"],
     "sources": [
       "https://www.cardekho.com/overview/Maruti_Alto_800_2016-2019/Maruti_Alto_800_2016-2019_LXI.htm",
       "https://autocarindia.com/car-reviews/maruti-alto-800-facelift-review-test-drive-401890/page-2",
@@ -231,11 +224,7 @@
     "emissionNorm": "bs4",
     "drivetrain": "fwd",
     "safetyRating": null,
-    "variantFeatures": [
-      "central-locking",
-      "manual-ac",
-      "power-windows"
-    ],
+    "variantFeatures": ["central-locking", "manual-ac", "power-windows"],
     "sources": [
       "https://www.cardekho.com/overview/Maruti_Wagon_R/Maruti_Wagon_R_VXI_BS_IV.htm",
       "https://carwale.com/maruti-suzuki-cars/wagon-r-10-2014-2019/vxi",

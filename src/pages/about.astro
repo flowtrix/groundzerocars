@@ -16,25 +16,51 @@ import AboutStats from "@/components/content/AboutStats.astro";
 import AboutValues from "@/components/content/AboutValues.astro";
 import AboutInspect from "@/components/content/AboutInspect.astro";
 import SoldTestimonials from "@/components/content/SoldTestimonials.astro";
-import { getSettings, getSections, getTestimonials, whatsappHref } from "@/utils/content.ts";
+import {
+  getSettings,
+  getSections,
+  getTestimonials,
+  whatsappHref,
+} from "@/utils/content.ts";
 
 const s = await getSettings();
 const about = await getSections("about");
 const hero = about.find((x) => x.data.component === "hero")?.data;
 // The founder's quote and photo are shared with the home page's founder block.
-const founder = (await getSections("home")).find((x) => x.data.component === "founder")?.data;
+const founder = (await getSections("home")).find(
+  (x) => x.data.component === "founder",
+)?.data;
 const testimonials = await getTestimonials(3);
 const handover = testimonials.find((t) => t.data.photo)?.data.photo;
 
 // "Founder name" is the seed's placeholder: until the owner fills it in, say "the founder".
-const founderName = s.founderName && !/^founder name$/i.test(s.founderName.trim()) ? s.founderName : undefined;
+const founderName =
+  s.founderName && !/^founder name$/i.test(s.founderName.trim())
+    ? s.founderName
+    : undefined;
 const instagramHandle = s.instagram?.match(/instagram\.com\/([^/?#]+)/)?.[1];
 
 const stats = [
-  { value: `${s.deliveriesCount ?? 0}+`, label: "Cars delivered", note: "Across Golaghat, Jorhat and Upper Assam" },
-  { value: `${s.ratingValue ?? "5.0"}★`, label: "Average rating", note: `From ${s.ratingCount ?? 0} buyer reviews` },
-  { value: "5", label: "Areas checked on every car", note: "Scores published on each car's page" },
-  { value: "30–45", label: "Days for RC transfer", note: "Done by us; the new RC reaches your home" },
+  {
+    value: `${s.deliveriesCount ?? 0}+`,
+    label: "Cars delivered",
+    note: "Across Golaghat, Jorhat and Upper Assam",
+  },
+  {
+    value: `${s.ratingValue ?? "5.0"}★`,
+    label: "Average rating",
+    note: `From ${s.ratingCount ?? 0} buyer reviews`,
+  },
+  {
+    value: "5",
+    label: "Areas checked on every car",
+    note: "Scores published on each car's page",
+  },
+  {
+    value: "30–45",
+    label: "Days for RC transfer",
+    note: "Done by us; the new RC reaches your home",
+  },
 ];
 
 const values = [
@@ -84,7 +110,12 @@ const areas = [
     icon: "armchair",
     title: "Interior & flood check",
     text: "Seats, carpets and the boot floor lifted, looking for silt, damp and corrosion.",
-    points: ["Water lines", "Silt under carpets", "Odometer verified", "Smell & damp"],
+    points: [
+      "Water lines",
+      "Silt under carpets",
+      "Odometer verified",
+      "Smell & damp",
+    ],
   },
 ];
 ---
@@ -100,7 +131,13 @@ const areas = [
         <ContentWrapper>
           <Eyebrow>{hero?.eyebrow ?? "Our story"}</Eyebrow>
           <Heading class="margin-top-3" tag="h1" maxWidth={15}>
-            {hero?.heading ?? <Fragment>A small-town dealer that runs on <em>trust.</em></Fragment>}
+            {
+              hero?.heading ?? (
+                <Fragment>
+                  A small-town dealer that runs on <em>trust.</em>
+                </Fragment>
+              )
+            }
           </Heading>
           <Paragraph variant="large" maxWidth={48}>
             {
@@ -109,9 +146,10 @@ const areas = [
             }
           </Paragraph>
           <Paragraph maxWidth={52} class="color-text-2">
-            That is still the whole idea. {founderName ?? "Our founder"} inspects every car himself, photographs
-            its flaws, prices it fairly and stays on WhatsApp long after you drive home. In a town where everyone
-            knows everyone, a good name is the only thing worth keeping.
+            That is still the whole idea. {founderName ?? "Our founder"} inspects
+            every car himself, photographs its flaws, prices it fairly and stays on
+            WhatsApp long after you drive home. In a town where everyone knows everyone,
+            a good name is the only thing worth keeping.
           </Paragraph>
           <AboutFounderNote
             quote={founder?.heading}
@@ -141,7 +179,9 @@ const areas = [
   <Section gap="7">
     <ContentWrapper>
       <Eyebrow>What we stand for</Eyebrow>
-      <Heading class="margin-top-3" tag="h2" maxWidth={20}>Three promises we don't bend</Heading>
+      <Heading class="margin-top-3" tag="h2" maxWidth={20}
+        >Three promises we don't bend</Heading
+      >
     </ContentWrapper>
     <AboutValues items={values} />
   </Section>
@@ -152,10 +192,13 @@ const areas = [
       <Col span={4}>
         <ContentWrapper>
           <Eyebrow>Ground Zero Checked</Eyebrow>
-          <Heading class="margin-top-3" tag="h2" variant="h3" maxWidth={16}>How we inspect a car</Heading>
+          <Heading class="margin-top-3" tag="h2" variant="h3" maxWidth={16}
+            >How we inspect a car</Heading
+          >
           <Paragraph class="color-text-2">
-            Five areas, the same way every time. Each car's page shows its scores and the honest flaws, so you
-            know what you're buying before you visit.
+            Five areas, the same way every time. Each car's page shows its
+            scores and the honest flaws, so you know what you're buying before
+            you visit.
           </Paragraph>
           <ButtonWrapper>
             <Button element="link" href="/cars" emphasis="secondary">
@@ -176,12 +219,16 @@ const areas = [
       <Col span={8}>
         <ContentWrapper>
           <Eyebrow>In their words</Eyebrow>
-          <Heading class="margin-top-3" tag="h2" maxWidth={18}>People who bought from us</Heading>
+          <Heading class="margin-top-3" tag="h2" maxWidth={18}
+            >People who bought from us</Heading
+          >
         </ContentWrapper>
       </Col>
       <Col span={4}>
         <ButtonWrapper>
-          <Button element="link" variant="link" href="/sold">Recently delivered cars</Button>
+          <Button element="link" variant="link" href="/sold"
+            >Recently delivered cars</Button
+          >
         </ButtonWrapper>
       </Col>
     </Row>
@@ -201,8 +248,16 @@ const areas = [
       </Col>
       <Col span={4}>
         <ButtonWrapper>
-          <Button element="link" emphasis="secondary" size="large" href={s.instagram} target="_blank" rel="noopener">
-            <Icon name="instagram-logo" weight="bold" /> {instagramHandle ? `@${instagramHandle}` : "Instagram"}
+          <Button
+            element="link"
+            emphasis="secondary"
+            size="large"
+            href={s.instagram}
+            target="_blank"
+            rel="noopener"
+          >
+            <Icon name="instagram-logo" weight="bold" />
+            {instagramHandle ? `@${instagramHandle}` : "Instagram"}
           </Button>
         </ButtonWrapper>
       </Col>
@@ -215,9 +270,12 @@ const areas = [
       <Col span={7}>
         <ContentWrapper>
           <Eyebrow>{s.tagline}</Eyebrow>
-          <Heading class="margin-top-3" tag="h2" maxWidth={16}>Come and see for yourself</Heading>
+          <Heading class="margin-top-3" tag="h2" maxWidth={16}
+            >Come and see for yourself</Heading
+          >
           <Paragraph variant="large" maxWidth={44} class="color-text-2">
-            Browse the cars online, then visit us in {s.city}, or we'll bring one to your door for a test drive.
+            Browse the cars online, then visit us in {s.city}, or we'll bring
+            one to your door for a test drive.
           </Paragraph>
         </ContentWrapper>
       </Col>
@@ -228,7 +286,10 @@ const areas = [
             element="link"
             emphasis="secondary"
             size="large"
-            href={whatsappHref(s.whatsapp, "Hi Ground Zero Cars, I'd like to visit and see a few cars.")}
+            href={whatsappHref(
+              s.whatsapp,
+              "Hi Ground Zero Cars, I'd like to visit and see a few cars.",
+            )}
             target="_blank"
             rel="noopener"
           >

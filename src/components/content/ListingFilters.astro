@@ -37,7 +37,15 @@ const titleId = uid("lf-title");
 // Filter reads a range as `<key>-from` and `<key>-to`.
 const range = (key: string, end: "from" | "to") => [key, end].join("-");
 const rangeControl = (key: string, label: string, field = key) =>
-  JSON.stringify({ kind: "range", key, label, fields: [field], op: "equal", match: "any", type: "number" });
+  JSON.stringify({
+    kind: "range",
+    key,
+    label,
+    fields: [field],
+    op: "equal",
+    match: "any",
+    type: "number",
+  });
 const lakh = (n: number) => `₹${formatNumber(Math.round(n / 1000) / 100)} L`;
 
 const PRICE_PRESETS = [
@@ -50,7 +58,10 @@ const PRICE_PRESETS = [
 
 const minYear = Math.min(...f.years);
 const maxYear = Math.max(...f.years);
-const yearList = Array.from({ length: maxYear - minYear + 1 }, (_, i) => maxYear - i);
+const yearList = Array.from(
+  { length: maxYear - minYear + 1 },
+  (_, i) => maxYear - i,
+);
 const popularMakes = new Set(f.brands.slice(0, 6).map((b) => b.make));
 
 const show = (list: unknown[]) => list.length > 0;
@@ -60,7 +71,6 @@ const FEATURE_GROUPS = [
   { id: "technology", label: "Infotainment & tech" },
   { id: "exterior", label: "Exterior" },
 ];
-
 
 // The groups, in the order buyers decide: where, quick picks, brand, money,
 // age and use, then the detail.
@@ -76,24 +86,67 @@ const groups = [
   { id: "owners", label: "Owner" },
   { id: "colour", label: "Colour", when: show(f.colour) },
   { id: "seats", label: "Seats", when: show(f.seats) },
-  { id: "feature", label: "Features", when: f.feature.some((o) => o.group !== "safety") },
-  { id: "safety", label: "Safety", when: show(f.airbags) || show(f.score) || show(f.ncap) },
-  { id: "engine", label: "Engine & mileage", when: show(f.engine) || show(f.power) || show(f.mileage) },
+  {
+    id: "feature",
+    label: "Features",
+    when: f.feature.some((o) => o.group !== "safety"),
+  },
+  {
+    id: "safety",
+    label: "Safety",
+    when: show(f.airbags) || show(f.score) || show(f.ncap),
+  },
+  {
+    id: "engine",
+    label: "Engine & mileage",
+    when: show(f.engine) || show(f.power) || show(f.mileage),
+  },
   { id: "rto", label: "RTO & registration", when: show(f.rto) },
   { id: "insurance", label: "Insurance", when: show(f.insurance) },
-  { id: "more", label: "Drivetrain & more", when: show(f.drivetrain) || show(f.emission) || show(f.wheels) || show(f.service) },
-  { id: "availability", label: "Availability", when: show(f.status) || show(f.deal) },
+  {
+    id: "more",
+    label: "Drivetrain & more",
+    when:
+      show(f.drivetrain) ||
+      show(f.emission) ||
+      show(f.wheels) ||
+      show(f.service),
+  },
+  {
+    id: "availability",
+    label: "Availability",
+    when: show(f.status) || show(f.deal),
+  },
 ].filter((g) => g.when !== false);
 
-const openAtStart = new Set(["location", "picks", "brand", "price", "age", "body", "fuel", "transmission"]);
-const sub = (x: { sub: string; key: string; label: string; list: { value: string; label: string }[] }) => x;
+const openAtStart = new Set([
+  "location",
+  "picks",
+  "brand",
+  "price",
+  "age",
+  "body",
+  "fuel",
+  "transmission",
+]);
+const sub = (x: {
+  sub: string;
+  key: string;
+  label: string;
+  list: { value: string; label: string }[];
+}) => x;
 ---
 
 {
   render && (
     <dialog id={id} class="lf_panel" aria-labelledby={titleId} data-lf-panel>
       <div class="lf_head">
-        <button type="button" class="lf_back" data-lf-close aria-label="Close filters">
+        <button
+          type="button"
+          class="lf_back"
+          data-lf-close
+          aria-label="Close filters"
+        >
           <Icon name="arrow-left" weight="bold" />
         </button>
         <p id={titleId} class="lf_title">
@@ -109,7 +162,12 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
           <ul role="list">
             {groups.map((g, i) => (
               <li>
-                <button type="button" class="lf_tab" data-lf-tab={g.id} aria-current={i === 0 ? "true" : undefined}>
+                <button
+                  type="button"
+                  class="lf_tab"
+                  data-lf-tab={g.id}
+                  aria-current={i === 0 ? "true" : undefined}
+                >
                   <span class="lf_tab-label">{g.label}</span>
                   <span class="lf_tab-count" data-lf-count={g.id} />
                 </button>
@@ -137,59 +195,131 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
                 >
                   <span>{g.label}</span>
                   <span class="lf_group-count" data-lf-count={g.id} />
-                  <Icon name="caret-down" weight="bold" class="lf_group-caret" />
+                  <Icon
+                    name="caret-down"
+                    weight="bold"
+                    class="lf_group-caret"
+                  />
                 </button>
               </h3>
               <div class="lf_group-body">
-                {g.id === "location" && <PincodeCheck heading="Check delivery to your pincode" />}
+                {g.id === "location" && (
+                  <PincodeCheck heading="Check delivery to your pincode" />
+                )}
 
                 {g.id === "picks" && (
                   <ListingFilterList
                     name="tag"
                     label="Popular"
-                    options={f.collections.map((c) => ({ value: c.value, label: c.label }))}
+                    options={f.collections.map((c) => ({
+                      value: c.value,
+                      label: c.label,
+                    }))}
                   />
                 )}
 
                 {g.id === "brand" && (
-                  <div class="lf_brand" data-lf-brand data-view="popular" data-filter-control={JSON.stringify({ kind: "checkbox", key: "brand", label: "Brand", fields: ["brand"], op: "equal", match: "any", counts: true, empty: "disable" })}>
+                  <div
+                    class="lf_brand"
+                    data-lf-brand
+                    data-view="popular"
+                    data-filter-control={JSON.stringify({
+                      kind: "checkbox",
+                      key: "brand",
+                      label: "Brand",
+                      fields: ["brand"],
+                      op: "equal",
+                      match: "any",
+                      counts: true,
+                      empty: "disable",
+                    })}
+                  >
                     <div class="lf_tabs" role="group" aria-label="Brands shown">
-                      <button type="button" class="lf_tabs-item" data-lf-view="popular" aria-pressed="true">
+                      <button
+                        type="button"
+                        class="lf_tabs-item"
+                        data-lf-view="popular"
+                        aria-pressed="true"
+                      >
                         Popular
                       </button>
-                      <button type="button" class="lf_tabs-item" data-lf-view="all" aria-pressed="false">
+                      <button
+                        type="button"
+                        class="lf_tabs-item"
+                        data-lf-view="all"
+                        aria-pressed="false"
+                      >
                         All ({f.brands.length})
                       </button>
                     </div>
                     <label class="lf_find">
                       <span class="sr-only">Search a brand or model</span>
-                      <input type="search" placeholder="Search a brand or model" autocomplete="off" data-lf-find />
+                      <input
+                        type="search"
+                        placeholder="Search a brand or model"
+                        autocomplete="off"
+                        data-lf-find
+                      />
                       <Icon name="magnifying-glass" weight="bold" />
                     </label>
                     <ul class="lf_brands" role="list">
                       {f.brands.map((b) => (
-                        <li class="lf_make" data-lf-make={b.make} data-popular={popularMakes.has(b.make) ? "" : undefined}>
+                        <li
+                          class="lf_make"
+                          data-lf-make={b.make}
+                          data-popular={
+                            popularMakes.has(b.make) ? "" : undefined
+                          }
+                        >
                           <div class="lf_make-row">
-                            <label class="lf_opt is-check" data-lf-label={b.make}>
-                              <input type="checkbox" name="brand" value={b.make} data-lf-make-box />
+                            <label
+                              class="lf_opt is-check"
+                              data-lf-label={b.make}
+                            >
+                              <input
+                                type="checkbox"
+                                name="brand"
+                                value={b.make}
+                                data-lf-make-box
+                              />
                               <span class="lf_box" aria-hidden="true" />
                               <span class="lf_text">
-                                {b.make} <span class="lf_count" data-filter-count>{b.total}</span>
+                                {b.make}{" "}
+                                <span class="lf_count" data-filter-count>
+                                  {b.total}
+                                </span>
                               </span>
                               <BrandLogo make={b.make} class="lf_end-logo" />
                             </label>
-                            <button type="button" class="lf_make-more" aria-expanded="false" aria-label={`${b.make} models`} data-lf-expand>
+                            <button
+                              type="button"
+                              class="lf_make-more"
+                              aria-expanded="false"
+                              aria-label={`${b.make} models`}
+                              data-lf-expand
+                            >
                               <Icon name="caret-down" weight="bold" />
                             </button>
                           </div>
                           <ul class="lf_models" role="list" hidden>
                             {b.models.map((m) => (
                               <li data-lf-model={m.model}>
-                                <label class="lf_opt is-check" data-lf-label={`${b.make} ${m.model}`}>
-                                  <input type="checkbox" name="brand" value={`${b.make} ${m.model}`} data-lf-model-box />
+                                <label
+                                  class="lf_opt is-check"
+                                  data-lf-label={`${b.make} ${m.model}`}
+                                >
+                                  <input
+                                    type="checkbox"
+                                    name="brand"
+                                    value={`${b.make} ${m.model}`}
+                                    data-lf-model-box
+                                  />
                                   <span class="lf_box" aria-hidden="true" />
                                   <span class="lf_text">
-                                    {m.model} <span class="lf_count" data-filter-count>{m.total}</span>
+                                    {m.model}{" "}
+                                    <span class="lf_count" data-filter-count>
+                                      {m.total}
+                                    </span>
                                   </span>
                                 </label>
                               </li>
@@ -220,19 +350,55 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
                       <div class="lf_slider">
                         <span class="lf_slider-track" />
                         <span class="lf_slider-fill" data-lf-fill />
-                        <input type="range" class="lf_thumb" min={f.priceMin} max={f.priceMax} step="25000" value={f.priceMin} aria-label="Lowest price" data-lf-low />
-                        <input type="range" class="lf_thumb" min={f.priceMin} max={f.priceMax} step="25000" value={f.priceMax} aria-label="Highest price" data-lf-high />
+                        <input
+                          type="range"
+                          class="lf_thumb"
+                          min={f.priceMin}
+                          max={f.priceMax}
+                          step="25000"
+                          value={f.priceMin}
+                          aria-label="Lowest price"
+                          data-lf-low
+                        />
+                        <input
+                          type="range"
+                          class="lf_thumb"
+                          min={f.priceMin}
+                          max={f.priceMax}
+                          step="25000"
+                          value={f.priceMax}
+                          aria-label="Highest price"
+                          data-lf-high
+                        />
                       </div>
                       <div class="lf_price-ends" aria-hidden="true">
                         <span>Minimum</span>
                         <span>Maximum</span>
                       </div>
-                      <input type="hidden" name={range("price", "from")} data-lf-lower />
-                      <input type="hidden" name={range("price", "to")} data-lf-upper />
-                      <ul class="lf_chips" role="list" aria-label="Quick budgets">
+                      <input
+                        type="hidden"
+                        name={range("price", "from")}
+                        data-lf-lower
+                      />
+                      <input
+                        type="hidden"
+                        name={range("price", "to")}
+                        data-lf-upper
+                      />
+                      <ul
+                        class="lf_chips"
+                        role="list"
+                        aria-label="Quick budgets"
+                      >
                         {PRICE_PRESETS.map((p) => (
                           <li>
-                            <button type="button" class="lf_chip" data-lf-preset-from={p.from ?? ""} data-lf-preset-to={p.to ?? ""} aria-pressed="false">
+                            <button
+                              type="button"
+                              class="lf_chip"
+                              data-lf-preset-from={p.from ?? ""}
+                              data-lf-preset-to={p.to ?? ""}
+                              aria-pressed="false"
+                            >
                               {p.label}
                             </button>
                           </li>
@@ -249,7 +415,10 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
                       <div class="lf_selects">
                         <label class="lf_select">
                           <span class="sr-only">Earliest model year</span>
-                          <select name={range("year", "from")} data-lf-chip="From {v}">
+                          <select
+                            name={range("year", "from")}
+                            data-lf-chip="From {v}"
+                          >
                             <option value="">Min year</option>
                             {yearList.map((y) => (
                               <option value={y}>{y}</option>
@@ -259,7 +428,10 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
                         </label>
                         <label class="lf_select">
                           <span class="sr-only">Latest model year</span>
-                          <select name={range("year", "to")} data-lf-chip="Up to {v}">
+                          <select
+                            name={range("year", "to")}
+                            data-lf-chip="Up to {v}"
+                          >
                             <option value="">Max year</option>
                             {yearList.map((y) => (
                               <option value={y}>{y}</option>
@@ -269,14 +441,21 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
                         </label>
                       </div>
                     </div>
-                    <div data-filter-control={rangeControl("km", "Kms", "kmNum")}>
+                    <div
+                      data-filter-control={rangeControl("km", "Kms", "kmNum")}
+                    >
                       <p class="lf_sub">Kilometres driven</p>
                       <label class="lf_select is-wide">
                         <span class="sr-only">Most kilometres driven</span>
-                        <select name={range("km", "to")} data-lf-chip="Up to {v} km">
+                        <select
+                          name={range("km", "to")}
+                          data-lf-chip="Up to {v} km"
+                        >
                           <option value="">Any kms</option>
                           {f.kmSteps.map((k) => (
-                            <option value={k}>{formatNumber(k)} km or less</option>
+                            <option value={k}>
+                              {formatNumber(k)} km or less
+                            </option>
                           ))}
                         </select>
                         <Icon name="caret-down" weight="bold" />
@@ -286,14 +465,21 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
                 )}
 
                 {g.id === "body" && (
-                  <ListingFilterList name="body" label="Body" options={f.body} />
+                  <ListingFilterList
+                    name="body"
+                    label="Body"
+                    options={f.body}
+                  />
                 )}
 
                 {g.id === "fuel" && (
                   <ListingFilterList
                     name="fuel"
                     label="Fuel"
-                    options={f.fuel.map((o) => ({ value: o.value, label: FUEL_LABEL[o.value] ?? o.label }))}
+                    options={f.fuel.map((o) => ({
+                      value: o.value,
+                      label: FUEL_LABEL[o.value] ?? o.label,
+                    }))}
                   />
                 )}
 
@@ -301,25 +487,54 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
                   <ListingFilterList
                     name="transmission"
                     label="Transmission"
-                    options={f.transmission.map((o) => ({ value: o.value, label: TRANSMISSION_LABEL[o.value] ?? o.label }))}
+                    options={f.transmission.map((o) => ({
+                      value: o.value,
+                      label: TRANSMISSION_LABEL[o.value] ?? o.label,
+                    }))}
                   />
                 )}
 
-                {g.id === "owners" && <ListingFilterList name="owners" label="Owner" options={f.owners} />}
+                {g.id === "owners" && (
+                  <ListingFilterList
+                    name="owners"
+                    label="Owner"
+                    options={f.owners}
+                  />
+                )}
 
                 {g.id === "colour" && (
-                  <ListingFilterList name="colour" label="Colour" options={f.colour.map((c) => ({ value: c.value, label: c.label, swatch: c.swatch }))} />
+                  <ListingFilterList
+                    name="colour"
+                    label="Colour"
+                    options={f.colour.map((c) => ({
+                      value: c.value,
+                      label: c.label,
+                      swatch: c.swatch,
+                    }))}
+                  />
                 )}
 
                 {g.id === "seats" && (
-                  <ListingFilterList name="seats" label="Seats" options={f.seats.map((o) => ({ ...o, label: `${o.value === "7" ? "7 or more" : o.value} seats` }))} />
+                  <ListingFilterList
+                    name="seats"
+                    label="Seats"
+                    options={f.seats.map((o) => ({
+                      ...o,
+                      label: `${o.value === "7" ? "7 or more" : o.value} seats`,
+                    }))}
+                  />
                 )}
 
                 {g.id === "feature" && (
                   <div class="lf_features">
                     <label class="lf_find">
                       <span class="sr-only">Search features</span>
-                      <input type="search" placeholder="Search features" autocomplete="off" data-lf-find-feature />
+                      <input
+                        type="search"
+                        placeholder="Search features"
+                        autocomplete="off"
+                        data-lf-find-feature
+                      />
                       <Icon name="magnifying-glass" weight="bold" />
                     </label>
                     {FEATURE_GROUPS.map((fg) => {
@@ -328,7 +543,11 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
                         list.length > 0 && (
                           <div data-lf-feature-group>
                             <p class="lf_sub">{fg.label}</p>
-                            <ListingFilterList name="feature" label="Feature" options={list} />
+                            <ListingFilterList
+                              name="feature"
+                              label="Feature"
+                              options={list}
+                            />
                           </div>
                         )
                       );
@@ -341,7 +560,11 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
                     {show(f.airbags) && (
                       <div>
                         <p class="lf_sub">Airbags</p>
-                        <ListingFilterList name="airbags" label="Airbags" options={f.airbags} />
+                        <ListingFilterList
+                          name="airbags"
+                          label="Airbags"
+                          options={f.airbags}
+                        />
                       </div>
                     )}
                     {show(f.ncap) && (
@@ -350,20 +573,35 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
                         <ListingFilterList
                           name="ncap"
                           label="NCAP"
-                          options={f.ncap.map((n) => ({ value: n, label: `${n}-star rating` }))}
+                          options={f.ncap.map((n) => ({
+                            value: n,
+                            label: `${n}-star rating`,
+                          }))}
                         />
                       </div>
                     )}
                     {f.feature.some((o) => o.group === "safety") && (
                       <div>
                         <p class="lf_sub">Safety features</p>
-                        <ListingFilterList name="feature" label="Safety" options={f.feature.filter((o) => o.group === "safety")} />
+                        <ListingFilterList
+                          name="feature"
+                          label="Safety"
+                          options={f.feature.filter(
+                            (o) => o.group === "safety",
+                          )}
+                        />
                       </div>
                     )}
                     {show(f.score) && (
                       <div>
                         <p class="lf_sub">Ground Zero Checked score</p>
-                        <ListingFilterList name="score" label="Score" kind="radio" anyLabel="Any score" options={f.score} />
+                        <ListingFilterList
+                          name="score"
+                          label="Score"
+                          kind="radio"
+                          anyLabel="Any score"
+                          options={f.score}
+                        />
                       </div>
                     )}
                   </div>
@@ -372,15 +610,34 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
                 {g.id === "engine" && (
                   <div class="lf_stack">
                     {[
-                      sub({ key: "engine", label: "Engine", sub: "Engine size", list: f.engine }),
-                      sub({ key: "power", label: "Power", sub: "Power", list: f.power }),
-                      sub({ key: "mileage", label: "Mileage", sub: "Mileage (ARAI)", list: f.mileage }),
+                      sub({
+                        key: "engine",
+                        label: "Engine",
+                        sub: "Engine size",
+                        list: f.engine,
+                      }),
+                      sub({
+                        key: "power",
+                        label: "Power",
+                        sub: "Power",
+                        list: f.power,
+                      }),
+                      sub({
+                        key: "mileage",
+                        label: "Mileage",
+                        sub: "Mileage (ARAI)",
+                        list: f.mileage,
+                      }),
                     ]
                       .filter((x) => show(x.list))
                       .map((x) => (
                         <div>
                           <p class="lf_sub">{x.sub}</p>
-                          <ListingFilterList name={x.key} label={x.label} options={x.list} />
+                          <ListingFilterList
+                            name={x.key}
+                            label={x.label}
+                            options={x.list}
+                          />
                         </div>
                       ))}
                   </div>
@@ -388,29 +645,67 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
 
                 {g.id === "rto" && (
                   <div class="lf_stack">
-                    <ListingFilterList name="registration" label="Registration" options={f.registration} />
+                    <ListingFilterList
+                      name="registration"
+                      label="Registration"
+                      options={f.registration}
+                    />
                     <div>
                       <p class="lf_sub">RTO</p>
-                      <ListingFilterList name="rto" label="RTO" options={f.rto} />
+                      <ListingFilterList
+                        name="rto"
+                        label="RTO"
+                        options={f.rto}
+                      />
                     </div>
                   </div>
                 )}
 
-                {g.id === "insurance" && <ListingFilterList name="insurance" label="Insurance" options={f.insurance} />}
+                {g.id === "insurance" && (
+                  <ListingFilterList
+                    name="insurance"
+                    label="Insurance"
+                    options={f.insurance}
+                  />
+                )}
 
                 {g.id === "more" && (
                   <div class="lf_stack">
                     {[
-                      sub({ key: "drivetrain", label: "Drive", sub: "Drivetrain", list: f.drivetrain }),
-                      sub({ key: "emission", label: "Emission", sub: "Emission norm", list: f.emission }),
-                      sub({ key: "wheels", label: "Wheels", sub: "Wheels", list: f.wheels }),
-                      sub({ key: "service", label: "Service", sub: "Service history", list: f.service }),
+                      sub({
+                        key: "drivetrain",
+                        label: "Drive",
+                        sub: "Drivetrain",
+                        list: f.drivetrain,
+                      }),
+                      sub({
+                        key: "emission",
+                        label: "Emission",
+                        sub: "Emission norm",
+                        list: f.emission,
+                      }),
+                      sub({
+                        key: "wheels",
+                        label: "Wheels",
+                        sub: "Wheels",
+                        list: f.wheels,
+                      }),
+                      sub({
+                        key: "service",
+                        label: "Service",
+                        sub: "Service history",
+                        list: f.service,
+                      }),
                     ]
                       .filter((x) => show(x.list))
                       .map((x) => (
                         <div>
                           <p class="lf_sub">{x.sub}</p>
-                          <ListingFilterList name={x.key} label={x.label} options={x.list} />
+                          <ListingFilterList
+                            name={x.key}
+                            label={x.label}
+                            options={x.list}
+                          />
                         </div>
                       ))}
                   </div>
@@ -418,8 +713,16 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
 
                 {g.id === "availability" && (
                   <div class="lf_stack">
-                    <ListingFilterList name="status" label="Status" options={f.status} />
-                    <ListingFilterList name="deal" label="Deal" options={f.deal} />
+                    <ListingFilterList
+                      name="status"
+                      label="Status"
+                      options={f.status}
+                    />
+                    <ListingFilterList
+                      name="deal"
+                      label="Deal"
+                      options={f.deal}
+                    />
                   </div>
                 )}
               </div>
@@ -1131,7 +1434,8 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
       display: flex;
       align-items: center;
       gap: var(--space-4);
-      padding: var(--space-3) var(--_pad) calc(var(--space-3) + env(safe-area-inset-bottom));
+      padding: var(--space-3) var(--_pad)
+        calc(var(--space-3) + env(safe-area-inset-bottom));
       border-top: var(--border-width) solid var(--border);
       box-shadow: 0 -0.5rem 1.5rem -1rem var(--shadow-color);
     }
@@ -1223,7 +1527,8 @@ const sub = (x: { sub: string; key: string; label: string; list: { value: string
       }
     }
 
-    .lf_brand[data-view="popular"] .lf_make:not([data-popular]):not(:has(:checked)) {
+    .lf_brand[data-view="popular"]
+      .lf_make:not([data-popular]):not(:has(:checked)) {
       display: none;
     }
 

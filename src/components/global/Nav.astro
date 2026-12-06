@@ -26,7 +26,10 @@ const [links, settings] = render
   ? await Promise.all([getNav("header"), getSettings()])
   : [[], undefined];
 const wa = settings
-  ? whatsappHref(settings.whatsapp, "Hi Ground Zero Cars, I'd like to know more about your cars.")
+  ? whatsappHref(
+      settings.whatsapp,
+      "Hi Ground Zero Cars, I'd like to know more about your cars.",
+    )
   : "#";
 const tel = settings ? telHref(settings.phone) : "#";
 ---
@@ -40,7 +43,11 @@ const tel = settings ? telHref(settings.phone) : "#";
         </a>
         <nav class="nav_main" aria-label="Main">
           <div class="nav_quick">
-            <a class="nav_icon-link" href={tel} aria-label={`Call ${displayPhone(settings.phone)}`}>
+            <a
+              class="nav_icon-link"
+              href={tel}
+              aria-label={`Call ${displayPhone(settings.phone)}`}
+            >
               <Icon name="phone" weight="bold" />
             </a>
             <a
@@ -76,9 +83,15 @@ const tel = settings ? telHref(settings.phone) : "#";
             </ul>
             <div class="nav_actions">
               <ThemeToggle class="nav_theme" />
-              <a class="nav_phone" href={tel} aria-label={`Call ${displayPhone(settings.phone)}`}>
+              <a
+                class="nav_phone"
+                href={tel}
+                aria-label={`Call ${displayPhone(settings.phone)}`}
+              >
                 <Icon name="phone" weight="bold" />
-                <span class="nav_phone-number">{displayPhone(settings.phone)}</span>
+                <span class="nav_phone-number">
+                  {displayPhone(settings.phone)}
+                </span>
               </a>
               <Button
                 element="link"

@@ -24,7 +24,15 @@ import Icon from "@/components/media/Icon.astro";
 import MembershipCard from "@/components/content/MembershipCard.astro";
 import { getSettings } from "@/utils/content.ts";
 
-type Model = { value: string; label: string; model: string; brand: string; price: string; benefit: string; showroom: string };
+type Model = {
+  value: string;
+  label: string;
+  model: string;
+  brand: string;
+  price: string;
+  benefit: string;
+  showroom: string;
+};
 
 interface Props {
   /** Set `false` to output nothing. */
@@ -45,11 +53,21 @@ interface Props {
   action?: string;
 }
 
-const { render = true, id = "member-price", models = [], selected, partner = "", variant = "new-car", action } = Astro.props;
+const {
+  render = true,
+  id = "member-price",
+  models = [],
+  selected,
+  partner = "",
+  variant = "new-car",
+  action,
+} = Astro.props;
 
 const settings = await getSettings();
 const newCar = variant === "new-car";
-const reply = (settings.responseTime ?? "usually within minutes").replace(/^usually replies /i, "usually ").replace(/\.$/, "");
+const reply = (settings.responseTime ?? "usually within minutes")
+  .replace(/^usually replies /i, "usually ")
+  .replace(/\.$/, "");
 const config = JSON.stringify({ models });
 const options = models.map((m) => ({ value: m.value, label: m.label }));
 ---
@@ -60,7 +78,11 @@ const options = models.map((m) => ({ value: m.value, label: m.label }));
       <LeadForm
         id={id}
         name={newCar ? "member-price" : "membership"}
-        intro={newCar ? "I'd like my free Member ID and the member price on a new car." : "I'd like my free Ground Zero Member ID."}
+        intro={
+          newCar
+            ? "I'd like my free Member ID and the member price on a new car."
+            : "I'd like my free Ground Zero Member ID."
+        }
         submitLabel={newCar ? "Get my member price" : "Get my free Member ID"}
         successTitle="You're nearly a member"
         endpoint={action}
@@ -73,7 +95,11 @@ const options = models.map((m) => ({ value: m.value, label: m.label }));
         ]}
       >
         <input type="hidden" name="ref" value="" data-lead-label="Reference" />
-        <input type="hidden" name="source" value={newCar ? "new-car-member-price" : "membership"} />
+        <input
+          type="hidden"
+          name="source"
+          value={newCar ? "new-car-member-price" : "membership"}
+        />
         <input type="hidden" name="partner" value={partner} />
 
         <Fieldset legend="Your details" legendStyle="hidden" variant="columns">
@@ -115,7 +141,11 @@ const options = models.map((m) => ({ value: m.value, label: m.label }));
             />
           </Fieldset>
         ) : (
-          <Fieldset legend="More about you" legendStyle="hidden" variant="columns">
+          <Fieldset
+            legend="More about you"
+            legendStyle="hidden"
+            variant="columns"
+          >
             <Input
               label="Town (optional)"
               name="town"
@@ -157,7 +187,8 @@ const options = models.map((m) => ({ value: m.value, label: m.label }));
               <p class="lead-form_tip member-form_exchange-note">
                 <Icon name="arrows-left-right" weight="bold" />
                 <span>
-                  Good idea: we'll value it too, so you can compare with the showroom's exchange offer.{" "}
+                  Good idea: we'll value it too, so you can compare with the
+                  showroom's exchange offer.{" "}
                   <a href="/sell-your-car">Get your car's price first</a>
                 </span>
               </p>
@@ -179,11 +210,18 @@ const options = models.map((m) => ({ value: m.value, label: m.label }));
         <div slot="success" class="member-form_success">
           <MembershipCard memberId="GZ-M-0000" holder="Your name" />
           <p class="member-form_ref">
-            Your provisional reference is <strong data-member-ref>GZ-M-0000</strong>. It becomes your Member ID once we
-            confirm it on WhatsApp.
+            Your provisional reference is{" "}
+            <strong data-member-ref>GZ-M-0000</strong>. It becomes your Member
+            ID once we confirm it on WhatsApp.
           </p>
-          <a class="member-form_sell" href="/sell-your-car" hidden data-member-sell>
-            <Icon name="arrows-left-right" weight="bold" /> Exchanging? Get your old car's price
+          <a
+            class="member-form_sell"
+            href="/sell-your-car"
+            hidden
+            data-member-sell
+          >
+            <Icon name="arrows-left-right" weight="bold" /> Exchanging? Get your
+            old car's price
           </a>
         </div>
       </LeadForm>
@@ -194,9 +232,18 @@ const options = models.map((m) => ({ value: m.value, label: m.label }));
 <script>
   import { mount } from "@/utils/mount.ts";
 
-  type Model = { value: string; label: string; model: string; brand: string; price: string; benefit: string; showroom: string };
+  type Model = {
+    value: string;
+    label: string;
+    model: string;
+    brand: string;
+    price: string;
+    benefit: string;
+    showroom: string;
+  };
 
-  const motionOk = () => matchMedia("(prefers-reduced-motion: no-preference)").matches;
+  const motionOk = () =>
+    matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
   /** A provisional reference: GZ-M- and four digits. */
   const newRef = () => {
@@ -206,11 +253,15 @@ const options = models.map((m) => ({ value: m.value, label: m.label }));
   };
 
   mount("[data-member-form]", (root, signal) => {
-    const { models = [] }: { models: Model[] } = JSON.parse((root as HTMLElement).dataset.memberForm ?? "{}");
+    const { models = [] }: { models: Model[] } = JSON.parse(
+      (root as HTMLElement).dataset.memberForm ?? "{}",
+    );
     const lead = root.querySelector<HTMLElement>("[data-lead-form]");
     const form = lead?.querySelector<HTMLFormElement>("form");
     if (!lead || !form) return;
-    const select = form.querySelector<HTMLSelectElement>('select[name="model"]');
+    const select = form.querySelector<HTMLSelectElement>(
+      'select[name="model"]',
+    );
     const choice = form.querySelector<HTMLElement>(".member-form_choice");
     const refField = form.querySelector<HTMLInputElement>('input[name="ref"]');
     const byId = new Map(models.map((m) => [m.value, m]));
@@ -243,13 +294,22 @@ const options = models.map((m) => ({ value: m.value, label: m.label }));
     document.addEventListener(
       "click",
       (e) => {
-        const link = (e.target as Element | null)?.closest<HTMLElement>("[data-member-model], [data-member-jump]");
+        const link = (e.target as Element | null)?.closest<HTMLElement>(
+          "[data-member-model], [data-member-jump]",
+        );
         if (!link) return;
         e.preventDefault();
         if (link.dataset.memberModel) choose(link.dataset.memberModel);
-        lead.scrollIntoView({ behavior: motionOk() ? "smooth" : "auto", block: "start" });
-        const first = form.querySelector<HTMLInputElement>('input[name="name"]');
-        window.setTimeout(() => first?.focus({ preventScroll: true }), motionOk() ? 500 : 0);
+        lead.scrollIntoView({
+          behavior: motionOk() ? "smooth" : "auto",
+          block: "start",
+        });
+        const first =
+          form.querySelector<HTMLInputElement>('input[name="name"]');
+        window.setTimeout(
+          () => first?.focus({ preventScroll: true }),
+          motionOk() ? 500 : 0,
+        );
       },
       { signal },
     );
@@ -269,13 +329,22 @@ const options = models.map((m) => ({ value: m.value, label: m.label }));
       () => {
         const ref = refField?.value ?? "";
         const name = String(new FormData(form).get("name") ?? "").trim();
-        lead.querySelectorAll("[data-member-ref], .member-card_id").forEach((el) => (el.textContent = ref));
+        lead
+          .querySelectorAll("[data-member-ref], .member-card_id")
+          .forEach((el) => (el.textContent = ref));
         const holder = lead.querySelector(".member-card_holder");
         if (holder && name) holder.textContent = name;
         const card = lead.querySelector<HTMLElement>(".member-card_card");
-        card?.setAttribute("aria-label", `Ground Zero member card, provisional reference ${ref}`);
+        card?.setAttribute(
+          "aria-label",
+          `Ground Zero member card, provisional reference ${ref}`,
+        );
         const sell = lead.querySelector<HTMLElement>("[data-member-sell]");
-        if (sell) sell.hidden = form.querySelector<HTMLInputElement>('input[name="exchange"]:checked')?.value !== "yes";
+        if (sell)
+          sell.hidden =
+            form.querySelector<HTMLInputElement>(
+              'input[name="exchange"]:checked',
+            )?.value !== "yes";
       },
       { signal },
     );
@@ -320,7 +389,10 @@ const options = models.map((m) => ({ value: m.value, label: m.label }));
         text-underline-offset: 0.2em;
       }
 
-      .member-form_exchange:not(:has(input[name="exchange"][value="yes"]:checked)) & {
+      .member-form_exchange:not(
+          :has(input[name="exchange"][value="yes"]:checked)
+        )
+        & {
         display: none;
       }
     }

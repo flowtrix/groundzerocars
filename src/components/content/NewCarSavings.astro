@@ -20,7 +20,13 @@ interface Props {
   memberBenefit: number;
 }
 
-const { render = true, model, price, showroomOffer, memberBenefit } = Astro.props;
+const {
+  render = true,
+  model,
+  price,
+  showroomOffer,
+  memberBenefit,
+} = Astro.props;
 const saving = showroomOffer + memberBenefit;
 const pays = price - saving;
 ---
@@ -28,7 +34,11 @@ const pays = price - saving;
 {
   render && (
     <div class="savings_wrap">
-      <div class="savings_sum" aria-label={`Example: showroom offer ${formatINR(showroomOffer)} plus member benefit ${formatINR(memberBenefit)} makes a saving of ${formatINR(saving)}`} role="group">
+      <div
+        class="savings_sum"
+        aria-label={`Example: showroom offer ${formatINR(showroomOffer)} plus member benefit ${formatINR(memberBenefit)} makes a saving of ${formatINR(saving)}`}
+        role="group"
+      >
         <div class="savings_term">
           <span class="savings_label">
             <Icon name="storefront" weight="bold" /> Showroom offer
@@ -36,15 +46,20 @@ const pays = price - saving;
           <span class="savings_figure">{formatINR(showroomOffer)}</span>
           <span class="savings_hint">What every buyer gets this month</span>
         </div>
-        <span class="savings_op" aria-hidden="true">+</span>
+        <span class="savings_op" aria-hidden="true">
+          +
+        </span>
         <div class="savings_term member">
           <span class="savings_label">
-            <Icon name="seal-percent" weight="fill" /> Ground Zero member benefit
+            <Icon name="seal-percent" weight="fill" /> Ground Zero member
+            benefit
           </span>
           <span class="savings_figure">{formatINR(memberBenefit)}</span>
           <span class="savings_hint">Only with your Member ID</span>
         </div>
-        <span class="savings_op" aria-hidden="true">=</span>
+        <span class="savings_op" aria-hidden="true">
+          =
+        </span>
         <div class="savings_term total">
           <span class="savings_label">
             <Icon name="piggy-bank" weight="bold" /> Your saving
@@ -76,9 +91,7 @@ const pays = price - saving;
               <td class="minus">− {formatINR(showroomOffer)}</td>
             </tr>
             <tr class="member">
-              <th scope="row">
-                Ground Zero member benefit
-              </th>
+              <th scope="row">Ground Zero member benefit</th>
               <td class="minus">− {formatINR(memberBenefit)}</td>
             </tr>
           </tbody>
@@ -90,8 +103,10 @@ const pays = price - saving;
           </tfoot>
         </table>
         <p class="savings_note">
-          Figures are for illustration. Showroom offers change monthly and the member benefit depends on the model and
-          variant; yours is confirmed in writing before you book. Registration, insurance and accessories are extra.
+          Figures are for illustration. Showroom offers change monthly and the
+          member benefit depends on the model and variant; yours is confirmed in
+          writing before you book. Registration, insurance and accessories are
+          extra.
         </p>
       </div>
     </div>
@@ -117,7 +132,10 @@ const pays = price - saving;
       align-content: center;
 
       @media (width >= 48rem) {
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(
+            0,
+            1fr
+          );
         align-items: stretch;
         gap: var(--space-2);
       }

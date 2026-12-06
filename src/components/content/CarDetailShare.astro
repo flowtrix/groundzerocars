@@ -21,7 +21,13 @@ interface Props {
   label?: string;
 }
 
-const { render = true, title, text, url, label = "Share with family" } = Astro.props;
+const {
+  render = true,
+  title,
+  text,
+  url,
+  label = "Share with family",
+} = Astro.props;
 ---
 
 {
@@ -50,12 +56,17 @@ const { render = true, title, text, url, label = "Share with family" } = Astro.p
     link.addEventListener("click", async (event) => {
       if (!("share" in navigator)) return;
       event.preventDefault();
-      const { shareTitle: title, shareText: text, shareUrl: url } = link.dataset;
+      const {
+        shareTitle: title,
+        shareText: text,
+        shareUrl: url,
+      } = link.dataset;
       try {
         await navigator.share({ title, text, url });
       } catch (error) {
         // Closing the sheet is not a failure; anything else falls back to WhatsApp.
-        if ((error as DOMException)?.name !== "AbortError") window.open(link.href, "_blank", "noopener");
+        if ((error as DOMException)?.name !== "AbortError")
+          window.open(link.href, "_blank", "noopener");
       }
     });
   });

@@ -7,7 +7,14 @@
  */
 import Icon from "@/components/media/Icon.astro";
 import type { Car } from "@/utils/content.ts";
-import { formatKm, formatMonthYear, ownerLabel, FUEL_LABEL, TRANSMISSION_LABEL, formatNumber } from "@/utils/inr.ts";
+import {
+  formatKm,
+  formatMonthYear,
+  ownerLabel,
+  FUEL_LABEL,
+  TRANSMISSION_LABEL,
+  formatNumber,
+} from "@/utils/inr.ts";
 import { emissionLabel, drivetrainShort } from "@/utils/car-detail.ts";
 
 interface Props {
@@ -33,7 +40,9 @@ const items = [
     icon: "calendar-blank",
     label: regDiffers ? "Mfg / Reg year" : "Year",
     value: regDiffers ? `${d.mfgYear} / ${d.regYear}` : String(d.mfgYear),
-    sub: d.regYear ? `Registered ${[d.regMonth?.slice(0, 3), d.regYear].filter(Boolean).join(" ")}` : undefined,
+    sub: d.regYear
+      ? `Registered ${[d.regMonth?.slice(0, 3), d.regYear].filter(Boolean).join(" ")}`
+      : undefined,
   },
   { icon: "gauge", label: "Kilometres", value: formatKm(d.km) },
   { icon: "gas-pump", label: "Fuel", value: FUEL_LABEL[d.fuel] },
@@ -49,9 +58,20 @@ const items = [
     value: d.rto ?? (d.registrationState === "assam" ? "Assam" : "Other state"),
     sub: d.rtoCity,
   },
-  { icon: "shield-check", label: "Insurance", value: insurance?.split(" · ")[0], sub: insurance?.split(" · ")[1] && `Valid till ${insurance.split(" · ")[1]}` },
+  {
+    icon: "shield-check",
+    label: "Insurance",
+    value: insurance?.split(" · ")[0],
+    sub:
+      insurance?.split(" · ")[1] && `Valid till ${insurance.split(" · ")[1]}`,
+  },
   { icon: "palette", label: "Colour", value: d.colour },
-].filter((item): item is { icon: string; label: string; value: string; sub?: string } => Boolean(item.value));
+].filter(
+  (
+    item,
+  ): item is { icon: string; label: string; value: string; sub?: string } =>
+    Boolean(item.value),
+);
 
 const chips = [
   d.airbags ? `${d.airbags} airbags` : undefined,
@@ -59,8 +79,12 @@ const chips = [
   emissionLabel(d.emissionNorm),
   drivetrainShort(d.drivetrain),
   d.bootLitres ? `${formatNumber(d.bootLitres)} L boot` : undefined,
-  d.groundClearanceMm ? `${formatNumber(d.groundClearanceMm)} mm ground clearance` : undefined,
-  d.registrationState === "assam" ? "Assam registered, no NOC needed" : undefined,
+  d.groundClearanceMm
+    ? `${formatNumber(d.groundClearanceMm)} mm ground clearance`
+    : undefined,
+  d.registrationState === "assam"
+    ? "Assam registered, no NOC needed"
+    : undefined,
 ].filter(Boolean);
 ---
 

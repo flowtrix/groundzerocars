@@ -35,7 +35,9 @@ const times = [
   { value: "tomorrow", label: "Tomorrow" },
   { value: "weekend", label: "This weekend" },
 ];
-const reply = (settings.responseTime ?? "usually within minutes").replace(/^usually replies /i, "usually ").replace(/\.$/, "");
+const reply = (settings.responseTime ?? "usually within minutes")
+  .replace(/^usually replies /i, "usually ")
+  .replace(/\.$/, "");
 ---
 
 <LeadForm
@@ -66,9 +68,16 @@ const reply = (settings.responseTime ?? "usually within minutes").replace(/^usua
       error="Please tell us your name."
       data-lead-label="Name"
     />
-    <LeadFormPhone hint="We confirm the slot on WhatsApp, or call this number." />
+    <LeadFormPhone
+      hint="We confirm the slot on WhatsApp, or call this number."
+    />
   </Fieldset>
-  <LeadFormChips legend="When suits you?" name="time" options={times} value="asap" />
+  <LeadFormChips
+    legend="When suits you?"
+    name="time"
+    options={times}
+    value="asap"
+  />
   {
     area && (
       <Choice
@@ -83,4 +92,3 @@ const reply = (settings.responseTime ?? "usually within minutes").replace(/^usua
     )
   }
 </LeadForm>
-

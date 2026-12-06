@@ -9,9 +9,16 @@ import Section from "@/components/wrapper/Section.astro";
 import Icon from "@/components/media/Icon.astro";
 import Img from "@/components/media/Img.astro";
 import SectionIntro from "@/components/content/SectionIntro.astro";
-import { getTestimonials, getSettings, type Section as SectionEntry } from "@/utils/content.ts";
+import {
+  getTestimonials,
+  getSettings,
+  type Section as SectionEntry,
+} from "@/utils/content.ts";
 
-type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "paddingBottom"> & {
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "paddingTop" | "paddingBottom"
+> & {
   /** The section entry; `limit` caps the quotes shown. */
   section: SectionEntry;
   /** How the quotes are laid out. */
@@ -20,22 +27,45 @@ type Props = Pick<ComponentProps<typeof Section>, "render" | "paddingTop" | "pad
   theme?: ComponentProps<typeof Section>["theme"];
 };
 
-const { render = true, section, theme = "inherit", paddingTop, paddingBottom } = Astro.props;
+const {
+  render = true,
+  section,
+  theme = "inherit",
+  paddingTop,
+  paddingBottom,
+} = Astro.props;
 const d = section.data;
 const [all, settings] = await Promise.all([getTestimonials(), getSettings()]);
 // A quote with a photo leads.
-const list = [...all.filter((t) => t.data.photo), ...all.filter((t) => !t.data.photo)].slice(0, d.limit ?? 3);
+const list = [
+  ...all.filter((t) => t.data.photo),
+  ...all.filter((t) => !t.data.photo),
+].slice(0, d.limit ?? 3);
 const featured = list[0]?.data.photo ? list[0] : undefined;
 const stars = (n = 5) => Array.from({ length: 5 }, (_, i) => i < Math.round(n));
 ---
 
-<Section render={render && list.length > 0} theme={theme} paddingTop={paddingTop} paddingBottom={paddingBottom} gap="6" id={d.anchor} animate>
+<Section
+  render={render && list.length > 0}
+  theme={theme}
+  paddingTop={paddingTop}
+  paddingBottom={paddingBottom}
+  gap="6"
+  id={d.anchor}
+  animate
+>
   <div class="reviews_head">
-    <SectionIntro eyebrow={d.eyebrow} heading={d.heading} subheading={d.subheading} />
+    <SectionIntro
+      eyebrow={d.eyebrow}
+      heading={d.heading}
+      subheading={d.subheading}
+    />
     {
       settings.ratingValue && (
         <p class="reviews_score">
-          <span class="reviews_score-value">{settings.ratingValue.toFixed(1)}</span>
+          <span class="reviews_score-value">
+            {settings.ratingValue.toFixed(1)}
+          </span>
           <span class="reviews_score-meta">
             <span class="reviews_stars" aria-hidden="true">
               {stars(settings.ratingValue).map(() => (
@@ -43,7 +73,9 @@ const stars = (n = 5) => Array.from({ length: 5 }, (_, i) => i < Math.round(n));
               ))}
             </span>
             <span>
-              <span class="sr-only">Rated {settings.ratingValue} out of 5 </span>
+              <span class="sr-only">
+                Rated {settings.ratingValue} out of 5{" "}
+              </span>
               {settings.ratingCount && <>from {settings.ratingCount} reviews</>}
             </span>
           </span>
@@ -59,12 +91,21 @@ const stars = (n = 5) => Array.from({ length: 5 }, (_, i) => i < Math.round(n));
           <li class:list={["reviews_card", photo && "photo"]}>
             {photo && (
               <div class="reviews_photo">
-                <Img src={photo.src} alt={photo.alt} variant="constrained" sizes="(min-width: 62rem) 40vw, 100vw" />
+                <Img
+                  src={photo.src}
+                  alt={photo.alt}
+                  variant="constrained"
+                  sizes="(min-width: 62rem) 40vw, 100vw"
+                />
               </div>
             )}
             <figure class="reviews_figure">
               {t.data.rating && (
-                <span class="reviews_stars" role="img" aria-label={`${t.data.rating} out of 5 stars`}>
+                <span
+                  class="reviews_stars"
+                  role="img"
+                  aria-label={`${t.data.rating} out of 5 stars`}
+                >
                   {stars(t.data.rating).map((on) => (
                     <Icon name="star" weight={on ? "fill" : "regular"} />
                   ))}
@@ -80,9 +121,13 @@ const stars = (n = 5) => Array.from({ length: 5 }, (_, i) => i < Math.round(n));
                 <span class="reviews_who">
                   <span class="reviews_name">
                     {t.data.name}
-                    {t.data.city && <span class="reviews_city">, {t.data.city}</span>}
+                    {t.data.city && (
+                      <span class="reviews_city">, {t.data.city}</span>
+                    )}
                   </span>
-                  {t.data.carLabel && <span class="reviews_car">Bought a {t.data.carLabel}</span>}
+                  {t.data.carLabel && (
+                    <span class="reviews_car">Bought a {t.data.carLabel}</span>
+                  )}
                 </span>
               </figcaption>
             </figure>

@@ -22,7 +22,12 @@
 import Form from "@/components/form/Form.astro";
 import Button from "@/components/Button.astro";
 import Icon from "@/components/media/Icon.astro";
-import { getSettings, telHref, displayPhone, whatsappHref } from "@/utils/content.ts";
+import {
+  getSettings,
+  telHref,
+  displayPhone,
+  whatsappHref,
+} from "@/utils/content.ts";
 
 interface Props {
   /** Set `false` to output nothing. */
@@ -107,48 +112,68 @@ const stepped = steps.length > 1;
 
       <Form name={name} data-lead-body>
         <div class="lead-form_inner">
-        <slot />
-        <div class="lead-form_foot">
-          <div class="lead-form_actions">
-            {stepped && (
-              <span class="lead-form_action" hidden data-lead-action="back">
-                <Button type="button" emphasis="secondary" size="large" data-lead-back>
-                  <Icon name="arrow-left" weight="bold" /> Back
+          <slot />
+          <div class="lead-form_foot">
+            <div class="lead-form_actions">
+              {stepped && (
+                <span class="lead-form_action" hidden data-lead-action="back">
+                  <Button
+                    type="button"
+                    emphasis="secondary"
+                    size="large"
+                    data-lead-back
+                  >
+                    <Icon name="arrow-left" weight="bold" /> Back
+                  </Button>
+                </span>
+              )}
+              {stepped && (
+                <span
+                  class="lead-form_action grow"
+                  hidden
+                  data-lead-action="next"
+                >
+                  <Button type="button" size="large" block data-lead-next>
+                    Continue <Icon name="arrow-right" weight="bold" />
+                  </Button>
+                </span>
+              )}
+              <span class="lead-form_action grow" data-lead-action="submit">
+                <Button type="submit" size="large" block>
+                  {submitLabel}
                 </Button>
               </span>
-            )}
-            {stepped && (
-              <span class="lead-form_action grow" hidden data-lead-action="next">
-                <Button type="button" size="large" block data-lead-next>
-                  Continue <Icon name="arrow-right" weight="bold" />
-                </Button>
+            </div>
+            <p class="lead-form_note" data-lead-action="submit-note">
+              <Icon name="whatsapp-logo" weight="fill" />
+              <span>
+                Opens WhatsApp with your details typed in. Just tap send.
               </span>
-            )}
-            <span class="lead-form_action grow" data-lead-action="submit">
-              <Button type="submit" size="large" block>
-                {submitLabel}
-              </Button>
-            </span>
+            </p>
+            <p class="lead-form_privacy">
+              <Icon name="lock-simple" weight="fill" />
+              <span>
+                By sending, you agree we may contact you on WhatsApp or phone
+                about this request. We never share or sell your number.{" "}
+                <a href="/privacy">Privacy policy</a>
+              </span>
+            </p>
           </div>
-          <p class="lead-form_note" data-lead-action="submit-note">
-            <Icon name="whatsapp-logo" weight="fill" />
-            <span>Opens WhatsApp with your details typed in. Just tap send.</span>
-          </p>
-          <p class="lead-form_privacy">
-            <Icon name="lock-simple" weight="fill" />
-            <span>
-              By sending, you agree we may contact you on WhatsApp or phone about this request. We never
-              share or sell your number. <a href="/privacy">Privacy policy</a>
-            </span>
-          </p>
-        </div>
         </div>
       </Form>
 
       <noscript>
         <p class="lead-form_fallback">
           This form needs JavaScript. You can reach us directly on{" "}
-          <a href={whatsappHref(settings.whatsapp, `Hi Ground Zero Cars, ${intro}`)}>WhatsApp</a> or call{" "}
+          <a
+            href={whatsappHref(
+              settings.whatsapp,
+              `Hi Ground Zero Cars, ${intro}`,
+            )}
+          >
+            WhatsApp
+          </a>{" "}
+          or call{" "}
           <a href={telHref(settings.phone)}>{displayPhone(settings.phone)}</a>.
         </p>
       </noscript>
@@ -161,8 +186,9 @@ const stepped = steps.length > 1;
           {successTitle}
         </Sub>
         <p class="lead-form_text">
-          We've opened WhatsApp with your details typed in. Tap <strong>send</strong> there so the
-          message reaches us. Nothing opened? Use the button below.
+          We've opened WhatsApp with your details typed in. Tap{" "}
+          <strong>send</strong> there so the message reaches us. Nothing opened?
+          Use the button below.
         </p>
         <slot name="success" />
         {nextSteps.length > 0 && (
@@ -184,8 +210,14 @@ const stepped = steps.length > 1;
           >
             <Icon name="whatsapp-logo" weight="fill" /> Open WhatsApp
           </Button>
-          <Button element="link" emphasis="secondary" size="large" href={telHref(settings.phone)}>
-            <Icon name="phone" weight="bold" /> Call {displayPhone(settings.phone)}
+          <Button
+            element="link"
+            emphasis="secondary"
+            size="large"
+            href={telHref(settings.phone)}
+          >
+            <Icon name="phone" weight="bold" /> Call{" "}
+            {displayPhone(settings.phone)}
           </Button>
         </div>
         <button type="button" class="lead-form_edit" data-lead-edit>
@@ -212,13 +244,20 @@ const stepped = steps.length > 1;
     if (d.length > 10 && d.startsWith("0")) d = d.slice(1);
     return d.slice(0, 10);
   };
-  const spaced = (d: string) => (d.length > 5 ? `${d.slice(0, 5)} ${d.slice(5)}` : d);
+  const spaced = (d: string) =>
+    d.length > 5 ? `${d.slice(0, 5)} ${d.slice(5)}` : d;
 
   /** A label's words without the required star or screen-reader-only parts. */
   const words = (el: Element | null | undefined) =>
     el
       ? [...el.childNodes]
-          .filter((n) => !(n instanceof Element && n.matches(".field-star, .sr-only, [aria-hidden='true']")))
+          .filter(
+            (n) =>
+              !(
+                n instanceof Element &&
+                n.matches(".field-star, .sr-only, [aria-hidden='true']")
+              ),
+          )
           .map((n) => n.textContent ?? "")
           .join("")
           .replace(/\s+/g, " ")
@@ -235,15 +274,21 @@ const stepped = steps.length > 1;
 
     const steps = [...form.querySelectorAll<HTMLElement>("[data-lead-step]")];
     const progress = wrap.querySelector<HTMLElement>("[data-lead-progress]");
-    const action = (name: string) => wrap.querySelector<HTMLElement>(`[data-lead-action="${name}"]`);
+    const action = (name: string) =>
+      wrap.querySelector<HTMLElement>(`[data-lead-action="${name}"]`);
     const fieldsIn = (scope: ParentNode) =>
-      [...scope.querySelectorAll<Field>("input, select, textarea")].filter((f) => f.willValidate);
+      [...scope.querySelectorAll<Field>("input, select, textarea")].filter(
+        (f) => f.willValidate,
+      );
 
     /* ---- Phone: digits only, spaced 5 + 5, with a message that helps ---- */
-    const phones = [...form.querySelectorAll<HTMLInputElement>("input[data-lead-phone]")];
+    const phones = [
+      ...form.querySelectorAll<HTMLInputElement>("input[data-lead-phone]"),
+    ];
     const checkPhone = (input: HTMLInputElement) => {
       input.setCustomValidity("");
-      if (input.value && !input.checkValidity()) input.setCustomValidity(PHONE_MESSAGE);
+      if (input.value && !input.checkValidity())
+        input.setCustomValidity(PHONE_MESSAGE);
     };
     for (const input of phones) {
       input.addEventListener("input", () => {
@@ -260,7 +305,9 @@ const stepped = steps.length > 1;
     }
 
     /* ---- Rupee amounts: Indian grouping as they type ---- */
-    for (const input of form.querySelectorAll<HTMLInputElement>("input[data-lead-rupees]")) {
+    for (const input of form.querySelectorAll<HTMLInputElement>(
+      "input[data-lead-rupees]",
+    )) {
       input.addEventListener("input", () => {
         const d = input.value.replace(/\D/g, "").slice(0, 9);
         input.value = d ? rupees.format(Number(d)) : "";
@@ -274,7 +321,9 @@ const stepped = steps.length > 1;
         const value = params.get(key);
         if (!value) continue;
         if (field instanceof HTMLSelectElement) {
-          const option = [...field.options].find((o) => o.value.toLowerCase() === value.toLowerCase());
+          const option = [...field.options].find(
+            (o) => o.value.toLowerCase() === value.toLowerCase(),
+          );
           if (option) field.value = option.value;
         } else field.value = value;
       }
@@ -282,17 +331,23 @@ const stepped = steps.length > 1;
 
     /* ---- Radio groups that need a pick ---- */
     const groupMissing = (scope: ParentNode) =>
-      [...scope.querySelectorAll<HTMLFieldSetElement>("fieldset[data-lead-required]")].filter(
-        (group) => !group.querySelector("input:checked"),
-      );
+      [
+        ...scope.querySelectorAll<HTMLFieldSetElement>(
+          "fieldset[data-lead-required]",
+        ),
+      ].filter((group) => !group.querySelector("input:checked"));
     const flagGroups = (groups: HTMLFieldSetElement[]) => {
-      for (const group of form.querySelectorAll<HTMLFieldSetElement>("fieldset[data-lead-required]"))
+      for (const group of form.querySelectorAll<HTMLFieldSetElement>(
+        "fieldset[data-lead-required]",
+      ))
         group.toggleAttribute("data-lead-missing", groups.includes(group));
       groups[0]?.querySelector<HTMLInputElement>("input")?.focus();
       return groups.length === 0;
     };
     form.addEventListener("change", (e) => {
-      const group = (e.target as Element).closest("fieldset[data-lead-missing]");
+      const group = (e.target as Element).closest(
+        "fieldset[data-lead-missing]",
+      );
       group?.removeAttribute("data-lead-missing");
     });
 
@@ -327,9 +382,16 @@ const stepped = steps.length > 1;
       action("submit-note")?.toggleAttribute("hidden", !last);
       if (focus) {
         const step = steps[current - 1];
-        step.querySelector<HTMLElement>("legend")?.setAttribute("tabindex", "-1");
-        step.querySelector<HTMLElement>("legend")?.focus({ preventScroll: true });
-        wrap.scrollIntoView({ behavior: motion() ? "smooth" : "auto", block: "start" });
+        step
+          .querySelector<HTMLElement>("legend")
+          ?.setAttribute("tabindex", "-1");
+        step
+          .querySelector<HTMLElement>("legend")
+          ?.focus({ preventScroll: true });
+        wrap.scrollIntoView({
+          behavior: motion() ? "smooth" : "auto",
+          block: "start",
+        });
       }
     };
     if (steps.length > 1) {
@@ -338,11 +400,18 @@ const stepped = steps.length > 1;
       wrap.querySelector("[data-lead-next]")?.addEventListener("click", () => {
         if (valid(steps[current - 1])) show(current + 1, true);
       });
-      wrap.querySelector("[data-lead-back]")?.addEventListener("click", () => show(current - 1, true));
+      wrap
+        .querySelector("[data-lead-back]")
+        ?.addEventListener("click", () => show(current - 1, true));
       // Enter in an early step moves on rather than trying to send a half-filled form.
       form.addEventListener("keydown", (e) => {
         const target = e.target as Element;
-        if (e.key !== "Enter" || current === steps.length || !target.matches("input")) return;
+        if (
+          e.key !== "Enter" ||
+          current === steps.length ||
+          !target.matches("input")
+        )
+          return;
         e.preventDefault();
         wrap.querySelector<HTMLElement>("[data-lead-next]")?.click();
       });
@@ -351,28 +420,65 @@ const stepped = steps.length > 1;
     /* ---- The message ---- */
     const labelOf = (field: Field) => {
       if (field.dataset.leadLabel) return field.dataset.leadLabel;
-      if (field instanceof HTMLInputElement && (field.type === "radio" || field.closest(".lead-chips_wrap")))
+      if (
+        field instanceof HTMLInputElement &&
+        (field.type === "radio" || field.closest(".lead-chips_wrap"))
+      )
         return words(field.closest("fieldset")?.querySelector("legend"));
-      return words(field.labels?.[0]?.querySelector("span") ?? field.labels?.[0]);
+      return words(
+        field.labels?.[0]?.querySelector("span") ?? field.labels?.[0],
+      );
     };
     const valueOf = (field: Field) => {
-      if (field instanceof HTMLSelectElement) return field.value ? (field.selectedOptions[0]?.text ?? "") : "";
-      if (field instanceof HTMLInputElement && (field.type === "radio" || field.type === "checkbox"))
+      if (field instanceof HTMLSelectElement)
+        return field.value ? (field.selectedOptions[0]?.text ?? "") : "";
+      if (
+        field instanceof HTMLInputElement &&
+        (field.type === "radio" || field.type === "checkbox")
+      )
         return field.checked
-          ? field.dataset.leadValue || words(field.labels?.[0]?.querySelector(".form-choice_text, .lead-chips_label")) || field.value
+          ? field.dataset.leadValue ||
+              words(
+                field.labels?.[0]?.querySelector(
+                  ".form-choice_text, .lead-chips_label",
+                ),
+              ) ||
+              field.value
           : "";
-      if (field instanceof HTMLInputElement && field.dataset.leadPhone !== undefined)
+      if (
+        field instanceof HTMLInputElement &&
+        field.dataset.leadPhone !== undefined
+      )
         return `+91 ${spaced(digitsOf(field.value))}`;
-      if (field instanceof HTMLInputElement && field.dataset.leadRupees !== undefined)
+      if (
+        field instanceof HTMLInputElement &&
+        field.dataset.leadRupees !== undefined
+      )
         return field.value ? `₹${field.value}` : "";
       return field.value.trim();
     };
     const collect = () => {
       const rows: { name: string; label: string; value: string }[] = [];
-      for (const field of form.querySelectorAll<Field>("input, select, textarea")) {
-        if (!field.name || field.disabled || field.dataset.leadSkip !== undefined) continue;
-        if (field instanceof HTMLInputElement && ["submit", "button"].includes(field.type)) continue;
-        if (field instanceof HTMLInputElement && field.type === "hidden" && !field.dataset.leadLabel) continue;
+      for (const field of form.querySelectorAll<Field>(
+        "input, select, textarea",
+      )) {
+        if (
+          !field.name ||
+          field.disabled ||
+          field.dataset.leadSkip !== undefined
+        )
+          continue;
+        if (
+          field instanceof HTMLInputElement &&
+          ["submit", "button"].includes(field.type)
+        )
+          continue;
+        if (
+          field instanceof HTMLInputElement &&
+          field.type === "hidden" &&
+          !field.dataset.leadLabel
+        )
+          continue;
         const value = valueOf(field);
         if (!value) continue;
         const label = labelOf(field) || field.name;
@@ -387,7 +493,11 @@ const stepped = steps.length > 1;
         `Hi Ground Zero Cars, ${wrap.dataset.leadIntro ?? ""}`.trim(),
         "",
         // A question keeps its own mark: "*Exchanging your old car?* Yes".
-        ...rows.map((r) => (/[?:]$/.test(r.label) ? `*${r.label}* ${r.value}` : `*${r.label}:* ${r.value}`)),
+        ...rows.map((r) =>
+          /[?:]$/.test(r.label)
+            ? `*${r.label}* ${r.value}`
+            : `*${r.label}:* ${r.value}`,
+        ),
         "",
         `Sent from ${location.host}${location.pathname}`,
       ].join("\n");
@@ -423,7 +533,11 @@ const stepped = steps.length > 1;
               page: location.pathname,
               fields: {
                 ...Object.fromEntries(
-                  [...form.querySelectorAll<HTMLInputElement>("input[type=hidden][name]")].map((f) => [f.name, f.value]),
+                  [
+                    ...form.querySelectorAll<HTMLInputElement>(
+                      "input[type=hidden][name]",
+                    ),
+                  ].map((f) => [f.name, f.value]),
                 ),
                 ...Object.fromEntries(rows.map((r) => [r.name, r.value])),
               },
@@ -436,15 +550,24 @@ const stepped = steps.length > 1;
         const title = wrap.querySelector("[data-lead-success-title]");
         const said = wrap.dataset.leadSuccessText || "One last tap";
         if (title) title.textContent = first ? `${said}, ${first}` : said;
-        wrap.querySelectorAll<HTMLAnchorElement>("a[data-lead-again]").forEach((a) => (a.href = href));
-        wrap.querySelectorAll<HTMLElement>("[data-lead-hide-on-sent]").forEach((el) => (el.hidden = true));
+        wrap
+          .querySelectorAll<HTMLAnchorElement>("a[data-lead-again]")
+          .forEach((a) => (a.href = href));
+        wrap
+          .querySelectorAll<HTMLElement>("[data-lead-hide-on-sent]")
+          .forEach((el) => (el.hidden = true));
         if (progress) progress.hidden = true;
         body.hidden = true;
         success.hidden = false;
         wrap.dataset.state = "sent";
-        wrap.dispatchEvent(new CustomEvent("lead-sent", { detail: { rows, text, href } }));
+        wrap.dispatchEvent(
+          new CustomEvent("lead-sent", { detail: { rows, text, href } }),
+        );
         success.focus({ preventScroll: true });
-        wrap.scrollIntoView({ behavior: motion() ? "smooth" : "auto", block: "start" });
+        wrap.scrollIntoView({
+          behavior: motion() ? "smooth" : "auto",
+          block: "start",
+        });
       },
       { capture: true, signal },
     );
@@ -452,10 +575,14 @@ const stepped = steps.length > 1;
     wrap.querySelector("[data-lead-edit]")?.addEventListener("click", () => {
       success.hidden = true;
       body.hidden = false;
-      wrap.querySelectorAll<HTMLElement>("[data-lead-hide-on-sent]").forEach((el) => (el.hidden = false));
+      wrap
+        .querySelectorAll<HTMLElement>("[data-lead-hide-on-sent]")
+        .forEach((el) => (el.hidden = false));
       if (progress && steps.length > 1) progress.hidden = false;
       delete wrap.dataset.state;
-      fieldsIn(form).find((f) => !f.closest("[hidden]"))?.focus();
+      fieldsIn(form)
+        .find((f) => !f.closest("[hidden]"))
+        ?.focus();
     });
   });
 </script>

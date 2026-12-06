@@ -3,7 +3,7 @@
 The site is **CMS-agnostic**. Every editable thing is described once, in a
 neutral shape, and every page reads content through one access layer. Choosing
 a CMS (Sanity, BetterCMS, Contentful, Storyblok, Payload, Strapi, Webflow…)
-later means swapping where the content is *loaded from*: no page or component
+later means swapping where the content is _loaded from_: no page or component
 changes.
 
 ```
@@ -37,18 +37,18 @@ it), then `npm run content`.
 
 ## Collections
 
-| Collection | Key | Kind | What it holds |
-| --- | --- | --- | --- |
-| Settings | `settings` | singleton (`site`) | business name, phone, WhatsApp, address, hours, socials, announcement bar, EMI defaults, token amount, founder, rating |
-| Navigation | `navLinks` | list | header and footer links (`location`: header, footer-buy, footer-company, footer-help), order, badge |
-| Car features | `features` | taxonomy | feature name, group (safety/comfort/technology/exterior), icon |
-| Cars | `cars` | routed `/cars/<slug>` | the inventory — see the field list below |
-| New-car partners | `partners` | list | brand, channel, dealer, offer headline, member benefit, validity, terms (body) |
-| New car models | `newCars` | list → `partners` | model, channel (Arena/Nexa), body type, ex-showroom from/to, fuels, member benefit |
-| Testimonials | `testimonials` | list → `cars` | name, town, car, quote, rating, photo |
-| FAQs | `faqs` | list | question (title), answer (body), category, order |
-| Page sections | `sections` | page builder | `page`, **`component`** (block id), **`variant`**, `theme`, `order`, `enabled`, eyebrow/heading/subheading, image, two buttons, `limit`, `filter` |
-| Section items | `sectionItems` | list → `sections` | repeated items inside a section: steps, reasons, stats (title, text, icon, value, image, link) |
+| Collection       | Key            | Kind                  | What it holds                                                                                                                                     |
+| ---------------- | -------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Settings         | `settings`     | singleton (`site`)    | business name, phone, WhatsApp, address, hours, socials, announcement bar, EMI defaults, token amount, founder, rating                            |
+| Navigation       | `navLinks`     | list                  | header and footer links (`location`: header, footer-buy, footer-company, footer-help), order, badge                                               |
+| Car features     | `features`     | taxonomy              | feature name, group (safety/comfort/technology/exterior), icon                                                                                    |
+| Cars             | `cars`         | routed `/cars/<slug>` | the inventory — see the field list below                                                                                                          |
+| New-car partners | `partners`     | list                  | brand, channel, dealer, offer headline, member benefit, validity, terms (body)                                                                    |
+| New car models   | `newCars`      | list → `partners`     | model, channel (Arena/Nexa), body type, ex-showroom from/to, fuels, member benefit                                                                |
+| Testimonials     | `testimonials` | list → `cars`         | name, town, car, quote, rating, photo                                                                                                             |
+| FAQs             | `faqs`         | list                  | question (title), answer (body), category, order                                                                                                  |
+| Page sections    | `sections`     | page builder          | `page`, **`component`** (block id), **`variant`**, `theme`, `order`, `enabled`, eyebrow/heading/subheading, image, two buttons, `limit`, `filter` |
+| Section items    | `sectionItems` | list → `sections`     | repeated items inside a section: steps, reasons, stats (title, text, icon, value, image, link)                                                    |
 
 ### Page sections: component ids and variants
 
