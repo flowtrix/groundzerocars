@@ -66,11 +66,15 @@ const {
         } catch {
           // Storage refused: the switch still works until the page is left.
         }
-        if (mode) html.dataset.mode = mode;
+        // With a fixed DEFAULT_MODE the page must say so on <html>: leaving
+        // data-mode off would hand the page to the system's scheme, so a dark
+        // computer would keep showing dark after the visitor chose light.
+        const shown = mode ?? (DEFAULT_MODE !== "system" ? DEFAULT_MODE : null);
+        if (shown) html.dataset.mode = shown;
         else delete html.dataset.mode;
         document
           .querySelector('meta[name="color-scheme"]')
-          ?.setAttribute("content", mode ?? "light dark");
+          ?.setAttribute("content", shown ?? "light dark");
       });
     });
   }
